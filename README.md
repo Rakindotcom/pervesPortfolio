@@ -93,6 +93,7 @@ see the `TODO` comment inside it.
 
 ## Deployment
 
-Optimized for [Vercel](https://vercel.com). Push to a Git repo and import
-the project — no additional configuration required beyond the environment
-variable above.
+Deployed on Netlify at [mahedi.framecipher.info](https://mahedi.framecipher.info/).
+Build settings are in `netlify.toml` at the project root.
+Set `NEXT_PUBLIC_SITE_URL=https://mahedi.framecipher.info` in the Netlify
+environment variables for canonical URLs and metadata.

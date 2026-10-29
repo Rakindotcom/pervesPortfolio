@@ -639,7 +639,7 @@ SERVICES = [
     }
 ]
 
-os.makedirs("tmp", exist_ok=True)
-with open("tmp/service_configs.json", "w", encoding="utf-8") as f:
+with open("scripts", exist_ok=True)
+with open("scripts/service_configs.json", "w", encoding="utf-8") as f:
     json.dump(SERVICES, f, indent=2, ensure_ascii=False)
-print("Saved tmp/service_configs.json successfully!")
+print("Saved scripts/service_configs.json successfully!")

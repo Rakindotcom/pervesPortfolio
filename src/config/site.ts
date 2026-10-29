@@ -11,7 +11,7 @@ export const siteConfig = {
   title: "Mahedi Hasan — Marketing Strategist & SEO Consultant | Web Developer",
   description:
     "Founder at FrameCipher and former Co-Founder at Riha Web Tech (2022–July 2024). Over 4+ years helping businesses scale through high-performance Next.js websites, data-driven Semantic SEO, and conversion-focused paid advertising.",
-  url: "https://mahedihasanperves.vercel.app",
+  url: "https://mahedi.framecipher.info",
   ogImage: "/og/og-default.jpg",
   locale: "en_US",
   language: "en",
@@ -19,7 +19,7 @@ export const siteConfig = {
   agency: {
     name: "FrameCipher",
     role: "Founder & Web Architect",
-    url: "https://mahedihasanperves.vercel.app",
+    url: "https://mahedi.framecipher.info",
     established: "2021",
     revenueDriven: "৳15 Lakh+",
     projectsDelivered: "50+",

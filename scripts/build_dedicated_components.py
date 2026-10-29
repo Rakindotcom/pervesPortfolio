@@ -1,7 +1,7 @@
 import os
 import json
 
-with open("tmp/service_configs.json", "r", encoding="utf-8") as f:
+with open("scripts/service_configs.json", "r", encoding="utf-8") as f:
     SERVICES = json.load(f)
 
 for s in SERVICES:
