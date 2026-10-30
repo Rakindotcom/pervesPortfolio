@@ -70,3 +70,7 @@ export async function POST(request: Request) {
 export async function HEAD(request: Request) {
   return new Response(null, { status: authorized(request) ? 200 : 401 });
 }
+
+// Netlify's CDN can forward HEAD requests to the origin as GET requests.
+// Keep the health check authenticated and free of publishing side effects.
+export const GET = HEAD;
