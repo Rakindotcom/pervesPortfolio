@@ -95,5 +95,17 @@ see the `TODO` comment inside it.
 
 Deployed on Netlify at [mahedi.framecipher.info](https://mahedi.framecipher.info/).
 Build settings are in `netlify.toml` at the project root.
+Use `pnpm install --frozen-lockfile` and `pnpm build`; `.next` is the publish
+directory. The root `.npmrc` enables the public dependency hoisting required
+by the Netlify Next.js adapter when using pnpm.
+
+The existing Netlify project must have the managed `@netlify/plugin-nextjs`
+runtime enabled. Keep its version unpinned so Netlify manages adapter updates.
+When reconnecting a repository to an existing project, verify that the runtime
+is still enabled: a successful Next.js build alone does not deploy the route
+handlers. The deploy log must show the Next.js adapter and server function
+packaging. Do not deploy `.next` as a plain static directory or add an SPA
+fallback redirect.
+
 Set `NEXT_PUBLIC_SITE_URL=https://mahedi.framecipher.info` in the Netlify
 environment variables for canonical URLs and metadata.
