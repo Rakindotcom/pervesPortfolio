@@ -26,12 +26,7 @@ yarn-error.log*
 
 # generated and temporary files
 /tmp/
-/.pnpm-store/
 *.log
-/scripts/analysis.json
-/scripts/contents_summary.txt
-/scripts/extracted_full.txt
-/scripts/extracted_sections.txt
 
 # typescript
 *.tsbuildinfo

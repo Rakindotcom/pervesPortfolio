@@ -9,28 +9,28 @@ interface TimelineEntry {
 
 const timeline: TimelineEntry[] = [
   {
-    year: "2014",
+    year: "2021",
+    title: "Founded FrameCipher & Web Engineering Focus",
+    description:
+      "Started building high-performance websites and digital foundations with a focus on speed, clean UX, and measurable business outcomes.",
+  },
+  {
+    year: "2022",
     title: "Co-Founded Riha Web Tech",
     description:
-      "Started with a focused mission: helping businesses grow online through high-converting web presence and search visibility.",
+      "Co-founded Riha Web Tech to help businesses grow online through conversion-focused web development, technical SEO, and structured acquisition systems.",
   },
   {
-    year: "2018",
-    title: "Advanced SEO & Authority Systems",
+    year: "2023",
+    title: "Semantic SEO & Full-Funnel Paid Advertising",
     description:
-      "Pioneered structured topical authority mapping, technical site architecture, and editorial link-building pipelines.",
+      "Scaled topical authority mapping (Koray Gübür's framework) alongside Meta, Google, and TikTok paid campaigns backed by GA4, Conversion API, and weekly creative testing.",
   },
   {
-    year: "2021",
-    title: "Full-Funnel Paid Advertising",
+    year: "2025",
+    title: "Transitioned Full-Time to FrameCipher (July 2025)",
     description:
-      "Scaled Meta, Google, and TikTok paid social/search management with Conversion API and rigorous weekly creative testing.",
-  },
-  {
-    year: "2024",
-    title: "Transitioned to FrameCipher (July 2024)",
-    description:
-      "Concluded tenure at Riha Web Tech in July 2024 to dedicate full focus to FrameCipher, engineering generative engine optimization (GEO), AI retrieval systems, and high-performance Next.js applications.",
+      "Concluded tenure at Riha Web Tech in July 2025 to dedicate full focus to FrameCipher, engineering generative engine optimization (GEO), AI retrieval systems, and high-performance Next.js applications.",
   },
   {
     year: "Today",
@@ -42,27 +42,47 @@ const timeline: TimelineEntry[] = [
 
 export function Journey() {
   return (
-    <section className="py-20 lg:py-28">
-      <Container className="max-w-3xl">
-        <Reveal>
-          <h2 className="text-[length:var(--text-h2)] font-display font-bold tracking-tight">
-            My journey
-          </h2>
-        </Reveal>
+    <section className="relative overflow-hidden py-14 sm:py-20 lg:py-24">
+      <Container className="relative z-10">
+        {/* Home ExperienceSection-matched Obsidian Card */}
+        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#121318] p-5 sm:p-10 lg:p-14 shadow-2xl">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-4 left-4 sm:left-10 select-none text-[clamp(3.25rem,11vw,11rem)] font-display font-black uppercase tracking-[-0.05em] text-white/[0.03] leading-none z-0"
+          >
+            JOURNEY
+          </div>
 
-        <div className="mt-12 space-y-8 border-l border-border pl-8">
-          {timeline.map((entry, i) => (
-            <Reveal key={entry.year} delay={i * 0.06} className="relative">
-              <div className="absolute -left-[2.35rem] top-1 size-3 rounded-full border-2 border-primary bg-background" />
-              <div className="text-sm font-semibold text-primary">
-                {entry.year}
-              </div>
-              <h3 className="mt-1 text-lg font-semibold">{entry.title}</h3>
-              <p className="mt-1.5 text-sm text-muted-foreground">
-                {entry.description}
-              </p>
-            </Reveal>
-          ))}
+          <div className="relative z-10">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-white/10 pb-6 sm:pb-8">
+              <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] xl:text-5xl font-display font-black tracking-tight text-white uppercase">
+                /JOURNEY
+              </h2>
+              <span className="font-mono text-xs sm:text-sm font-semibold text-muted-foreground">
+                2021 — PRESENT
+              </span>
+            </div>
+
+            <div className="mt-2 divide-y divide-white/10">
+              {timeline.map((entry, idx) => (
+                <Reveal key={entry.year} delay={idx * 0.05}>
+                  <div className="group flex flex-col sm:flex-row sm:items-start justify-between gap-3 py-5 sm:py-7">
+                    <div className="max-w-2xl">
+                      <h3 className="text-lg sm:text-2xl font-display font-bold text-white transition-colors group-hover:text-emerald-400">
+                        {entry.title}
+                      </h3>
+                      <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted-foreground">
+                        {entry.description}
+                      </p>
+                    </div>
+                    <span className="shrink-0 self-start rounded-full border border-primary/25 bg-primary/10 px-3 py-1 font-mono text-xs font-bold text-primary">
+                      {entry.year}
+                    </span>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
         </div>
       </Container>
     </section>

@@ -95,9 +95,8 @@ see the `TODO` comment inside it.
 
 Deployed on Netlify at [mahedi.framecipher.info](https://mahedi.framecipher.info/).
 Build settings are in `netlify.toml` at the project root.
-Use `pnpm install --frozen-lockfile` and `pnpm build`; `.next` is the publish
-directory. The root `.npmrc` enables the public dependency hoisting required
-by the Netlify Next.js adapter when using pnpm.
+Use `npm ci` (or `npm install`) and `npm run build`; `.next` is the publish
+directory.
 
 The existing Netlify project must have the managed `@netlify/plugin-nextjs`
 runtime enabled. Keep its version unpinned so Netlify manages adapter updates.

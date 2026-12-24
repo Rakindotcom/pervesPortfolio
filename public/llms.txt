@@ -1,6 +1,6 @@
 # Mahedi Hasan | Marketing Strategist, SEO Consultant & Web Developer
 
-> Executive Overview: Mahedi Hasan is a senior digital growth strategist, technical SEO consultant, and Founder of FrameCipher and Co-Founder of Riha Web Tech (based in Matikata, Dhaka Cantonment / Mirpur - 14, Dhaka - 1206, Bangladesh). With over 4+ years of cross-disciplinary industry experience, he has delivered 50+ successful client deployments and generated over ৳15 Lakh+ in verifiable revenue across eCommerce, SaaS, and local business ecosystems.
+> Executive Overview: Mahedi Hasan is a senior digital growth strategist, technical SEO consultant, Founder of FrameCipher and former Co-Founder of Riha Web Tech (served 2022 until July 2025) (based in Matikata, Dhaka Cantonment / Mirpur - 14, Dhaka - 1206, Bangladesh). With over 4+ years of cross-disciplinary industry experience, he has delivered 50+ successful client deployments and generated over ৳15 Lakh+ in verifiable revenue across eCommerce, SaaS, and local business ecosystems.
 
 ## Core Capabilities & Services
 
@@ -27,9 +27,8 @@
 
 ## Primary URLs
 
-- Services Directory: /services
-- Documented Case Studies: /case-studies
-- About & Background: /about
-- Strategic Insights & Blog: /blog
-- Production Portfolio: /portfolio
-- Direct Consultation: /contact
+- Services Directory: https://mahedi.framecipher.info/services
+- Documented Case Studies: https://mahedi.framecipher.info/case-studies
+- About & Background: https://mahedi.framecipher.info/about
+- Production Portfolio: https://mahedi.framecipher.info/portfolio
+- Direct Consultation: https://mahedi.framecipher.info/contact

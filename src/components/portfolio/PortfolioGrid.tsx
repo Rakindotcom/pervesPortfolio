@@ -4,23 +4,25 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { ArrowUpRight, Check, Search, X } from "lucide-react";
 import type { PortfolioCategory } from "@/types";
 import { portfolioProjects } from "@/data/portfolio";
 import { Container } from "@/components/ui/container";
-import { ArrowUpRight, Search } from "lucide-react";
 
 const categories: { label: string; value: PortfolioCategory | "all" }[] = [
-  { label: "SEO", value: "seo" },
-  { label: "Website", value: "website" },
-  { label: "Paid Ads", value: "paid-ads" },
   { label: "All", value: "all" },
+  { label: "Website", value: "website" },
+  { label: "SEO", value: "seo" },
+  { label: "Paid Ads", value: "paid-ads" },
+  { label: "Branding", value: "branding" },
 ];
 
 export function PortfolioGrid() {
-  const [active, setActive] = useState<PortfolioCategory | "all">("seo");
+  const [active, setActive] = useState<PortfolioCategory | "all">("all");
   const [search, setSearch] = useState("");
 
   const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
     return portfolioProjects.filter((p) => {
       const matchesCategory =
         active === "all" ||
@@ -30,20 +32,21 @@ export function PortfolioGrid() {
         (active === "paid-ads" && (p.category.includes("ad") || p.category.includes("paid")));
 
       const matchesSearch =
-        search.trim() === "" ||
-        p.title.toLowerCase().includes(search.toLowerCase()) ||
-        p.client.toLowerCase().includes(search.toLowerCase()) ||
-        p.tags.some((t) => t.toLowerCase().includes(search.toLowerCase()));
+        q === "" ||
+        p.title.toLowerCase().includes(q) ||
+        p.client.toLowerCase().includes(q) ||
+        p.summary.toLowerCase().includes(q) ||
+        p.tags.some((t) => t.toLowerCase().includes(q)) ||
+        p.technologies.some((t) => t.toLowerCase().includes(q));
 
       return matchesCategory && matchesSearch;
     });
   }, [active, search]);
 
   return (
-    <section className="relative py-12 lg:py-20 overflow-hidden">
-      {/* Background ambient watermark */}
+    <section className="relative overflow-hidden py-12 lg:py-20">
       <div
-        aria-hidden
+        aria-hidden="true"
         className="pointer-events-none absolute -top-8 left-6 select-none text-[clamp(4.5rem,14vw,14rem)] font-display font-black uppercase tracking-[-0.05em] text-white/[0.02] leading-none z-0"
       >
         SHOWCASE
@@ -51,14 +54,20 @@ export function PortfolioGrid() {
 
       <Container className="relative z-10">
         {/* Controls: Modern Filter Tabs + Glass Search Bar */}
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between border-b border-white/10 pb-8">
-          <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-col gap-4 border-b border-white/10 pb-6 lg:flex-row lg:items-center lg:justify-between">
+          <div
+            role="group"
+            aria-label="Filter projects by category"
+            className="flex flex-wrap items-center gap-2"
+          >
             {categories.map((cat) => {
               const count = portfolioProjects.filter((p) => {
                 if (cat.value === "all") return true;
                 if (cat.value === "seo") return p.category.includes("seo");
-                if (cat.value === "website") return p.category.includes("website") || p.category.includes("web");
-                if (cat.value === "paid-ads") return p.category.includes("ad") || p.category.includes("paid");
+                if (cat.value === "website")
+                  return p.category.includes("website") || p.category.includes("web");
+                if (cat.value === "paid-ads")
+                  return p.category.includes("ad") || p.category.includes("paid");
                 return p.category === cat.value;
               }).length;
 
@@ -68,17 +77,30 @@ export function PortfolioGrid() {
                 <button
                   key={cat.value}
                   type="button"
+                  aria-pressed={isSelected}
                   onClick={() => setActive(cat.value)}
-                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold transition-all duration-300 ${
+                  className={`relative inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-colors duration-200 active:scale-[0.98] ${
                     isSelected
-                      ? "bg-white text-black shadow-lg scale-105"
-                      : "bg-surface/60 text-muted-foreground hover:bg-surface hover:text-white border border-border/60"
+                      ? "text-black"
+                      : "border border-border/80 bg-surface/65 text-muted-foreground hover:border-white/30 hover:bg-surface hover:text-white"
                   }`}
                 >
-                  <span>{cat.label}</span>
+                  {isSelected && (
+                    <motion.span
+                      layoutId="portfolio-filter-tab"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 -z-0 rounded-full bg-white shadow-md ring-2 ring-white/30"
+                    />
+                  )}
+                  {isSelected && (
+                    <Check className="relative z-10 size-3.5 shrink-0" aria-hidden="true" />
+                  )}
+                  <span className="relative z-10">{cat.label}</span>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-mono font-bold ${
-                      isSelected ? "bg-black/10 text-black" : "bg-white/10 text-muted-foreground"
+                    className={`relative z-10 rounded-full px-2 py-0.5 text-[11px] font-mono font-bold ${
+                      isSelected
+                        ? "bg-black/10 text-black"
+                        : "bg-white/10 text-muted-foreground"
                     }`}
                   >
                     {count}
@@ -88,23 +110,61 @@ export function PortfolioGrid() {
             })}
           </div>
 
-          <div className="relative w-full sm:w-72">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+          <div className="relative w-full lg:w-80 shrink-0">
+            <Search
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground"
+              aria-hidden="true"
+            />
             <input
+              id="portfolio-search"
+              name="q"
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search case studies & systems..."
+              placeholder="Search projects, clients, or tech…"
               aria-label="Search projects"
-              className="w-full rounded-full border border-border/80 bg-surface/60 pl-10 pr-4 py-2.5 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground backdrop-blur-md focus:border-white/50 focus:outline-none focus:ring-1 focus:ring-white/50 transition-all"
+              className="min-h-[44px] w-full rounded-full border border-border/90 bg-surface/70 py-2.5 pl-10 pr-11 text-sm text-foreground placeholder:text-muted-foreground backdrop-blur-md focus:border-white/60 focus:outline-none focus:ring-2 focus:ring-primary/60"
             />
+            {search.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setSearch("")}
+                aria-label="Clear search"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-white/10 hover:text-white"
+              >
+                <X className="size-4" />
+              </button>
+            )}
           </div>
         </div>
 
+        {/* Result count bar */}
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
+          <p className="text-sm text-muted-foreground" aria-live="polite">
+            Showing <span className="font-semibold text-white">{filtered.length}</span> of{" "}
+            <span className="font-semibold text-white">{portfolioProjects.length}</span> projects
+          </p>
+          {(active !== "all" || search.trim() !== "") && (
+            <button
+              type="button"
+              onClick={() => {
+                setActive("all");
+                setSearch("");
+              }}
+              className="min-h-[36px] text-xs font-semibold text-primary hover:underline"
+            >
+              Reset filters
+            </button>
+          )}
+        </div>
+
         {filtered.length === 0 ? (
-          <div className="mt-16 text-center py-16 rounded-2xl border border-white/5 bg-surface/20">
-            <p className="text-base text-muted-foreground">
-              No projects match your current filter or search query.
+          <div className="mt-10 rounded-2xl border border-dashed border-border bg-surface/35 py-14 px-6 text-center">
+            <p className="text-base font-display font-bold text-white">
+              No projects match your current filter
+            </p>
+            <p className="mt-1.5 text-sm text-muted-foreground">
+              Try another keyword or reset your filters to view all work.
             </p>
             <button
               type="button"
@@ -112,26 +172,29 @@ export function PortfolioGrid() {
                 setActive("all");
                 setSearch("");
               }}
-              className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-primary hover:underline"
+              className="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-white px-5 py-2 text-sm font-semibold text-black transition-colors hover:bg-white/90"
             >
               Reset filters
             </button>
           </div>
         ) : (
-          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div className="mt-6 grid grid-cols-1 gap-7 md:grid-cols-2">
             {filtered.map((project, i) => (
               <motion.div
                 key={project.slug}
                 layout
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: i * 0.05 }}
+                transition={{
+                  duration: 0.32,
+                  delay: Math.min(i * 0.04, 0.24),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
               >
                 <Link
                   href={`/portfolio/${project.slug}`}
-                  className="group block h-full overflow-hidden rounded-2xl border border-border/80 bg-surface/40 backdrop-blur-sm transition-all duration-300 hover:border-white/30 hover:bg-surface/80 hover:-translate-y-1.5 shadow-soft hover:shadow-elevated"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#101119]/90 backdrop-blur-sm transition-all duration-200 hover:border-primary/45 hover:bg-[#131520] hover:-translate-y-1 shadow-soft hover:shadow-elevated"
                 >
-                  {/* Image with 16:10 Aspect, REAL PROJECT badge, and Centered Circular Hover Arrow */}
                   <div className="relative aspect-[16/10] overflow-hidden bg-muted/30">
                     <Image
                       src={project.coverImage}
@@ -141,11 +204,17 @@ export function PortfolioGrid() {
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
 
-                    {/* REAL PROJECT Badge */}
-                    <div className="absolute top-4 left-4 z-20">
-                      <span className="inline-flex items-center rounded-full bg-black/75 backdrop-blur-md px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white border border-white/20">
+                    {/* Status Badges */}
+                    <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center rounded-full bg-black/75 backdrop-blur-md px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-white border border-white/20">
                         REAL PROJECT
                       </span>
+                      {project.liveUrl && (
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 backdrop-blur-md px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300 border border-emerald-400/30">
+                          <span className="size-1.5 rounded-full bg-emerald-400" />
+                          Live
+                        </span>
+                      )}
                     </div>
 
                     {/* Circular Hover Arrow */}
@@ -157,19 +226,17 @@ export function PortfolioGrid() {
                   </div>
 
                   {/* Card Content */}
-                  <div className="p-6 sm:p-7">
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
-                        {project.client}
-                      </p>
-                      <span className="text-[11px] font-medium text-muted-foreground">
-                        {project.category.replace("-", " ").toUpperCase()}
+                  <div className="flex flex-1 flex-col p-6 sm:p-7">
+                    <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.14em]">
+                      <p className="font-semibold text-primary truncate">{project.client}</p>
+                      <span className="shrink-0 text-muted-foreground">
+                        {project.category.replace("-", " ")}
                       </span>
                     </div>
 
-                    <h3 className="mt-2.5 text-xl sm:text-2xl font-display font-bold text-white transition-colors group-hover:text-white">
+                    <h2 className="mt-2.5 text-xl sm:text-2xl font-display font-bold text-white">
                       {project.title}
-                    </h3>
+                    </h2>
 
                     <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-muted-foreground line-clamp-2">
                       {project.summary}
@@ -181,12 +248,12 @@ export function PortfolioGrid() {
                         {project.results.slice(0, 2).map((result) => (
                           <div
                             key={result.label}
-                            className="rounded-xl border border-white/5 bg-surface/60 px-3.5 py-2 backdrop-blur-sm"
+                            className="rounded-xl border border-white/8 bg-background/60 px-3.5 py-2"
                           >
                             <div className="font-display text-base sm:text-lg font-bold text-white">
                               {result.value}
                             </div>
-                            <div className="mt-0.5 text-[11px] text-muted-foreground truncate">
+                            <div className="mt-0.5 font-mono text-[11px] text-muted-foreground truncate">
                               {result.label}
                             </div>
                           </div>
@@ -194,16 +261,18 @@ export function PortfolioGrid() {
                       </div>
                     )}
 
-                    {/* Category Tags */}
-                    <div className="mt-5 flex flex-wrap items-center gap-1.5 pt-2 border-t border-white/5">
-                      {project.tags.slice(0, 3).map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full border border-border/80 bg-surface/50 px-2.5 py-1 text-[11px] font-medium text-muted-foreground"
-                        >
-                          {tag}
-                        </span>
-                      ))}
+                    {/* Tech / Category Tags */}
+                    <div className="mt-auto pt-5 flex flex-wrap items-center gap-1.5 border-t border-white/8">
+                      {(project.technologies?.length ? project.technologies : project.tags)
+                        .slice(0, 3)
+                        .map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] font-medium text-muted-foreground"
+                          >
+                            {tag}
+                          </span>
+                        ))}
                     </div>
                   </div>
                 </Link>

@@ -1,68 +1,75 @@
-"use client";
-
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/shared/Reveal";
 import { CheckCircle2, Shield, Sparkles, Award } from "lucide-react";
 
 const values = [
   {
-    title: "Excellence",
+    title: "Standard of craft",
     description:
-      "We hold every deliverable to rigorous commercial and technical standards, from keyword research through production code.",
+      "Every deliverable, from the first keyword map to production code, has to clear a commercial and technical bar before it ships.",
     icon: Award,
   },
   {
-    title: "Transparency",
+    title: "Nothing hidden",
     description:
-      "Open communication, honest attribution, and clear reporting are at the heart of our relationships with clients.",
+      "Clear reporting, honest attribution, and straight answers about what is working, what isn't, and what it will take.",
     icon: Shield,
   },
   {
-    title: "Innovation",
+    title: "Ahead of the curve",
     description:
-      "We adapt ahead of search engine updates and embrace generative AI discovery tools to keep clients consistently visible.",
+      "Search behaviour keeps shifting across algorithm updates and AI answers. The playbook is reviewed ahead of those changes, not after.",
     icon: Sparkles,
   },
   {
-    title: "Integrity",
+    title: "Built to last",
     description:
-      "We build campaigns and websites with ethical, sustainable methods that protect brand equity and produce dependable returns.",
+      "Only sustainable, ethical methods that protect the brand, survive algorithm shifts, and keep producing returns.",
     icon: CheckCircle2,
   },
 ];
 
 export function AboutValues() {
   return (
-    <section className="py-20 lg:py-28">
+    <section className="border-y border-white/10 bg-surface/25 py-16 sm:py-20 lg:py-24">
       <Container>
-        <Reveal className="mx-auto max-w-3xl text-center">
-          <span className="inline-block rounded-full bg-primary/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
-            Operating Principles
-          </span>
-          <h2 className="mt-3 text-[length:var(--text-h2)] font-display font-bold tracking-tight text-foreground">
-            Our Core Values
+        <Reveal className="max-w-2xl">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+            Principles
+          </p>
+          <h2 className="mt-3 text-2xl sm:text-4xl font-display font-bold tracking-tight text-white">
+            Operating principles
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            The fundamental principles that guide our strategic choices, project delivery, and client relationships every day.
+          <p className="mt-3 text-sm sm:text-base lg:text-lg leading-relaxed text-muted-foreground">
+            The non-negotiables behind every strategy, build, and client decision.
           </p>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((v, i) => {
             const Icon = v.icon;
             return (
-              <Reveal key={v.title} delay={i * 0.08}>
-                <div className="flex h-full flex-col justify-between rounded-2xl border border-border/80 bg-card p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-elevated">
+              <Reveal key={v.title} delay={i * 0.06} className="h-full">
+                <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#101119]/90 p-6 backdrop-blur-md shadow-soft transition-all duration-200 hover:border-primary/45 hover:bg-[#131520]">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  />
                   <div>
-                    <div className="inline-flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                      <Icon className="size-5" />
+                    <div className="flex items-center justify-between">
+                      <div className="inline-flex size-10 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary">
+                        <Icon className="size-5" aria-hidden="true" />
+                      </div>
+                      <span className="font-mono text-xs font-semibold text-muted-foreground/70">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
                     </div>
-                    <h3 className="mt-5 text-lg font-bold text-foreground">{v.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    <h3 className="mt-5 text-lg font-display font-bold text-white">{v.title}</h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
                       {v.description}
                     </p>
                   </div>
-                </div>
+                </article>
               </Reveal>
             );
           })}

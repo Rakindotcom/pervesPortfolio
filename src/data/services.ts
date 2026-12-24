@@ -5,7 +5,10 @@ import type { Service } from "@/types";
  * generated at /services/[slug] via generateStaticParams in
  * src/app/services/[slug]/page.tsx.
  */
-export const services: Service[] = [
+// Raw CMS draft — pricing tables in this literal still use the raw `rows`
+// shape; src/lib/service-page.ts normalizes them before any component sees a
+// Service object.
+export const services = [
   {
     "slug": "website-development",
     "title": "Website Development",
@@ -13,7 +16,7 @@ export const services: Service[] = [
     "tagline": "Fast, modern websites built to convert",
     "overview": "Custom-built, high-performance websites using Next.js and modern frameworks — engineered for speed, accessibility, and search visibility from day one.",
     "icon": "Code2",
-    "category": "development",
+    "category": "websites-cro",
     "benefits": [
       {
         "title": "Built for speed",
@@ -95,6 +98,30 @@ export const services: Service[] = [
       {
         "question": "Do you build on WordPress or custom code?",
         "answer": "Both, depending on your needs — custom Next.js for performance-critical sites, WordPress for content-heavy sites needing a familiar CMS."
+      },
+      {
+        "question": "What's the difference between a website redesign and a new build?",
+        "answer": "A redesign keeps your existing domain and often your content and SEO rankings while rebuilding the design and structure. A new build starts from scratch and makes sense when the current site's foundation, platform, structure, or content isn't worth preserving."
+      },
+      {
+        "question": "Which platform is right for my business: WordPress, Shopify, or custom development?",
+        "answer": "It depends on your needs: WordPress suits content-heavy sites needing ongoing control, Shopify suits straightforward e-commerce, and custom development suits businesses with specific performance or integration needs a template can't meet. We recommend based on your actual requirements, not a default platform."
+      },
+      {
+        "question": "Do you provide website maintenance after launch?",
+        "answer": "Yes, ongoing updates, security monitoring, and technical fixes are available as a separate maintenance service. This doesn't include content or SEO strategy work, which are handled under our marketing services."
+      },
+      {
+        "question": "How much does a website cost in Bangladesh?",
+        "answer": "Cost depends on platform, page count, custom functionality, and whether e-commerce or ongoing maintenance is included. A free consultation gives you a specific quote based on your actual requirements rather than a generic package price."
+      },
+      {
+        "question": "Do you build websites for international clients?",
+        "answer": "Yes, alongside Bangladeshi businesses, we work with clients in the US, UK, Australia, and Canada, adjusting for different market expectations and platform preferences as needed."
+      },
+      {
+        "question": "What happens if I need changes after the site is delivered?",
+        "answer": "Minor revisions during the build are handled through the review and approval process at each stage. Changes requested after launch fall under either a maintenance plan or a separate scope of work, depending on what's needed.\n\nHave a specific platform or budget in mind? Contact us, and we'll give you a straight answer on what fits."
       }
     ],
     "relatedServices": [
@@ -104,7 +131,100 @@ export const services: Service[] = [
       "website-marketing"
     ],
     "metaTitle": "Website Development Services",
-    "metaDescription": "Custom Next.js website development focused on speed, SEO, and conversions. Built for businesses that need a fast, scalable web presence."
+    "metaDescription": "Custom Next.js website development focused on speed, SEO, and conversions. Built for businesses that need a fast, scalable web presence.",
+    "heroHook": "Fast, conversion-focused websites built in Next.js, WordPress, or Shopify by one accountable developer, engineered for mobile speed, clean SEO architecture, and measurable lead generation.",
+    "offerings": [
+      {
+        "title": "Custom Next.js & Modern Web Apps",
+        "description": "High-performance custom builds engineered for sub-2-second load times, Core Web Vitals 95+, and scalable integrations.",
+        "bullets": [
+          "Server-rendered Next.js & TypeScript architecture",
+          "Clean semantic HTML, structured data, and technical SEO baked in",
+          "Headless CMS, API, and custom conversion flow integrations"
+        ]
+      },
+      {
+        "title": "Conversion-Focused Business Websites",
+        "description": "Structured websites for service companies, startups, and B2B firms designed to establish credibility and turn visitors into qualified enquiries.",
+        "bullets": [
+          "Buyer-journey page architecture and clear service hierarchy",
+          "Mobile-first responsive design tested across breakpoints",
+          "Lead capture forms, WhatsApp/booking handoffs, and GA4 tracking"
+        ]
+      },
+      {
+        "title": "eCommerce Storefronts (Shopify & WooCommerce)",
+        "description": "Fast, friction-free online stores built around product discovery, clean checkout flows, and reliable order management.",
+        "bullets": [
+          "Shopify and WooCommerce store builds and theme customization",
+          "Local (bKash/Nagad/COD) and international payment gateway integration",
+          "Product feed, Meta CAPI, and purchase event tracking setup"
+        ]
+      },
+      {
+        "title": "Landing Pages & Website Redesigns",
+        "description": "High-converting campaign landing pages and full redesigns that fix outdated UX while protecting your existing SEO equity.",
+        "bullets": [
+          "Single-goal ad landing pages built for paid traffic ROAS",
+          "Full URL redirect mapping to preserve rankings during redesigns",
+          "Speed optimization, image compression, and Core Web Vitals remediation"
+        ]
+      }
+    ],
+    "whyMatters": [
+      "Speed directly impacts revenue: a slow or confusing mobile website loses high-intent visitors before they ever read your offer, wasting both organic and paid traffic.",
+      "SEO and conversion start in the code: clean architecture, structured data, and clear user flows turn your website into a compounding sales asset rather than a static brochure."
+    ],
+    "whyChooseUs": [
+      "Platform recommendations are based on your business goals across Next.js, WordPress, and Shopify, never forced into one rigid template.",
+      "Web development, technical SEO, and analytics tracking are engineered together so every launch is immediately ready for search and paid campaigns."
+    ],
+    "pricingTable": {
+      "headers": [
+        "",
+        "Typical Range"
+      ],
+      "rows": [
+        [
+          "",
+          "Landing Page"
+        ],
+        [
+          "",
+          "৳XX,XXX – ৳XX,XXX"
+        ],
+        [
+          "",
+          "Business Website"
+        ],
+        [
+          "",
+          "৳XX,XXX – ৳XX,XXX"
+        ],
+        [
+          "",
+          "E-commerce Website"
+        ],
+        [
+          "",
+          "৳XX,XXX – ৳XXX,XXX"
+        ],
+        [
+          "",
+          "Website Redesign"
+        ],
+        [
+          "",
+          "৳XX,XXX – ৳XX,XXX"
+        ],
+        [
+          "",
+          "Pricing typically depends on size, complexity, platform, integrations, and timeline. A free consultation is available before any paid commitment, so you know the scope and cost before deciding."
+        ]
+      ],
+      "note": ""
+    },
+    "serviceAreas": "Mahedi Hasan builds websites for businesses based in Dhaka and across Bangladesh, as well as for clients worldwide, including the UAE, US, UK, Australia, and Canada. We've delivered projects for clients in 20+ countries across the globe, so businesses in Dhaka working with us benefit from local market familiarity, including bKash and Nagad payment integration for e-commerce builds and bilingual Bangla-English content structuring where relevant, alongside experience meeting international market expectations.\n\nGiven how mobile-heavy Bangladeshi internet usage is, every build we deliver is tested for mobile performance and load speed on typical local connection speeds, not just desktop conditions."
   },
   {
     "slug": "seo",
@@ -113,7 +233,7 @@ export const services: Service[] = [
     "tagline": "Search visibility built around your business goals",
     "overview": "Data-driven SEO services combining technical foundations, search intent, content, internal linking, local visibility, and authority building to grow qualified organic traffic and leads over time.",
     "icon": "Search",
-    "category": "seo",
+    "category": "seo-content",
     "benefits": [
       {
         "title": "Compounding traffic",
@@ -206,6 +326,30 @@ export const services: Service[] = [
       {
         "question": "How much do SEO services cost?",
         "answer": "SEO pricing depends on the market, site size, competition, technical condition, content requirements, and execution scope. A tailored scope is more useful than a generic package price."
+      },
+      {
+        "question": "How long does SEO take to show results?",
+        "answer": "Most sites see meaningful movement within three to six months, though an audit and initial technical fixes can be delivered within days. Timelines depend on your industry's competitiveness and your site's starting condition."
+      },
+      {
+        "question": "What's the difference between SEO and AI search optimization?",
+        "answer": "Traditional SEO targets Google's organic results. AI search optimization structures content so tools like ChatGPT and Perplexity can cite it directly in generated answers, increasingly important as more queries get answered without a click at all."
+      },
+      {
+        "question": "Can you help recover from a Google penalty?",
+        "answer": "Yes, penalty recovery starts with diagnosing whether the drop is algorithmic or a manual action, then building a documented path back, which we cover in more depth on our Penalty Recovery page."
+      },
+      {
+        "question": "Do you guarantee a #1 Google ranking?",
+        "answer": "No, no agency can honestly guarantee a specific ranking position, since Google's algorithm isn't controlled by any outside provider. We focus on transparent processes and reporting instead of promises we can't actually keep."
+      },
+      {
+        "question": "What's included in an SEO audit?",
+        "answer": "A technical review, on-page assessment, content gap analysis, and backlink quality check, delivered as a written report with prioritized recommendations you can act on with or without further work from us."
+      },
+      {
+        "question": "Do you serve businesses outside Bangladesh?",
+        "answer": "Yes, alongside Bangladeshi businesses, we work with clients in the US, UK, Australia, Canada, and UAE, using the same audit-first process regardless of location."
       }
     ],
     "relatedServices": [
@@ -216,7 +360,150 @@ export const services: Service[] = [
       "content-marketing"
     ],
     "metaTitle": "SEO Services for Business Growth",
-    "metaDescription": "Grow organic traffic and qualified leads with data-driven SEO services built for sustainable search visibility and business growth."
+    "metaDescription": "Grow organic traffic and qualified leads with data-driven SEO services built for sustainable search visibility and business growth.",
+    "heroHook": "Rankings that convert, built on technical health, topical authority, and visibility across both Google Search and AI answer engines, executed directly by one specialist.",
+    "offerings": [
+      {
+        "title": "Technical SEO & Site Health",
+        "description": "Fixing the underlying infrastructure that governs crawlability, indexation, site speed, mobile usability, and structured data.",
+        "bullets": [
+          "Full crawl, indexation, canonical, and redirect audits",
+          "Core Web Vitals optimization and render-blocking remediation",
+          "JSON-LD schema markup for organizations, services, products, and FAQs"
+        ]
+      },
+      {
+        "title": "Semantic SEO & Topical Authority",
+        "description": "Building structured topical maps, pillar pages, and internal link architectures that signal clear subject-matter authority to search engines.",
+        "bullets": [
+          "Entity-driven keyword research and search-intent clustering",
+          "Hub-and-spoke internal linking that strengthens commercial pages",
+          "Content briefs mapped to buyer questions and competitive gaps"
+        ]
+      },
+      {
+        "title": "On-Page & Commercial Page Optimization",
+        "description": "Aligning service pages, category pages, headings, and metadata with high-intent buyer searches so organic clicks turn into enquiries.",
+        "bullets": [
+          "Service and eCommerce category page optimization",
+          "Title tags, meta descriptions, and heading hierarchy refinement",
+          "Conversion path alignment so organic visitors take clear next steps"
+        ]
+      },
+      {
+        "title": "Local, Authority & AI Search (GEO/AEO)",
+        "description": "Expanding visibility across Google Map Packs, credible external mentions, and AI answer engines like ChatGPT, Gemini, and Perplexity.",
+        "bullets": [
+          "Answer-first content structuring for Google AI Overviews and LLMs",
+          "Ethical digital PR and relevance-based authority building",
+          "Google Search Console and GA4 conversion-focused monthly reporting"
+        ]
+      }
+    ],
+    "whyMatters": [
+      "High-intent organic traffic compounds: unlike paid ads that stop the day spend pauses, strong technical and topical SEO keeps capturing buyer demand month after month.",
+      "Search now spans Google and AI answers: structuring your site for both classic SERPs and generative engines ensures competitors do not own the recommendations in your category."
+    ],
+    "whyChooseUs": [
+      "Built on semantic SEO and entity architecture rather than outdated keyword stuffing or risky link schemes.",
+      "Technical fixes are implemented cleanly alongside content and conversion optimization so rankings actually produce qualified leads."
+    ],
+    "pricingTable": {
+      "headers": [
+        "",
+        "Starting Price"
+      ],
+      "rows": [
+        [
+          "",
+          "What's Covered"
+        ],
+        [
+          "",
+          "Best For"
+        ],
+        [
+          "",
+          "Essential"
+        ],
+        [
+          "",
+          "৳25,000/month"
+        ],
+        [
+          "",
+          "On-page optimization, basic technical fixes, monthly reporting"
+        ],
+        [
+          "",
+          "Small businesses, single-location"
+        ],
+        [
+          "",
+          "Growth"
+        ],
+        [
+          "",
+          "৳45,000/month"
+        ],
+        [
+          "",
+          "Full technical SEO, content strategy, link building, local SEO"
+        ],
+        [
+          "",
+          "Growing businesses, multi-page sites"
+        ],
+        [
+          "",
+          "Ecommerce / Advanced"
+        ],
+        [
+          "",
+          "৳75,000/month"
+        ],
+        [
+          "",
+          "Product/category optimization, advanced link building, AI search optimization"
+        ],
+        [
+          "",
+          "Ecommerce stores, competitive industries"
+        ],
+        [
+          "",
+          "Enterprise / International"
+        ],
+        [
+          "",
+          "Custom Quote"
+        ],
+        [
+          "",
+          "Multi-market strategy, dedicated reporting, penalty recovery if needed"
+        ],
+        [
+          "",
+          "Large sites, international expansion"
+        ],
+        [
+          "",
+          "A free initial audit and consultation is included before any paid commitment, so you know exactly what you're paying for."
+        ]
+      ],
+      "note": ""
+    },
+    "serviceAreas": [
+      "Dhaka",
+      "Chittagong",
+      "Sylhet",
+      "Bangladesh-wide",
+      "United States",
+      "United Kingdom",
+      "Canada",
+      "Australia",
+      "UAE"
+    ]
   },
   {
     "slug": "technical-seo",
@@ -225,7 +512,7 @@ export const services: Service[] = [
     "tagline": "A crawlable, indexable, fast foundation",
     "overview": "Deep technical audits and fixes covering crawlability, indexation, site speed, and structured data so search engines can find and rank your content.",
     "icon": "Settings2",
-    "category": "seo",
+    "category": "seo-content",
     "benefits": [
       {
         "title": "Better crawl efficiency",
@@ -297,14 +584,209 @@ export const services: Service[] = [
       {
         "question": "What's the difference between SEO and technical SEO?",
         "answer": "Technical SEO focuses on the infrastructure — crawlability, speed, indexation — that allows broader SEO and content efforts to work."
+      },
+      {
+        "question": "How is technical SEO different from on-page SEO?",
+        "answer": "Technical SEO addresses the infrastructure that lets search engines crawl, index, and understand your site speed, structured data, architecture. On-page SEO addresses the content and metadata on individual pages. Both matter, and technical issues can undermine even strong content work."
+      },
+      {
+        "question": "Do I need a technical SEO audit if my site looks fine to visitors?",
+        "answer": "Yes, often, technical issues like poor crawlability or missing structured data are usually invisible to a regular visitor but directly affect how search engines evaluate your site."
+      },
+      {
+        "question": "How much does site speed actually affect rankings?",
+        "answer": "Page speed is a measured ranking factor, and it also affects visitor behavior directly, slow pages lose both rankings and conversions, which is why we treat it as a priority rather than a secondary concern."
+      },
+      {
+        "question": "Can you fix technical issues on any platform, or just specific ones?",
+        "answer": "We work across WordPress, Shopify, Webflow, and custom-built sites, the specific fixes vary by platform, but the diagnostic process is the same regardless of what your site runs on."
+      },
+      {
+        "question": "Do you provide ongoing technical monitoring, or just a one-time fix?",
+        "answer": "Both are available, a one-time audit and fix for sites needing a foundation reset, or ongoing monitoring for sites that want technical health tracked continuously."
       }
     ],
     "relatedServices": [
       "seo",
       "website-development"
     ],
-    "metaTitle": "Technical SEO Services",
-    "metaDescription": "Technical SEO audits and fixes for crawlability, indexation, and Core Web Vitals — the foundation your rankings depend on."
+    "metaTitle": "Technical SEO Audit & Core Web Vitals Fixes",
+    "metaDescription": "Technical SEO audits and fixes for crawlability, indexation, and Core Web Vitals — the foundation your rankings depend on.",
+    "heroHook": "A technically strong website gives search engines a clearer path to crawl, understand, and index your important pages. Mahedi Hasan provides technical SEO services that identify and fix crawlability, indexation, performance, structured data, rendering, and architecture issues that can limit organic visibility. We work with businesses across Bangladesh and international markets, including the US, UK, Australia, Canada, and UAE.",
+    "quote": "Most sites don't have a content problem. They have a foundation problem that content work can't fix, no matter how good the writing is.",
+    "offerings": [
+      {
+        "title": "CRAWLABILITY & INDEXATION",
+        "description": "If Google can't find and index your pages properly, nothing else about your SEO strategy matters. A page search engines can't find is a page that doesn't exist as far as rankings are concerned.",
+        "bullets": [
+          "XML Sitemap Optimization: Making sure your sitemap accurately reflects what should actually be indexed.",
+          "Robots.txt Review: Confirming you're not accidentally blocking pages search engines should be crawling.",
+          "Crawl Budget Analysis: Identifying wasted crawl activity on low-value pages that pulls attention from ones that matter.",
+          "Orphan Page & Broken Link Fixes: Finding pages with no internal links pointing to them, and links that lead nowhere."
+        ]
+      },
+      {
+        "title": "SITE SPEED & CORE WEB VITALS",
+        "description": "Speed is both a ranking factor and a conversion factor, fixing it serves two goals at once. A three-second delay in load time is enough to send a meaningful share of visitors somewhere else.",
+        "bullets": [
+          "Page Speed Audits: Identifying exactly what's slowing pages down, not just reporting a generic score.",
+          "Image & Asset Optimization: Compression and format fixes that cut load time without visibly hurting quality.",
+          "Core Web Vitals Fixes: Addressing loading, interactivity, and visual stability metrics Google actively measures.",
+          "Mobile Performance Optimization: Making sure speed holds up on real mobile connections, not just desktop broadband."
+        ]
+      },
+      {
+        "title": "STRUCTURED DATA & SCHEMA MARKUP",
+        "description": "Helping search engines understand exactly what's on the page, not just that something is there. Structured data doesn't guarantee a rich result, but skipping it guarantees you're not eligible for one.",
+        "bullets": [
+          "Schema Markup Implementation: Product, review, FAQ, and article schema, matched to what each page actually contains.",
+          "Rich Result Eligibility: Structuring data so pages qualify for enhanced search listings where relevant.",
+          "Schema Validation & Testing: Confirming markup is implemented correctly, not just present.",
+          "Local Business Schema: Structured data that supports local search and Google Business Profile visibility."
+        ]
+      },
+      {
+        "title": "SITE ARCHITECTURE & TECHNICAL CLEANUP",
+        "description": "The underlying structure that determines whether search engines understand how your site fits together. Search engines reward sites that are easy to understand, technical clutter works against that even when the content itself is strong.",
+        "bullets": [
+          "URL Structure Review: Clean, logical URLs that reflect site hierarchy instead of generated strings.",
+          "Duplicate Content Resolution: Canonical tags and redirects fixed where the same content is competing against itself.",
+          "HTTPS & Security Configuration: Confirming certificates and security setup meet current standards.",
+          "Mobile-Friendliness & Responsive Fixes: Addressing layout or functionality issues specific to mobile crawling and indexing."
+        ]
+      },
+      {
+        "title": "ONGOING TECHNICAL MONITORING",
+        "description": "Technical health isn't a one-time fix, sites drift out of good shape as content and code accumulate. Available as a separate ongoing service - see our [SEO Strategy & Consulting] page for how ongoing technical monitoring fits into a broader retainer.",
+        "bullets": [
+          "Regular Crawl Health Checks: Catching new indexation issues before they compound.",
+          "Core Web Vitals Monitoring: Tracking performance metrics over time, not just at a single audit snapshot.",
+          "Search Console Error Tracking: Monitoring for crawl errors, security issues, and manual actions as they appear.",
+          "Technical Regression Prevention: Flagging when a site update accidentally reintroduces a fixed issue."
+        ]
+      }
+    ],
+    "whyMatters": [
+      "Content and link building work harder and produce better results faster once the technical foundation underneath them is solid.",
+      "Rankings Can't Outrun a Broken Foundation",
+      "No amount of content strategy compensates for pages Google can't properly crawl or index in the first place.",
+      "Speed Affects Both Rankings and Revenue",
+      "Slow-loading pages lose rankings and lose visitors before they even see what you're offering, it's a compounding cost, not a one-time inconvenience.",
+      "Technical Debt Accumulates Quietly",
+      "Small issues, a missing sitemap update, an unnoticed redirect chain build up over time until they're collectively suppressing a meaningful share of your traffic.",
+      "A Clean Foundation Makes Everything Else Work Better",
+      "Content, link building, and local SEO all perform better once crawlability and speed aren't working against them."
+    ],
+    "whyChooseUs": [
+      "\"Most sites don't have a content problem. They have a foundation problem that content work can't fix, no matter how good the writing is.\" Crawl & Indexation Fixes | Core Web Vitals Optimization | Structured Data Implementation",
+      "Technical SEO covers a lot of ground, here's how we break it down.",
+      "If Google can't find and index your pages properly, nothing else about your SEO strategy matters.",
+      "* XML Sitemap Optimization: Making sure your sitemap accurately reflects what should actually be indexed. * Robots.txt Review: Confirming you're not accidentally blocking pages search engines should be crawling. * Crawl Budget Analysis: Identifying wasted crawl activity on low-value pages that pulls attention from ones that matter. * Orphan Page & Broken Link Fixes: Finding pages with no internal links pointing to them, and links that lead nowhere. A page search engines can't find is a page that doesn't exist as far as rankings are concerned.",
+      "Speed is both a ranking factor and a conversion factor, fixing it serves two goals at once.",
+      "* Page Speed Audits: Identifying exactly what's slowing pages down, not just reporting a generic score. * Image & Asset Optimization: Compression and format fixes that cut load time without visibly hurting quality. * Core Web Vitals Fixes: Addressing loading, interactivity, and visual stability metrics Google actively measures. * Mobile Performance Optimization: Making sure speed holds up on real mobile connections, not just desktop broadband. A three-second delay in load time is enough to send a meaningful share of visitors somewhere else.",
+      "Helping search engines understand exactly what's on the page, not just that something is there.",
+      "* Schema Markup Implementation: Product, review, FAQ, and article schema, matched to what each page actually contains. * Rich Result Eligibility: Structuring data so pages qualify for enhanced search listings where relevant. * Schema Validation & Testing: Confirming markup is implemented correctly, not just present. * Local Business Schema: Structured data that supports local search and Google Business Profile visibility. Structured data doesn't guarantee a rich result, but skipping it guarantees you're not eligible for one.",
+      "The underlying structure that determines whether search engines understand how your site fits together.",
+      "* URL Structure Review: Clean, logical URLs that reflect site hierarchy instead of generated strings. * Duplicate Content Resolution: Canonical tags and redirects fixed where the same content is competing against itself. * HTTPS & Security Configuration: Confirming certificates and security setup meet current standards. * Mobile-Friendliness & Responsive Fixes: Addressing layout or functionality issues specific to mobile crawling and indexing. Search engines reward sites that are easy to understand, technical clutter works against that even when the content itself is strong.",
+      "Technical health isn't a one-time fix, sites drift out of good shape as content and code accumulate.",
+      "* Regular Crawl Health Checks: Catching new indexation issues before they compound. * Core Web Vitals Monitoring: Tracking performance metrics over time, not just at a single audit snapshot. * Search Console Error Tracking: Monitoring for crawl errors, security issues, and manual actions as they appear. * Technical Regression Prevention: Flagging when a site update accidentally reintroduces a fixed issue. Available as a separate ongoing service - see our [SEO Strategy & Consulting] page for how ongoing technical monitoring fits into a broader retainer. Why Your Business Needs Real Technical SEO Work Content and link building work harder and produce better results faster once the technical foundation underneath them is solid. Rankings Can't Outrun a Broken Foundation No amount of content strategy compensates for pages Google can't properly crawl or index in the first place.",
+      "Slow-loading pages lose rankings and lose visitors before they even see what you're offering, it's a compounding cost, not a one-time inconvenience.",
+      "Small issues, a missing sitemap update, an unnoticed redirect chain build up over time until they're collectively suppressing a meaningful share of your traffic. A Clean Foundation Makes Everything Else Work Better Content, link building, and local SEO all perform better once crawlability and speed aren't working against them. Why We're Different",
+      "Technical fixes, content, and development work together under one roof, so a technical recommendation isn't disconnected from what your dev team can actually implement.",
+      "No generic technical checklist applied regardless of your site. We find the specific issues actually suppressing your rankings, then fix those first. Local & International Technical Experience Based in Dhaka. Working with clients across Bangladesh, the US, UK, Australia, Canada, and UAE. Transparent, Review-Based Process Every technical change goes through your review before it touches the live site.",
+      "Sitemap, robots.txt, and internal linking cleaned up so search engines can actually find your important pages.",
+      "Core Web Vitals and mobile performance addressed at the source, not patched around.",
+      "Schema markup matched to what each page actually contains, tested for correctness.",
+      "URL structure, duplicate content, and security configuration brought up to current standards.",
+      "Technical health tracked over time, so new issues get caught before they compound.",
+      "Every change reviewed and approved by you before it goes live."
+    ],
+    "pricingTable": {
+      "headers": [
+        "",
+        "Starting Price"
+      ],
+      "rows": [
+        [
+          "",
+          "What Drives the Cost"
+        ],
+        [
+          "",
+          "Typical Delivery"
+        ],
+        [
+          "",
+          "Technical Audit Only"
+        ],
+        [
+          "",
+          "৳20,000"
+        ],
+        [
+          "",
+          "Full diagnostic report, prioritized recommendations"
+        ],
+        [
+          "",
+          "~1 week"
+        ],
+        [
+          "",
+          "Standard Technical Fix"
+        ],
+        [
+          "",
+          "৳40,000"
+        ],
+        [
+          "",
+          "Audit plus implementation for a small-to-medium site"
+        ],
+        [
+          "",
+          "~2–3 weeks"
+        ],
+        [
+          "",
+          "Advanced Technical Overhaul"
+        ],
+        [
+          "",
+          "৳80,000"
+        ],
+        [
+          "",
+          "Larger site, complex architecture, extensive cleanup"
+        ],
+        [
+          "",
+          "~4–6 weeks"
+        ],
+        [
+          "",
+          "Ongoing Technical Monitoring"
+        ],
+        [
+          "",
+          "৳15,000/month"
+        ],
+        [
+          "",
+          "Continuous monitoring, regression prevention, monthly reporting"
+        ],
+        [
+          "",
+          "Ongoing"
+        ],
+        [
+          "",
+          "Included at every tier:"
+        ]
+      ],
+      "note": ""
+    },
+    "serviceAreas": "Mahedi Hasan is based in Dhaka and provides technical SEO services for businesses across Bangladesh and clients in the UAE, US, UK, Australia, and Canada, 20+ countries so far. Hosting environments, common CMS platforms, and connection speeds vary by region, and our recommendations account for that instead of applying one market's technical assumptions everywhere.\n\nFor businesses in Bangladesh, that includes prioritizing mobile performance specifically, since most local search traffic arrives on mobile connections that are more sensitive to unoptimized page weight than desktop broadband."
   },
   {
     "slug": "off-page-seo",
@@ -313,7 +795,7 @@ export const services: Service[] = [
     "tagline": "Build the authority and trust your rankings need",
     "overview": "A sustainable off-page SEO programme focused on digital PR, relevant link acquisition, citations, brand mentions, and authority signals that support long-term organic visibility.",
     "icon": "Link2",
-    "category": "seo",
+    "category": "seo-content",
     "benefits": [
       {
         "title": "Relevant authority",
@@ -395,6 +877,26 @@ export const services: Service[] = [
       {
         "question": "How long does off-page SEO take?",
         "answer": "Authority building is cumulative. Early improvements may appear within a few months, while stronger competitive gains usually require consistent work over a longer period."
+      },
+      {
+        "question": "Why not just buy links to move faster?",
+        "answer": "Bought links, especially in bulk, carry real penalty risk, Google's systems are increasingly good at detecting unnatural link patterns, and a resulting penalty typically costs far more time to recover from than the links would have saved."
+      },
+      {
+        "question": "How many links will I get each month?",
+        "answer": "It depends on your plan and industry, and we won't promise a fixed number regardless of outreach conditions, quality and relevance matter more than hitting an arbitrary count."
+      },
+      {
+        "question": "Do you guarantee placement on specific high-authority sites?",
+        "answer": "No, publication decisions belong to the sites we're pitching, not to us. We pursue genuinely relevant, high-quality targets, but final acceptance is always the publisher's call."
+      },
+      {
+        "question": "What happens if my site already has some low-quality or spammy backlinks?",
+        "answer": "We review your existing backlink profile as part of the initial audit and can prepare a disavow file for genuinely harmful links, separate from the ongoing outreach work."
+      },
+      {
+        "question": "Do you build links for businesses outside Bangladesh?",
+        "answer": "Yes, alongside Bangladeshi businesses, we build authority for clients in the US, UK, Australia, Canada, and UAE."
       }
     ],
     "relatedServices": [
@@ -404,7 +906,177 @@ export const services: Service[] = [
       "local-seo"
     ],
     "metaTitle": "Off-Page SEO Services | Link Building & Digital PR",
-    "metaDescription": "Sustainable off-page SEO services covering relevant link building, digital PR, citations, brand mentions, and authority growth."
+    "metaDescription": "Sustainable off-page SEO services covering relevant link building, digital PR, citations, brand mentions, and authority growth.",
+    "heroHook": "Strong search visibility does not come from on-page optimization alone. External links, brand mentions, publisher relationships, and other off-page signals can contribute to how a website is discovered, understood, and evaluated. Mahedi Hasan provides off-page SEO and link building services built around relevance, editorial quality, and manual outreach. We identify realistic opportunities, create useful content where needed, and pursue placements that make sense for the publication, audience, and target page. Our campaigns support businesses in Bangladesh and international markets, including the US, UK, Australia, Canada, and UAE.",
+    "quote": "The links that actually help a site are the ones that would exist even if Google didn't. A link earned because the content deserved it holds up. A link bought because a tool made it easy usually doesn't.",
+    "offerings": [
+      {
+        "title": "LINK PROSPECTING & OUTREACH",
+        "description": "Finding the right sites to pursue matters as much as the pitch itself. A hundred low-quality links rarely outperform ten genuinely relevant ones, and the risk profile isn't close.",
+        "bullets": [
+          "Relevant Site Identification: Finding publications and sites genuinely related to your industry, not just ones with a high metric score.",
+          "Editorial Quality Assessment: Vetting sites for real editorial standards before pursuing a placement.",
+          "Personalized Outreach: Pitches written for the specific publication, not a mail-merged template sent to five hundred sites at once.",
+          "Relationship Building: Maintaining ongoing relationships with publishers rather than treating every outreach as a one-time transaction."
+        ]
+      },
+      {
+        "title": "GUEST POSTING & CONTENT PLACEMENT",
+        "description": "Contributing genuinely useful content to sites your target audience already reads. A guest post that wouldn't get published on its own merit isn't a link building strategy, it's a liability waiting to be noticed.",
+        "bullets": [
+          "Guest Post Pitching: Identifying topics and publications where a contribution would add real value, not just a link.",
+          "Content Development: Writing genuinely useful articles, not thin content built solely to house a link.",
+          "Placement Negotiation: Securing publication on sites with actual traffic and editorial standards.",
+          "Anchor Text Strategy: Natural, varied anchor text that reads like normal writing, not an optimization pattern."
+        ]
+      },
+      {
+        "title": "BROKEN LINK & RESOURCE OUTREACH",
+        "description": "Finding existing opportunities where a link to your content genuinely improves someone else's page. This is link building that solves someone else's problem first, which is exactly why it tends to work.",
+        "bullets": [
+          "Broken Link Identification: Finding dead links on relevant sites that could be replaced with a link to your content.",
+          "Resource Page Outreach: Identifying curated resource pages where your content is a genuine fit.",
+          "Competitor Backlink Analysis: Finding where competitors are earning links, to identify opportunities you might be missing.",
+          "Digital PR & Content-Based Outreach: Pitching original research, data, or content genuinely newsworthy enough to earn coverage."
+        ]
+      },
+      {
+        "title": "LOCAL & INDUSTRY CITATIONS",
+        "description": "Building the kind of foundational authority that supports both rankings and trust. Citations won't carry a link building strategy alone, but skipping them leaves an easy foundation unbuilt.",
+        "bullets": [
+          "Local Citation Building: Consistent business listings across relevant directories, supporting local search visibility.",
+          "Industry Directory Submissions: Placement in directories genuinely relevant to your sector, not a mass submission to hundreds of low-quality ones.",
+          "NAP Consistency Audits: Making sure your business name, address, and phone number match everywhere they appear.",
+          "Social Signal Support: Profile and presence consistency that reinforces overall brand authority."
+        ]
+      },
+      {
+        "title": "BACKLINK MONITORING & DISAVOW SUPPORT",
+        "description": "Protecting the authority you've built and catching problems before they compound. Available as a separate ongoing service - see our [SEO Strategy & Consulting] page for how ongoing link monitoring fits into a broader retainer.",
+        "bullets": [
+          "Backlink Profile Monitoring: Tracking new links, both good and potentially harmful, as they appear.",
+          "Toxic Link Identification: Flagging spammy or manipulative links that could put your site at risk.",
+          "Disavow File Management: Preparing and submitting disavow requests where genuinely warranted.",
+          "Link Velocity Monitoring: Watching for unnatural link growth patterns that could draw unwanted algorithmic attention."
+        ]
+      }
+    ],
+    "whyMatters": [
+      "Authority built the slow way is authority that survives Google's next update. Authority bought the fast way often doesn't.",
+      "Manufactured Links Carry Real Penalty Risk",
+      "Bulk-bought links and link networks can trigger a manual action or algorithmic penalty that takes far longer to recover from than the links took to acquire.",
+      "Relevance Matters More Than Volume",
+      "A handful of links from genuinely relevant, respected sites in your industry typically carries more weight than a large volume of unrelated ones.",
+      "Authority Compounds, Slowly",
+      "Link building is one of the few SEO channels where the effect builds cumulatively over time, each earned link adds to a foundation, rather than resetting with each new campaign.",
+      "Your Backlink Profile Needs Active Protection",
+      "New links, including harmful ones from spam sites linking to you without your involvement, keep appearing whether you're actively building or not, monitoring catches problems before they compound."
+    ],
+    "whyChooseUs": [
+      "\"The links that actually help a site are the ones that would exist even if Google didn't. A link earned because the content deserved it holds up. A link bought because a tool made it easy usually doesn't.\" Manual, Relevance-Based Outreach | No Bulk Buying or Link Networks | Built to Last, Not Just to Rank",
+      "Authority gets built through several different channels, each with its own approach.",
+      "Finding the right sites to pursue matters as much as the pitch itself.",
+      "* Relevant Site Identification: Finding publications and sites genuinely related to your industry, not just ones with a high metric score. * Editorial Quality Assessment: Vetting sites for real editorial standards before pursuing a placement. * Personalized Outreach: Pitches written for the specific publication, not a mail-merged template sent to five hundred sites at once. * Relationship Building: Maintaining ongoing relationships with publishers rather than treating every outreach as a one-time transaction. A hundred low-quality links rarely outperform ten genuinely relevant ones, and the risk profile isn't close.",
+      "Contributing genuinely useful content to sites your target audience already reads.",
+      "* Guest Post Pitching: Identifying topics and publications where a contribution would add real value, not just a link. * Content Development: Writing genuinely useful articles, not thin content built solely to house a link. * Placement Negotiation: Securing publication on sites with actual traffic and editorial standards. * Anchor Text Strategy: Natural, varied anchor text that reads like normal writing, not an optimization pattern. A guest post that wouldn't get published on its own merit isn't a link building strategy, it's a liability waiting to be noticed.",
+      "Finding existing opportunities where a link to your content genuinely improves someone else's page.",
+      "* Broken Link Identification: Finding dead links on relevant sites that could be replaced with a link to your content. * Resource Page Outreach: Identifying curated resource pages where your content is a genuine fit. * Competitor Backlink Analysis: Finding where competitors are earning links, to identify opportunities you might be missing. * Digital PR & Content-Based Outreach: Pitching original research, data, or content genuinely newsworthy enough to earn coverage. This is link building that solves someone else's problem first, which is exactly why it tends to work.",
+      "Building the kind of foundational authority that supports both rankings and trust.",
+      "* Local Citation Building: Consistent business listings across relevant directories, supporting local search visibility. * Industry Directory Submissions: Placement in directories genuinely relevant to your sector, not a mass submission to hundreds of low-quality ones. * NAP Consistency Audits: Making sure your business name, address, and phone number match everywhere they appear. * Social Signal Support: Profile and presence consistency that reinforces overall brand authority. Citations won't carry a link building strategy alone, but skipping them leaves an easy foundation unbuilt.",
+      "Protecting the authority you've built and catching problems before they compound.",
+      "* Backlink Profile Monitoring: Tracking new links, both good and potentially harmful, as they appear. * Toxic Link Identification: Flagging spammy or manipulative links that could put your site at risk. * Disavow File Management: Preparing and submitting disavow requests where genuinely warranted. * Link Velocity Monitoring: Watching for unnatural link growth patterns that could draw unwanted algorithmic attention. Available as a separate ongoing service - see our [SEO Strategy & Consulting] page for how ongoing link monitoring fits into a broader retainer. Why Your Business Needs Real Link Building Work Authority built the slow way is authority that survives Google's next update. Authority bought the fast way often doesn't. Manufactured Links Carry Real Penalty Risk Bulk-bought links and link networks can trigger a manual action or algorithmic penalty that takes far longer to recover from than the links took to acquire.",
+      "A handful of links from genuinely relevant, respected sites in your industry typically carries more weight than a large volume of unrelated ones. Authority Compounds, Slowly Link building is one of the few SEO channels where the effect builds cumulatively over time, each earned link adds to a foundation, rather than resetting with each new campaign. Your Backlink Profile Needs Active Protection New links, including harmful ones from spam sites linking to you without your involvement, keep appearing whether you're actively building or not, monitoring catches problems before they compound. Why We're Different",
+      "Outreach, content, and monitoring handled by people who actually understand your industry, not an outsourced link-buying operation running the same playbook for every client. Manual Outreach, Not Automation Every pitch is written for the specific publication we're reaching out to no mail-merged templates blasted to hundreds of sites at once.",
+      "Based in Dhaka. Building authority for clients across Bangladesh, the US, UK, Australia, Canada, and UAE. Transparent, Review-Based Process You see exactly which sites we're pursuing and which links get placed, with full visibility into the process.",
+      "Relevant, editorially credible sites identified and pursued through personalized outreach, not automation.",
+      "Genuinely useful content placed on sites your audience actually reads.",
+      "Opportunities that solve a publisher's problem first, earning links as a natural byproduct.",
+      "Consistent, accurate business listings that support both rankings and trust.",
+      "Ongoing tracking of your link profile, with disavow support where genuinely needed.",
+      "Full visibility into which sites are being pursued and which links get placed."
+    ],
+    "pricingTable": {
+      "headers": [
+        "",
+        "Starting Price"
+      ],
+      "rows": [
+        [
+          "",
+          "What's Covered"
+        ],
+        [
+          "",
+          "Best For"
+        ],
+        [
+          "",
+          "Foundation"
+        ],
+        [
+          "",
+          "৳25,000/month"
+        ],
+        [
+          "",
+          "Local citations, basic outreach, 2-3 placements monthly"
+        ],
+        [
+          "",
+          "Small businesses starting from a limited backlink profile"
+        ],
+        [
+          "",
+          "Growth"
+        ],
+        [
+          "",
+          "৳50,000/month"
+        ],
+        [
+          "",
+          "Guest posting, broken link outreach, 5-8 placements monthly"
+        ],
+        [
+          "",
+          "Businesses building competitive authority"
+        ],
+        [
+          "",
+          "Authority"
+        ],
+        [
+          "",
+          "৳90,000/month"
+        ],
+        [
+          "",
+          "Digital PR, content-based outreach, 10+ placements monthly"
+        ],
+        [
+          "",
+          "Competitive industries needing aggressive authority building"
+        ],
+        [
+          "",
+          "Custom Campaign"
+        ],
+        [
+          "",
+          "Custom Quote"
+        ],
+        [
+          "",
+          "Large-scale outreach, dedicated content development"
+        ],
+        [
+          "",
+          "Large sites, major market expansion"
+        ]
+      ],
+      "note": ""
+    },
+    "serviceAreas": "Mahedi Hasan is based in Dhaka and provides link building services for businesses across Bangladesh and clients in the UAE, US, UK, Australia, and Canada, 20+ countries so far. Relevant publications and industry sites differ meaningfully by region, and outreach targeting accounts for that instead of pursuing the same site list regardless of where your business actually operates.\n\nFor businesses in Bangladesh, that includes both local citation building on directories relevant to the Bangladeshi market and outreach to international publications where a business's audience genuinely extends beyond it."
   },
   {
     "slug": "seo-content-writing",
@@ -413,7 +1085,7 @@ export const services: Service[] = [
     "tagline": "Content that earns visibility and moves readers to act",
     "overview": "Research-led SEO content writing for service pages, landing pages, blog articles, topical clusters, product content, and local pages that connect search intent with business goals.",
     "icon": "FilePenLine",
-    "category": "seo",
+    "category": "seo-content",
     "benefits": [
       {
         "title": "Intent-led content",
@@ -495,6 +1167,58 @@ export const services: Service[] = [
       {
         "question": "Do you use AI to write content?",
         "answer": "Research, judgment, accuracy, originality, and usefulness come first. Any tools are treated as assistants, not substitutes for subject understanding and editorial review."
+      },
+      {
+        "question": "What is an SEO & blog writing service?",
+        "answer": "An SEO and blog writing service combines topic research, search-intent analysis, content planning, writing, editing, and relevant on-page SEO considerations to create useful articles for a business website."
+      },
+      {
+        "question": "What is included in your SEO blog writing service?",
+        "answer": "Depending on the selected scope, it can include keyword and topic research, search-intent analysis, SERP research, competitor content analysis, content briefs, SEO blog writing, editing, internal-link recommendations, metadata recommendations, content refreshes, and performance support."
+      },
+      {
+        "question": "How do you choose keywords for blog content?",
+        "answer": "We consider the business, audience, market, search intent, existing website content, competition, topic relevance, and potential business value. We do not select topics based only on search volume."
+      },
+      {
+        "question": "How long should an SEO blog post be?",
+        "answer": "There is no universal word count that guarantees better rankings. The appropriate length depends on the topic, search intent, audience, competition, and the amount of information needed to satisfy the searcher. Google explicitly says it does not have a preferred word count."
+      },
+      {
+        "question": "Do you guarantee Google rankings?",
+        "answer": "No. We do not guarantee first-page rankings or specific ranking positions. Search performance depends on many factors beyond the writing itself."
+      },
+      {
+        "question": "Do you update old blog posts?",
+        "answer": "Yes. We can review and refresh existing content when it has become outdated, incomplete, poorly structured, or less competitive."
+      },
+      {
+        "question": "Do you create topic clusters?",
+        "answer": "Yes, where a topic-cluster approach is appropriate. We can help identify supporting topics and connect relevant articles to broader pillar, service, product, or category pages through internal linking."
+      },
+      {
+        "question": "Can you write about technical or specialized subjects?",
+        "answer": "Yes, depending on the subject and available expertise. For specialist topics, we may require client-provided documentation, subject-matter expert input, interviews, references, or additional research to ensure the content is accurate and useful."
+      },
+      {
+        "question": "Can you use information from our internal team?",
+        "answer": "Yes. Client interviews, internal documentation, product information, customer questions, expert input, and proprietary information can help make content more specific and useful."
+      },
+      {
+        "question": "Do you publish the articles?",
+        "answer": "Publish-ready formatting is included within the standard scope. CMS publishing can be added where agreed."
+      },
+      {
+        "question": "How many blog posts should a business publish each month?",
+        "answer": "There is no universal number. The right publishing cadence depends on your available topics, search opportunities, content quality, resources, competition, approval workflow, and business goals. A smaller number of genuinely useful articles can be more appropriate than publishing large volumes of repetitive content."
+      },
+      {
+        "question": "Do you write SEO blog content in Bangla?",
+        "answer": "Yes, where included in the project scope. We can support English, Bangla, or bilingual content depending on the target audience and market."
+      },
+      {
+        "question": "Do you provide SEO blog writing outside Bangladesh?",
+        "answer": "Yes. Mahedi Hasan supports businesses in Bangladesh and international markets, including the US, UK, Australia, Canada, and UAE."
       }
     ],
     "relatedServices": [
@@ -504,7 +1228,52 @@ export const services: Service[] = [
       "creative-content"
     ],
     "metaTitle": "SEO Content Writing Services | Pages, Blogs & Topic Clusters",
-    "metaDescription": "Research-led SEO content writing for service pages, blogs, topical authority clusters, local pages, and conversion-focused website content."
+    "metaDescription": "Research-led SEO content writing for service pages, blogs, topical authority clusters, local pages, and conversion-focused website content.",
+    "heroHook": "SEO blog content should do more than target a keyword. It should answer the right search, provide useful information, demonstrate appropriate expertise, and give readers a clear reason to keep reading. Mahedi Hasan provides SEO & Blog Writing Service in Bangladesh for SMEs, startups, ecommerce businesses, and established brands, with content support for international markets including the US, UK, Australia, Canada, and UAE.",
+    "whyChooseUs": [
+      "Content, SEO, website, and digital marketing work can be coordinated through one in-house team. This reduces the need to manage separate providers when a content project also involves SEO strategy, website implementation, or broader digital marketing work.",
+      "Our writers do not have to work completely separately from the SEO requirements of the website. Research, content structure, internal linking, search intent, and wider site architecture can be considered together.",
+      "We do not treat every article as a fixed word-count assignment. We first determine what the content needs to accomplish, who it is for, what search it should address, and where it fits within the wider website.",
+      "Content is reviewed for clarity, structure, relevance, brand voice, and alignment with the agreed brief before final delivery. Where specialist knowledge is required, client input and subject-matter expertise can be incorporated rather than relying on unsupported assumptions.",
+      "Publishing is not necessarily the end of the content lifecycle. We can review existing content and recommend updates when information, search intent, competition, or business priorities change.",
+      "Mahedi Hasan is based in Dhaka and supports businesses across Bangladesh and international markets, including the US, UK, Australia, Canada, and UAE. Where relevant, research can consider local terminology, audience expectations, language, and market-specific search behavior."
+    ],
+    "pricingTable": {
+      "headers": [
+        "Plan",
+        "Starting Price",
+        "What's Covered",
+        "Best For"
+      ],
+      "rows": [
+        [
+          "Per-Article",
+          "From ৳3,500/article",
+          "Individual SEO article within the agreed scope, including keyword/topic research",
+          "Occasional content needs"
+        ],
+        [
+          "Growth",
+          "From ৳20,000/month",
+          "4–5 agreed articles per month, with research and SEO structure",
+          "Consistent blog publishing"
+        ],
+        [
+          "Comprehensive",
+          "From ৳35,000/month",
+          "8–10 agreed articles per month, plus selected content refresh support",
+          "Active content programs"
+        ],
+        [
+          "Enterprise",
+          "Custom Quote",
+          "High-volume, multi-market, specialist, or technically complex content",
+          "Larger content operations"
+        ]
+      ],
+      "note": ""
+    },
+    "serviceAreas": "Mahedi Hasan provides SEO and blog writing services for businesses across Bangladesh, including Dhaka and other locations. Where relevant, content research can consider English and Bangla search behavior, local terminology, audience needs, and market context. We also support businesses targeting international markets, including the United States, United Kingdom, Australia, Canada, the UAE, and other international markets. International SEO content is adapted to the intended audience rather than simply translating an existing article word for word."
   },
   {
     "slug": "local-seo",
@@ -513,7 +1282,7 @@ export const services: Service[] = [
     "tagline": "Dominate Google Maps, the Local Pack, and neighborhood search queries",
     "overview": "Local SEO services ensure your business stands out when nearby customers search on Google Maps and 'near me' queries. I optimize Google Business Profiles, establish NAP citation consistency across Bangladeshi and international directories, and build location-specific on-page signals that turn local searchers into phone calls and store visits.",
     "icon": "MapPin",
-    "category": "seo",
+    "category": "seo-content",
     "benefits": [
       {
         "title": "Google Local Pack dominance",
@@ -629,6 +1398,26 @@ export const services: Service[] = [
       {
         "question": "What activities take place in the first month of local SEO?",
         "answer": "Month one focuses heavily on foundational cleanup: reclaiming or verifying your GBP, conducting a deep NAP audit to fix contradictory phone numbers and addresses across directories, updating primary and secondary categories, and implementing localized JSON-LD schema on your website."
+      },
+      {
+        "question": "What's the Google Map Pack, and why does it matter?",
+        "answer": "It's the three-business block that appears at the top of local search results, and it captures the majority of clicks for location-based searches. Appearing there consistently takes a combination of profile quality, on-page local signals, and review authority working together."
+      },
+      {
+        "question": "How is local SEO different from regular SEO?",
+        "answer": "Regular SEO targets broad, often national visibility. Local SEO focuses specifically on ranking for searches tied to a location, \"near me\" searches, city-specific terms, and depends heavily on your Google Business Profile and citation consistency, which general SEO doesn't address."
+      },
+      {
+        "question": "Can you manage multiple business locations?",
+        "answer": "Yes, multi-location management is available, with each profile optimized individually and consolidated reporting so you can see performance across all locations at once."
+      },
+      {
+        "question": "How do you generate reviews without violating Google's policies?",
+        "answer": "We use practical, compliant approaches, making it easy for genuinely satisfied customers to leave a review, rather than incentivized or fake reviews, which risk your entire profile being suspended."
+      },
+      {
+        "question": "Do you provide local SEO for businesses outside Bangladesh?",
+        "answer": "Yes, alongside Bangladeshi businesses, we provide local SEO for clients in the US, UK, Australia, Canada, and UAE."
       }
     ],
     "relatedServices": [
@@ -638,7 +1427,179 @@ export const services: Service[] = [
       "cro"
     ],
     "metaTitle": "Local SEO Services in Bangladesh | Mahedi Hasan",
-    "metaDescription": "Rank higher on Google Maps and local search across Dhaka, Chittagong, and Bangladesh. Google Business Profile optimization, citations, and reviews."
+    "metaDescription": "Rank higher on Google Maps and local search across Dhaka, Chittagong, and Bangladesh. Google Business Profile optimization, citations, and reviews.",
+    "heroHook": "Get found by customers searching for your products or services nearby. Mahedi Hasan improves local visibility through Google Business Profile optimization, local website signals, citations, reviews, and location-based search strategy. We help businesses in Bangladesh and international markets, including the US, UK, Australia, Canada, and UAE.",
+    "quote": "A customer searching nearby has already decided to buy something close to now. Losing that click to a competitor with a more complete listing is one of the more avoidable ways to lose business.",
+    "offerings": [
+      {
+        "title": "GOOGLE BUSINESS PROFILE MANAGEMENT",
+        "description": "Often the first thing a potential customer sees, before they ever reach your website. A profile set up once and never touched again tends to lose ground to competitors actively managing theirs.",
+        "bullets": [
+          "Profile Setup & Category Optimization: Getting the business category and details right, since miscategorization quietly suppresses visibility.",
+          "Business Description Writing: Descriptions written for both search relevance and genuine reader conversion.",
+          "Photo & Post Management: Regular photo uploads and Google Posts that keep the profile active and engaging.",
+          "Q&A Monitoring & Review Response: Managing the profile's ongoing activity, not just setting it up once and leaving it."
+        ]
+      },
+      {
+        "title": "LOCAL KEYWORD & ON-PAGE OPTIMIZATION",
+        "description": "Making sure your site itself signals the right location to search engines, not just your Google profile. Local rankings depend on your site reinforcing the same location signals your Business Profile is sending.",
+        "bullets": [
+          "Location-Based Keyword Research: Identifying the specific terms local customers use, including neighborhood and area-specific searches.",
+          "City & Service-Area Page Optimization: Building or refining pages that clearly establish where you operate.",
+          "Local Schema Markup: Structured data that helps Google understand your business type and service area precisely.",
+          "NAP Consistency on Page: Making sure your name, address, and phone number are accurate and consistent on your own site."
+        ]
+      },
+      {
+        "title": "CITATION BUILDING & CONSISTENCY",
+        "description": "Building the foundational trust signals that support local rankings across the web. Inconsistent business information across the web is one of the more common, avoidable drags on local ranking potential.",
+        "bullets": [
+          "Local Directory Citations: Consistent listings across relevant local and industry-specific directories.",
+          "NAP Consistency Audits: Finding and fixing mismatched business details across every existing citation.",
+          "Duplicate Listing Cleanup: Removing or merging duplicate profiles that dilute local ranking signals.",
+          "Industry-Specific Directory Placement: Listings on directories genuinely relevant to your specific business category."
+        ]
+      },
+      {
+        "title": "REVIEW GENERATION & MANAGEMENT",
+        "description": "Reviews influence both rankings and whether a customer actually chooses you over the next listing. A steady flow of genuine reviews, responded to consistently, is one of the stronger local trust signals available.",
+        "bullets": [
+          "Review Generation Strategy: Practical, policy-compliant approaches to encouraging genuine customer reviews.",
+          "Review Response Management: Timely, thoughtful responses to both positive and negative reviews.",
+          "Review Monitoring: Tracking new reviews across platforms so nothing goes unanswered for long.",
+          "Reputation Signal Reporting: Regular visibility into how your review profile compares to nearby competitors."
+        ]
+      },
+      {
+        "title": "MAP PACK & LOCAL RANKING TRACKING",
+        "description": "Understanding exactly where you stand in local results, not just guessing based on your own searches. Available as a separate ongoing service - see our [SEO Strategy & Consulting] page for how ongoing local tracking fits into a broader retainer.",
+        "bullets": [
+          "Local Rank Tracking: Monitoring Map Pack and organic local rankings for your key terms and service areas.",
+          "Competitor Local Analysis: Understanding what nearby competitors are doing well that's outranking you.",
+          "Insights & Performance Reporting: Tracking calls, direction requests, and profile views through Business Profile Insights.",
+          "Ongoing Optimization Adjustments: Refining the strategy based on what the ranking data actually shows."
+        ]
+      }
+    ],
+    "whyMatters": [
+      "For a business tied to a physical location or service area, local visibility often matters more than broad national rankings ever will.",
+      "The Map Pack Captures Most of the Local Click",
+      "Falling outside those top three local results means losing the majority of location-based search traffic to whichever competitors made it in.",
+      "A Neglected Profile Loses to an Active One",
+      "Google increasingly favors profiles showing regular activity, posts, photo updates, review responses, over ones set up once and forgotten.",
+      "Inconsistent Listings Quietly Undermine Trust",
+      "Mismatched business details across directories confuse both search engines and potential customers trying to reach you.",
+      "Reviews Compound Into Real Competitive Advantage",
+      "A stronger review profile than nearby competitors becomes a genuine differentiator, not just a vanity metric."
+    ],
+    "whyChooseUs": [
+      "\"A customer searching nearby has already decided to buy something close to now. Losing that click to a competitor with a more complete listing is one of the more avoidable ways to lose business.\" Google Business Profile Management | Map Pack Optimization | Citation & Review Authority",
+      "Ranking locally depends on several signals working together, not any single fix.",
+      "Often the first thing a potential customer sees, before they ever reach your website.",
+      "* Profile Setup & Category Optimization: Getting the business category and details right, since miscategorization quietly suppresses visibility. * Business Description Writing: Descriptions written for both search relevance and genuine reader conversion. * Photo & Post Management: Regular photo uploads and Google Posts that keep the profile active and engaging. * Q&A Monitoring & Review Response: Managing the profile's ongoing activity, not just setting it up once and leaving it. A profile set up once and never touched again tends to lose ground to competitors actively managing theirs.",
+      "Making sure your site itself signals the right location to search engines, not just your Google profile.",
+      "* Location-Based Keyword Research: Identifying the specific terms local customers use, including neighborhood and area-specific searches. * City & Service-Area Page Optimization: Building or refining pages that clearly establish where you operate. * Local Schema Markup: Structured data that helps Google understand your business type and service area precisely. * NAP Consistency on Page: Making sure your name, address, and phone number are accurate and consistent on your own site. Local rankings depend on your site reinforcing the same location signals your Business Profile is sending.",
+      "Building the foundational trust signals that support local rankings across the web.",
+      "* Local Directory Citations: Consistent listings across relevant local and industry-specific directories. * NAP Consistency Audits: Finding and fixing mismatched business details across every existing citation. * Duplicate Listing Cleanup: Removing or merging duplicate profiles that dilute local ranking signals. * Industry-Specific Directory Placement: Listings on directories genuinely relevant to your specific business category. Inconsistent business information across the web is one of the more common, avoidable drags on local ranking potential.",
+      "Reviews influence both rankings and whether a customer actually chooses you over the next listing.",
+      "* Review Generation Strategy: Practical, policy-compliant approaches to encouraging genuine customer reviews. * Review Response Management: Timely, thoughtful responses to both positive and negative reviews. * Review Monitoring: Tracking new reviews across platforms so nothing goes unanswered for long. * Reputation Signal Reporting: Regular visibility into how your review profile compares to nearby competitors. A steady flow of genuine reviews, responded to consistently, is one of the stronger local trust signals available.",
+      "Understanding exactly where you stand in local results, not just guessing based on your own searches.",
+      "* Local Rank Tracking: Monitoring Map Pack and organic local rankings for your key terms and service areas. * Competitor Local Analysis: Understanding what nearby competitors are doing well that's outranking you. * Insights & Performance Reporting: Tracking calls, direction requests, and profile views through Business Profile Insights. * Ongoing Optimization Adjustments: Refining the strategy based on what the ranking data actually shows. Available as a separate ongoing service - see our [SEO Strategy & Consulting] page for how ongoing local tracking fits into a broader retainer. Why Your Business Needs Real Local SEO Work For a business tied to a physical location or service area, local visibility often matters more than broad national rankings ever will. The Map Pack Captures Most of the Local Click Falling outside those top three local results means losing the majority of location-based search traffic to whichever competitors made it in. A Neglected Profile Loses to an Active One Google increasingly favors profiles showing regular activity, posts, photo updates, review responses, over ones set up once and forgotten. Inconsistent Listings Quietly Undermine Trust Mismatched business details across directories confuse both search engines and potential customers trying to reach you. Reviews Compound Into Real Competitive Advantage A stronger review profile than nearby competitors becomes a genuine differentiator, not just a vanity metric. Why We're Different",
+      "Business Profile management, on-page work, and citation building handled together, not split across separate tools and vendors that don't coordinate. We Treat Local SEO as One Connected Strategy Profile, website, citations, and reviews all reinforce each other here, not managed as isolated, disconnected tasks. Local & International Local SEO Experience Based in Dhaka. Building local visibility for clients across Bangladesh, the US, UK, Australia, Canada, and UAE. Transparent, Review-Based Process You see exactly what's being changed on your profile and site, with regular reporting on results.",
+      "Full setup, ongoing posting, and review response handled as an active, maintained profile.",
+      "Your site reinforcing the same location signals your Business Profile sends.",
+      "Consistent, accurate business listings across relevant directories.",
+      "A steady, policy-compliant approach to building and managing your review profile.",
+      "Real visibility into Map Pack and local organic rankings, not guesswork.",
+      "Regular reporting on what's changed and what results it's producing."
+    ],
+    "pricingTable": {
+      "headers": [
+        "",
+        "Starting Price"
+      ],
+      "rows": [
+        [
+          "",
+          "What's Covered"
+        ],
+        [
+          "",
+          "Best For"
+        ],
+        [
+          "",
+          "Single Location"
+        ],
+        [
+          "",
+          "৳20,000/month"
+        ],
+        [
+          "",
+          "Business Profile management, basic citations, local on-page optimization"
+        ],
+        [
+          "",
+          "Single-location businesses"
+        ],
+        [
+          "",
+          "Growth"
+        ],
+        [
+          "",
+          "৳35,000/month"
+        ],
+        [
+          "",
+          "Expanded citations, review generation, competitor tracking"
+        ],
+        [
+          "",
+          "Businesses in competitive local markets"
+        ],
+        [
+          "",
+          "Multi-Location"
+        ],
+        [
+          "",
+          "৳60,000/month"
+        ],
+        [
+          "",
+          "Multiple location/profile management, consolidated reporting"
+        ],
+        [
+          "",
+          "Businesses with several physical locations"
+        ],
+        [
+          "",
+          "Custom Multi-Market"
+        ],
+        [
+          "",
+          "Custom Quote"
+        ],
+        [
+          "",
+          "Extensive multi-location or franchise-level management"
+        ],
+        [
+          "",
+          "Large multi-location operations"
+        ],
+        [
+          "",
+          "Included at every tier:"
+        ]
+      ],
+      "note": ""
+    },
+    "serviceAreas": "Mahedi Hasan is based in Dhaka and provides local SEO services for businesses across Bangladesh and clients in the UAE, US, UK, Australia, and Canada, 20+ countries so far. Relevant local directories, review platforms, and search behavior all vary by market, and citation and profile work accounts for that instead of applying one country's directory list everywhere.\n\nFor businesses in Dhaka specifically, that includes bilingual Bangla-English profile and content optimization, since local search behavior doesn't fit a single-language assumption."
   },
   {
     "slug": "google-ads",
@@ -647,7 +1608,7 @@ export const services: Service[] = [
     "tagline": "Conversion-first Search, Shopping, and Performance Max management",
     "overview": "Google Ads management connects your business with buyers at the precise second they search for your solution. I manage Search, Shopping, Display, YouTube, and Performance Max campaigns with strict conversion tracking, bilingual Bangla-English keyword targeting, and negative keyword sculpting to eliminate wasted ad spend.",
     "icon": "Target",
-    "category": "ads",
+    "category": "paid-media",
     "benefits": [
       {
         "title": "Conversion-first architecture",
@@ -758,6 +1719,26 @@ export const services: Service[] = [
       {
         "question": "Do you enforce long-term lock-in agency contracts?",
         "answer": "No. Engagements operate on transparent monthly retainers with clear milestones. You retain complete ownership of your Google Ads account, campaign history, and tracking assets at all times."
+      },
+      {
+        "question": "How much should I budget for Google Ads?",
+        "answer": "It depends on your industry's competition and what a conversion is worth to your business. We help calculate a realistic starting budget during the account audit rather than recommending a generic number."
+      },
+      {
+        "question": "What's the difference between Search, Shopping, and Performance Max?",
+        "answer": "Search shows text ads for specific searches, Shopping shows product listings for ecommerce catalogs, and Performance Max is Google's automated campaign type running across multiple placements at once. We recommend based on what your business actually sells and needs."
+      },
+      {
+        "question": "Do you need access to my existing Google Ads account, or do we start fresh?",
+        "answer": "Either works, we can audit and improve an existing account, or build a new one from scratch if you're starting for the first time. You retain ownership of the account either way."
+      },
+      {
+        "question": "Why is my conversion tracking important if I just want more clicks?",
+        "answer": "Google's own bidding algorithms optimize based on your conversion data, if tracking is broken or missing, the platform is optimizing blind, which usually means wasted spend regardless of how many clicks come through."
+      },
+      {
+        "question": "Do you manage Google Ads for businesses outside Bangladesh?",
+        "answer": "Yes, alongside Bangladeshi businesses, we manage Google Ads for clients in the US, UK, Australia, Canada, and UAE."
       }
     ],
     "relatedServices": [
@@ -767,7 +1748,192 @@ export const services: Service[] = [
       "media-buying"
     ],
     "metaTitle": "Google Ads Management Services in Bangladesh | Mahedi Hasan",
-    "metaDescription": "Conversion-first Google Ads management for businesses in Bangladesh and globally: Search, Shopping, Performance Max, and GA4 tracking."
+    "metaDescription": "Conversion-first Google Ads management for businesses in Bangladesh and globally: Search, Shopping, Performance Max, and GA4 tracking.",
+    "heroHook": "Google Ads rewards precision and punishes neglect in roughly equal measure, a well-structured account can produce leads within days, and a poorly managed one can burn budget for months without anyone noticing until the numbers get checked. Mahedi Hasan manages Google Ads accounts for businesses in Dhaka and clients across the US, UK, Australia, Canada, and UAE, built around actual conversions instead of the clicks and impressions a dashboard makes look impressive on their own.",
+    "quote": "Google Ads doesn't work for us",
+    "offerings": [
+      {
+        "title": "ACCOUNT STRATEGY & CAMPAIGN STRUCTURE",
+        "description": "The foundational decisions that determine how efficiently every dollar afterward actually gets spent. An account structured poorly at the start creates optimization problems that compound for as long as it keeps running.",
+        "bullets": [
+          "Campaign Type Selection: Choosing Search, Shopping, Performance Max, or a combination based on what your business actually needs.",
+          "Account Structure Planning: Organizing campaigns and ad groups around genuine themes, not a flat list that makes optimization harder later.",
+          "Conversion Goal Definition: Establishing exactly what counts as a result, a purchase, a form fill, a call, before spend begins.",
+          "Budget Allocation Strategy: Distributing spend across campaigns based on realistic performance potential, not equal splits by default."
+        ]
+      },
+      {
+        "title": "KEYWORD RESEARCH & TARGETING",
+        "description": "Making sure spend goes toward the searches most likely to actually convert. A negative keyword list left unmaintained is one of the more common, quietly expensive gaps in a Google Ads account.",
+        "bullets": [
+          "Buyer-Intent Keyword Research: Prioritizing terms that signal genuine purchase or inquiry readiness over broad, informational searches.",
+          "Match Type Strategy: Using exact, phrase, and broad match deliberately, not defaulting to broad match and hoping for the best.",
+          "Negative Keyword Management: Actively excluding irrelevant searches that burn budget without any real chance of converting.",
+          "Audience & Demographic Targeting: Layering audience data on top of keyword targeting where it genuinely sharpens relevance."
+        ]
+      },
+      {
+        "title": "AD CREATIVE & LANDING PAGE ALIGNMENT",
+        "description": "The click only matters if what happens after it actually supports a conversion. An ad that earns a click but sends the visitor to a mismatched landing page has done half the job and wasted the spend on the other half.",
+        "bullets": [
+          "Ad Copy Development: Writing headlines and descriptions built around what actually gets someone to click and follow through.",
+          "Ad Extension Setup: Sitelinks, callouts, and other extensions configured to improve both visibility and click quality.",
+          "Landing Page Relevance Review: Confirming the page an ad sends traffic to actually matches what the ad promised.",
+          "A/B Testing: Testing ad variations against each other to identify what genuinely performs better, not guessing."
+        ]
+      },
+      {
+        "title": "CONVERSION TRACKING & MEASUREMENT",
+        "description": "Making sure the account's own data actually reflects what happened, not just what the platform assumes. Bad conversion tracking doesn't just hide problems, it can actively mislead an account's own bidding algorithms into optimizing for the wrong outcome.",
+        "bullets": [
+          "Conversion Tracking Setup: Configuring tracking correctly for purchases, leads, calls, or whatever counts as a real result for your business.",
+          "Google Analytics & Tag Manager Integration: Connecting Ads data with broader site analytics for a fuller picture of performance.",
+          "Call Tracking Setup: Attributing phone call conversions accurately where calls are a genuine part of the buyer journey.",
+          "Attribution Model Review: Understanding which campaigns and keywords are actually driving results, not just getting last-click credit."
+        ]
+      },
+      {
+        "title": "ONGOING OPTIMIZATION & REPORTING",
+        "description": "An account managed once at setup and left alone tends to drift toward inefficiency over time. Google Ads performs best paired with a landing page genuinely built to convert its traffic - see our Landing Page Development page for how that connects.",
+        "bullets": [
+          "Bid Strategy Management: Adjusting bidding approach as performance data accumulates and goals evolve.",
+          "Search Term Report Review: Regularly checking what people actually searched to trigger your ads, catching waste early.",
+          "Performance Reporting: Clear, regular reporting on conversions and cost-per-conversion, not just clicks and impressions.",
+          "Ongoing A/B Testing & Refinement: Continuous testing of ad copy, landing pages, and targeting based on real results."
+        ]
+      },
+      {
+        "title": "The Different Ways Google Ads Actually Works",
+        "description": "\"Google Ads\" covers several genuinely different campaign types, and picking the right one matters more than most advertisers realize. Search Campaigns Text ads shown when someone actively searches for a relevant term, the closest thing to advertising to someone who's already raised their hand. Shopping Campaigns Product listings with image, price, and store name shown directly in search results, built for ecommerce catalogs competing at the moment of comparison. Performance Max Google's automated campaign type running across Search, Display, YouTube, and Gmail from one campaign, trading manual control for machine-learning-driven reach. Display & YouTube Visual and video ads shown across Google's network and video content, better suited to awareness and remarketing than direct response. Most accounts that perform well use more than one of these deliberately, not because more campaign types automatically means better results, but because different stages of the buyer journey are genuinely served by different formats.",
+        "bullets": []
+      }
+    ],
+    "whyMatters": [
+      "Google Ads is powerful enough to reward good management and unforgiving enough to punish neglect quickly.",
+      "Setup Mistakes Compound Every Day the Account Runs",
+      "A broad match keyword with no negative list, or conversion tracking that's silently broken, doesn't cost a one-time amount, it costs a little more every single day it goes unnoticed.",
+      "The Platform Rewards Attention",
+      "Google's own algorithms respond to signals from active management, regular optimization tends to outperform an account left on autopilot, even with the same underlying budget.",
+      "Vanity Metrics Can Mask Real Problems",
+      "An account can show excellent click-through rates and still be losing money if those clicks aren't converting into anything that matters to your business.",
+      "Fast Feedback Cuts Both Ways",
+      "Google Ads can start producing results within days of a properly built campaign, and can just as quickly reveal when something's fundamentally wrong with the strategy."
+    ],
+    "whyChooseUs": [
+      "\"A campaign spending efficiently on the wrong keywords is still wasting money efficiently. Low cost-per-click means nothing if the clicks were never going to convert in the first place.\" Conversion-First Setup | Full Campaign Type Coverage | Transparent, Reviewable Account Access",
+      "Managing a Google Ads account well touches strategy, structure, and ongoing optimization together.",
+      "The foundational decisions that determine how efficiently every dollar afterward actually gets spent.",
+      "* Campaign Type Selection: Choosing Search, Shopping, Performance Max, or a combination based on what your business actually needs. * Account Structure Planning: Organizing campaigns and ad groups around genuine themes, not a flat list that makes optimization harder later. * Conversion Goal Definition: Establishing exactly what counts as a result, a purchase, a form fill, a call, before spend begins. * Budget Allocation Strategy: Distributing spend across campaigns based on realistic performance potential, not equal splits by default. An account structured poorly at the start creates optimization problems that compound for as long as it keeps running.",
+      "Making sure spend goes toward the searches most likely to actually convert.",
+      "* Buyer-Intent Keyword Research: Prioritizing terms that signal genuine purchase or inquiry readiness over broad, informational searches. * Match Type Strategy: Using exact, phrase, and broad match deliberately, not defaulting to broad match and hoping for the best. * Negative Keyword Management: Actively excluding irrelevant searches that burn budget without any real chance of converting. * Audience & Demographic Targeting: Layering audience data on top of keyword targeting where it genuinely sharpens relevance. A negative keyword list left unmaintained is one of the more common, quietly expensive gaps in a Google Ads account.",
+      "The click only matters if what happens after it actually supports a conversion.",
+      "* Ad Copy Development: Writing headlines and descriptions built around what actually gets someone to click and follow through. * Ad Extension Setup: Sitelinks, callouts, and other extensions configured to improve both visibility and click quality. * Landing Page Relevance Review: Confirming the page an ad sends traffic to actually matches what the ad promised. * A/B Testing: Testing ad variations against each other to identify what genuinely performs better, not guessing. An ad that earns a click but sends the visitor to a mismatched landing page has done half the job and wasted the spend on the other half.",
+      "Making sure the account's own data actually reflects what happened, not just what the platform assumes.",
+      "* Conversion Tracking Setup: Configuring tracking correctly for purchases, leads, calls, or whatever counts as a real result for your business. * Google Analytics & Tag Manager Integration: Connecting Ads data with broader site analytics for a fuller picture of performance. * Call Tracking Setup: Attributing phone call conversions accurately where calls are a genuine part of the buyer journey. * Attribution Model Review: Understanding which campaigns and keywords are actually driving results, not just getting last-click credit. Bad conversion tracking doesn't just hide problems, it can actively mislead an account's own bidding algorithms into optimizing for the wrong outcome.",
+      "An account managed once at setup and left alone tends to drift toward inefficiency over time.",
+      "* Bid Strategy Management: Adjusting bidding approach as performance data accumulates and goals evolve. * Search Term Report Review: Regularly checking what people actually searched to trigger your ads, catching waste early. * Performance Reporting: Clear, regular reporting on conversions and cost-per-conversion, not just clicks and impressions. * Ongoing A/B Testing & Refinement: Continuous testing of ad copy, landing pages, and targeting based on real results. Google Ads performs best paired with a landing page genuinely built to convert its traffic - see our Landing Page Development page for how that connects. The Different Ways Google Ads Actually Works \"Google Ads\" covers several genuinely different campaign types, and picking the right one matters more than most advertisers realize.",
+      "Text ads shown when someone actively searches for a relevant term, the closest thing to advertising to someone who's already raised their hand.",
+      "Product listings with image, price, and store name shown directly in search results, built for ecommerce catalogs competing at the moment of comparison.",
+      "Google's automated campaign type running across Search, Display, YouTube, and Gmail from one campaign, trading manual control for machine-learning-driven reach.",
+      "Visual and video ads shown across Google's network and video content, better suited to awareness and remarketing than direct response. Most accounts that perform well use more than one of these deliberately, not because more campaign types automatically means better results, but because different stages of the buyer journey are genuinely served by different formats. Why Your Business Needs Real Google Ads Management Google Ads is powerful enough to reward good management and unforgiving enough to punish neglect quickly. Setup Mistakes Compound Every Day the Account Runs A broad match keyword with no negative list, or conversion tracking that's silently broken, doesn't cost a one-time amount, it costs a little more every single day it goes unnoticed.",
+      "Google's own algorithms respond to signals from active management, regular optimization tends to outperform an account left on autopilot, even with the same underlying budget.",
+      "An account can show excellent click-through rates and still be losing money if those clicks aren't converting into anything that matters to your business.",
+      "Google Ads can start producing results within days of a properly built campaign, and can just as quickly reveal when something's fundamentally wrong with the strategy. Why We're Different",
+      "Strategy, creative, and landing page alignment reviewed together, so a Google Ads recommendation isn't disconnected from what happens after the click.",
+      "Every new account gets a real review of existing structure, tracking, and spend efficiency before we change anything, not assumptions applied blind. Local & International Google Ads Experience Based in Dhaka. Managing accounts for clients across Bangladesh, the US, UK, Australia, Canada, and UAE. Full Account Access, No Black Box You retain ownership and full visibility into your own Google Ads account, nothing runs in a system you can't see into yourself.",
+      "Campaigns organized around genuine themes and conversion goals, not a flat structure that's hard to optimize.",
+      "Spend directed toward genuinely buyer-intent searches, with negative keywords actively maintained.",
+      "Ad copy and the pages it sends traffic to reviewed together, not managed as separate, disconnected pieces.",
+      "Tracking is configured correctly from day one, so account data reflects reality, not platform assumptions.",
+      "Regular bid, search term, and creative review, not a set-and-forget account.",
+      "Clear, regular reporting on conversions and cost-per-conversion, with full account access retained by you."
+    ],
+    "pricingTable": {
+      "headers": [
+        "",
+        "Management Fee"
+      ],
+      "rows": [
+        [
+          "",
+          "Recommended Minimum Ad Spend"
+        ],
+        [
+          "",
+          "Best For"
+        ],
+        [
+          "",
+          "Starter"
+        ],
+        [
+          "",
+          "৳15,000/month"
+        ],
+        [
+          "",
+          "৳25,000+/month"
+        ],
+        [
+          "",
+          "Businesses testing Google Ads for the first time"
+        ],
+        [
+          "",
+          "Growth"
+        ],
+        [
+          "",
+          "৳25,000/month"
+        ],
+        [
+          "",
+          "৳50,000+/month"
+        ],
+        [
+          "",
+          "Established accounts scaling an already-validated strategy"
+        ],
+        [
+          "",
+          "Ecommerce (Shopping + Search)"
+        ],
+        [
+          "",
+          "৳40,000/month"
+        ],
+        [
+          "",
+          "৳80,000+/month"
+        ],
+        [
+          "",
+          "Ecommerce stores running Shopping and Search together"
+        ],
+        [
+          "",
+          "Enterprise / Performance Max"
+        ],
+        [
+          "",
+          "Custom Quote"
+        ],
+        [
+          "",
+          "Custom"
+        ],
+        [
+          "",
+          "Large accounts, multi-campaign-type strategies"
+        ],
+        [
+          "",
+          "Included at every tier:"
+        ]
+      ],
+      "note": ""
+    },
+    "serviceAreas": "Mahedi Hasan is based in Dhaka and manages Google Ads accounts for businesses across Bangladesh and clients in the UAE, US, UK, Australia, and Canada, 20+ countries so far. Cost-per-click, competition, and search behavior all vary meaningfully by region, and campaign strategy accounts for that instead of applying one market's benchmarks everywhere.\n\nFor businesses in Bangladesh, that includes accounting for local currency billing, bilingual Bangla-English keyword targeting where relevant, and mobile-first ad experience given how much local search traffic arrives on mobile."
   },
   {
     "slug": "meta-ads",
@@ -776,7 +1942,7 @@ export const services: Service[] = [
     "tagline": "Audit-first setup, weekly creative testing, and Conversions API tracking",
     "overview": "Meta Ads management delivers profitable, structured customer acquisition across Facebook and Instagram. I build high-performing campaign architectures using the Meta Conversions API (CAPI), structured prospecting and retargeting splits, and a disciplined weekly creative testing cycle that beats ad fatigue.",
     "icon": "Megaphone",
-    "category": "ads",
+    "category": "paid-media",
     "benefits": [
       {
         "title": "Conversions API tracking resilience",
@@ -892,6 +2058,26 @@ export const services: Service[] = [
       {
         "question": "Do you require long-term lock-in agency contracts?",
         "answer": "No. Engagements operate with a minimum one-month commitment. You retain full administrative ownership of your Business Manager and ad accounts at all times."
+      },
+      {
+        "question": "Why does creative matter more on Meta than on Google Ads?",
+        "answer": "Search ads reach people who've already expressed intent through their query. Meta ads have to generate interest from people who weren't necessarily looking for you, which puts more of the persuasive burden on the creative itself."
+      },
+      {
+        "question": "How often does ad creative actually need to change?",
+        "answer": "It depends on spend level and audience size, but creative fatigue typically sets in within two to four weeks at meaningful spend, we monitor frequency and performance signals to know when to refresh rather than working off a fixed calendar alone."
+      },
+      {
+        "question": "What's the difference between custom audiences and lookalike audiences?",
+        "answer": "Custom audiences target people who've already interacted with your business, site visitors, past customers. Lookalike audiences find new people who resemble your best existing customers, built from that same data."
+      },
+      {
+        "question": "Do I need a large budget to run Meta Ads effectively?",
+        "answer": "Meaningful results are possible at moderate budgets, but very small daily budgets can limit the algorithm's ability to gather enough data to optimize efficiently, we help calculate a realistic starting point during the account audit."
+      },
+      {
+        "question": "Do you manage Meta Ads for businesses outside Bangladesh?",
+        "answer": "Yes, alongside Bangladeshi businesses, we manage Meta Ads for clients in the US, UK, Australia, Canada, and UAE."
       }
     ],
     "relatedServices": [
@@ -901,7 +2087,188 @@ export const services: Service[] = [
       "analytics-tracking"
     ],
     "metaTitle": "Meta Ads Management for Facebook & Instagram | Mahedi Hasan",
-    "metaDescription": "Structured Meta Ads management for Facebook and Instagram. Conversions API setup, weekly creative testing, and transparent performance reporting."
+    "metaDescription": "Structured Meta Ads management for Facebook and Instagram. Conversions API setup, weekly creative testing, and transparent performance reporting.",
+    "heroHook": "Nobody opens Facebook or Instagram looking for what you sell, the ad has to earn attention someone wasn't planning to give it, which is a fundamentally different job than showing up when someone searches. Mahedi Hasan manages Meta Ads campaigns for businesses in Dhaka and clients across the US, UK, Australia, Canada, and UAE, built around creative and targeting that actually stops a scroll instead of blending into it.",
+    "quote": "On Meta, the ad has to do more work than the offer. Someone scrolling past isn't looking for you yet, the creative's job is to make them stop and reconsider that.",
+    "offerings": [
+      {
+        "title": "CAMPAIGN STRATEGY & OBJECTIVE SETUP",
+        "description": "Meta's own campaign objectives shape how the algorithm optimizes delivery, so getting this right early matters more than it looks like it should. Choosing the wrong campaign objective quietly tells Meta's algorithm to optimize for the wrong outcome from day one.",
+        "bullets": [
+          "Campaign Objective Selection: Choosing conversion, traffic, or awareness objectives based on what actually matters to your business, not the default suggestion.",
+          "Funnel Stage Strategy: Structuring campaigns around where an audience sits cold, warm, or ready to convert, rather than one campaign trying to do everything.",
+          "Budget Allocation & Bid Strategy: Distributing spend across campaign stages based on realistic performance potential.",
+          "Placement Strategy: Deciding where ads actually run Feed, Stories, Reels based on where your specific audience engages, not a default blanket setting."
+        ]
+      },
+      {
+        "title": "AUDIENCE RESEARCH & TARGETING",
+        "description": "Meta's targeting depth is a real advantage, and also easy to use badly without genuine research behind it. A broad, untested audience often performs worse than a smaller, genuinely relevant one, regardless of reach numbers.",
+        "bullets": [
+          "Interest & Behavior-Based Targeting: Building audiences around genuine buyer signals, not broad demographic guessing.",
+          "Custom Audience Setup: Targeting people who've already interacted with your business, site visitors, past customers, email lists.",
+          "Lookalike Audience Development: Finding new prospects who resemble your best existing customers, built from real conversion data.",
+          "Audience Testing & Refinement: Testing multiple audience segments against each other to identify what actually performs."
+        ]
+      },
+      {
+        "title": "CREATIVE STRATEGY & DEVELOPMENT",
+        "description": "On a platform built around scrolling, the creative is doing most of the actual persuasion work. The single biggest lever on Meta performance is usually creative, not targeting refinement - most underperforming accounts have a creative problem mislabeled as a targeting problem.",
+        "bullets": [
+          "Ad Creative Concepting: Developing visual and video concepts built around what actually stops a scroll in your specific category.",
+          "Copywriting for Social: Headlines and captions written for how people actually read on Facebook and Instagram, not repurposed website copy.",
+          "Video & Static Ad Production Guidance: Direction on format and style that performs well within Meta's specific placements.",
+          "Creative Variation & Testing: Multiple creative angles tested against each other, since Meta creative fatigues faster than most advertisers expect."
+        ]
+      },
+      {
+        "title": "CONVERSION TRACKING & MEASUREMENT",
+        "description": "Making sure Meta's own optimization has accurate data to actually work from. Meta's advertising algorithm learns from your conversion data, inaccurate tracking doesn't just hide problems, it actively misdirects future optimization.",
+        "bullets": [
+          "Meta Pixel & Conversions API Setup: Configuring tracking correctly, including server-side tracking as browser-based tracking becomes less reliable.",
+          "Event Tracking Configuration: Setting up purchase, lead, and custom event tracking specific to what actually matters for your business.",
+          "Attribution Window Review: Understanding how Meta credits conversions across its attribution settings.",
+          "Cross-Platform Measurement: Connecting Meta data with broader analytics for a fuller picture beyond the platform's own reporting."
+        ]
+      },
+      {
+        "title": "ONGOING OPTIMIZATION & CREATIVE REFRESH",
+        "description": "Meta campaigns need more frequent attention than search campaigns, since creative fatigue sets in faster than keyword performance typically declines. Meta Ads perform best paired with a landing page built for that specific traffic - see our Landing Page Development page for how that connects.",
+        "bullets": [
+          "Performance Monitoring: Regular review of frequency, cost-per-result, and creative-level performance data.",
+          "Creative Refresh Scheduling: Rotating in new creative before fatigue meaningfully hurts performance, not after.",
+          "Audience Expansion & Refinement: Adjusting targeting as performance data reveals what's actually working.",
+          "Budget Reallocation: Shifting spend toward what's performing, away from what isn't, based on real results."
+        ]
+      },
+      {
+        "title": "Why Creative Carries More Weight on Meta Than Almost Anywhere Else",
+        "description": "Search advertising and social advertising ask fundamentally different things about the advertiser, and it's worth understanding why. Search: Answering a Question Already Asked Someone searching has already expressed intent, the ad's job is mostly to be relevant and show up at the right moment. Meta: Creating Interest From Nothing Someone scrolling wasn't looking for you, the ad has to generate the interest a search ad gets to assume already exists, which is a creative problem before it's a targeting problem. Why That Changes the Management Approach Because the creative is doing the heavier lift, testing has to be continuous and fatigue has to be actively managed, a \"set it and check quarterly\" approach that might work reasonably on search tends to underperform badly here.",
+        "bullets": []
+      }
+    ],
+    "whyMatters": [
+      "Meta rewards genuine creative and targeting effort more visibly than most platforms, and punishes neglect just as visibly.",
+      "Creative Fatigue Is Real and Fast",
+      "The same ad shown to the same audience repeatedly loses effectiveness within weeks, sometimes days at higher spend levels, a static creative library is a quietly declining one.",
+      "Broad Targeting Isn't Automatically Efficient",
+      "Meta's algorithm can find efficiency at scale, but that efficiency still depends on accurate conversion data and a genuinely relevant starting audience to learn from.",
+      "The Platform's Depth Cuts Both Ways",
+      "Meta's targeting and creative tools offer real depth, but that depth is exactly where inexperienced management tends to waste budget on unused or poorly configured options.",
+      "Attention Is the Actual Currency Here",
+      "Every scroll past your ad without a stop is a missed opportunity that a slightly better creative angle might have caught, small creative improvements often move performance more than targeting tweaks."
+    ],
+    "whyChooseUs": [
+      "\"On Meta, the ad has to do more work than the offer. Someone scrolling past isn't looking for you yet, the creative's job is to make them stop and reconsider that.\" Creative-Led Strategy | Behavior-Based Audience Targeting | Continuous Creative Testing",
+      "Managing Meta campaigns well means treating creative, audience, and measurement as equally important, not creative as an afterthought to targeting.",
+      "Meta's own campaign objectives shape how the algorithm optimizes delivery, so getting this right early matters more than it looks like it should.",
+      "* Campaign Objective Selection: Choosing conversion, traffic, or awareness objectives based on what actually matters to your business, not the default suggestion. * Funnel Stage Strategy: Structuring campaigns around where an audience sits cold, warm, or ready to convert, rather than one campaign trying to do everything. * Budget Allocation & Bid Strategy: Distributing spend across campaign stages based on realistic performance potential. * Placement Strategy: Deciding where ads actually run Feed, Stories, Reels based on where your specific audience engages, not a default blanket setting. Choosing the wrong campaign objective quietly tells Meta's algorithm to optimize for the wrong outcome from day one.",
+      "Meta's targeting depth is a real advantage, and also easy to use badly without genuine research behind it.",
+      "* Interest & Behavior-Based Targeting: Building audiences around genuine buyer signals, not broad demographic guessing. * Custom Audience Setup: Targeting people who've already interacted with your business, site visitors, past customers, email lists. * Lookalike Audience Development: Finding new prospects who resemble your best existing customers, built from real conversion data. * Audience Testing & Refinement: Testing multiple audience segments against each other to identify what actually performs. A broad, untested audience often performs worse than a smaller, genuinely relevant one, regardless of reach numbers.",
+      "On a platform built around scrolling, the creative is doing most of the actual persuasion work.",
+      "* Ad Creative Concepting: Developing visual and video concepts built around what actually stops a scroll in your specific category. * Copywriting for Social: Headlines and captions written for how people actually read on Facebook and Instagram, not repurposed website copy. * Video & Static Ad Production Guidance: Direction on format and style that performs well within Meta's specific placements. * Creative Variation & Testing: Multiple creative angles tested against each other, since Meta creative fatigues faster than most advertisers expect. The single biggest lever on Meta performance is usually creative, not targeting refinement - most underperforming accounts have a creative problem mislabeled as a targeting problem.",
+      "Making sure Meta's own optimization has accurate data to actually work from.",
+      "* Meta Pixel & Conversions API Setup: Configuring tracking correctly, including server-side tracking as browser-based tracking becomes less reliable. * Event Tracking Configuration: Setting up purchase, lead, and custom event tracking specific to what actually matters for your business. * Attribution Window Review: Understanding how Meta credits conversions across its attribution settings. * Cross-Platform Measurement: Connecting Meta data with broader analytics for a fuller picture beyond the platform's own reporting. Meta's advertising algorithm learns from your conversion data, inaccurate tracking doesn't just hide problems, it actively misdirects future optimization.",
+      "Meta campaigns need more frequent attention than search campaigns, since creative fatigue sets in faster than keyword performance typically declines.",
+      "* Performance Monitoring: Regular review of frequency, cost-per-result, and creative-level performance data. * Creative Refresh Scheduling: Rotating in new creative before fatigue meaningfully hurts performance, not after. * Audience Expansion & Refinement: Adjusting targeting as performance data reveals what's actually working. * Budget Reallocation: Shifting spend toward what's performing, away from what isn't, based on real results. Meta Ads perform best paired with a landing page built for that specific traffic - see our Landing Page Development page for how that connects. Why Creative Carries More Weight on Meta Than Almost Anywhere Else Search advertising and social advertising ask fundamentally different things about the advertiser, and it's worth understanding why. Search: Answering a Question Already Asked Someone searching has already expressed intent, the ad's job is mostly to be relevant and show up at the right moment. Meta: Creating Interest From Nothing Someone scrolling wasn't looking for you, the ad has to generate the interest a search ad gets to assume already exists, which is a creative problem before it's a targeting problem.",
+      "Because the creative is doing the heavier lift, testing has to be continuous and fatigue has to be actively managed, a \"set it and check quarterly\" approach that might work reasonably on search tends to underperform badly here. Why Your Business Needs Real Meta Ads Management Meta rewards genuine creative and targeting effort more visibly than most platforms, and punishes neglect just as visibly.",
+      "The same ad shown to the same audience repeatedly loses effectiveness within weeks, sometimes days at higher spend levels, a static creative library is a quietly declining one. Broad Targeting Isn't Automatically Efficient Meta's algorithm can find efficiency at scale, but that efficiency still depends on accurate conversion data and a genuinely relevant starting audience to learn from. The Platform's Depth Cuts Both Ways Meta's targeting and creative tools offer real depth, but that depth is exactly where inexperienced management tends to waste budget on unused or poorly configured options.",
+      "Every scroll past your ad without a stop is a missed opportunity that a slightly better creative angle might have caught, small creative improvements often move performance more than targeting tweaks. Why We're Different",
+      "Creative, targeting, and landing page alignment reviewed together, not managed by a media buyer disconnected from what the ad actually says or where it sends traffic. Creative-First, Not Targeting-First We treat creative as the primary performance lever here, testing and refreshing continuously rather than setting an ad and revisiting it occasionally.",
+      "Based in Dhaka. Managing campaigns for clients across Bangladesh, the US, UK, Australia, Canada, and UAE. Full Account Access, No Black Box You retain ownership and full visibility into your own Meta Business account, nothing runs in a system you can't see into yourself.",
+      "Campaigns structured around genuine funnel stages, with objectives chosen for what actually matters to your business.",
+      "Interest, behavior, custom, and lookalike audiences built from real signals, not demographic guessing.",
+      "Visual and copy concepts built specifically to stop a scroll, tested continuously against each other.",
+      "Pixel and Conversions API configured correctly, so Meta's own algorithm is optimizing from accurate data.",
+      "Regular monitoring and creative rotation, staying ahead of fatigue rather than reacting to it.",
+      "Clear, regular reporting on conversions and cost-per-result, with full account access retained by you."
+    ],
+    "pricingTable": {
+      "headers": [
+        "",
+        "Management Fee"
+      ],
+      "rows": [
+        [
+          "",
+          "Recommended Minimum Ad Spend"
+        ],
+        [
+          "",
+          "Best For"
+        ],
+        [
+          "",
+          "Starter"
+        ],
+        [
+          "",
+          "৳15,000/month"
+        ],
+        [
+          "",
+          "৳20,000+/month"
+        ],
+        [
+          "",
+          "Businesses testing Meta Ads for the first time"
+        ],
+        [
+          "",
+          "Growth"
+        ],
+        [
+          "",
+          "৳25,000/month"
+        ],
+        [
+          "",
+          "৳45,000+/month"
+        ],
+        [
+          "",
+          "Established accounts scaling a validated strategy"
+        ],
+        [
+          "",
+          "Creative-Intensive"
+        ],
+        [
+          "",
+          "৳40,000/month"
+        ],
+        [
+          "",
+          "৳70,000+/month"
+        ],
+        [
+          "",
+          "Businesses needing frequent original creative production"
+        ],
+        [
+          "",
+          "Enterprise"
+        ],
+        [
+          "",
+          "Custom Quote"
+        ],
+        [
+          "",
+          "Custom"
+        ],
+        [
+          "",
+          "Large accounts, multi-market campaigns"
+        ],
+        [
+          "",
+          "Included at every tier:"
+        ]
+      ],
+      "note": ""
+    },
+    "serviceAreas": "Mahedi Hasan is based in Dhaka and manages Meta Ads accounts for businesses across Bangladesh and clients in the UAE, US, UK, Australia, and Canada, 20+ countries so far. Platform usage patterns, cost-per-result, and creative preferences all vary by region, and strategy accounts for that instead of applying one market's creative or targeting assumptions everywhere.\n\nFor businesses in Bangladesh, that includes accounting for local currency billing, bash-and-Nagad-aware landing pages for ecommerce clients, and creative that reflects how Bangladeshi audiences actually engage on Facebook and Instagram, not a directly imported international template."
   },
   {
     "slug": "tiktok-ads",
@@ -910,7 +2277,7 @@ export const services: Service[] = [
     "tagline": "Native creative direction, Spark Ads, and Events API tracking for high-converting video campaigns",
     "overview": "TikTok Ads management plans, launches, and optimizes high-converting video ad campaigns that feel native to the For You Page. I manage the strategy, creative direction, Spark Ads, and TikTok Events API tracking so your business turns short-form video attention into measurable leads and e-commerce revenue.",
     "icon": "Video",
-    "category": "ads",
+    "category": "paid-media",
     "benefits": [
       {
         "title": "Native-first creative direction",
@@ -1026,6 +2393,26 @@ export const services: Service[] = [
       {
         "question": "How long does the TikTok Ads learning phase require to stabilize?",
         "answer": "TikTok ad groups typically require 50 complete conversion actions within a short window to exit the algorithmic learning phase. Most campaigns reach reliable cost-per-acquisition performance within 2 to 4 weeks of continuous, disciplined testing."
+      },
+      {
+        "question": "How is TikTok Ads management different from Meta or Instagram ads?",
+        "answer": "TikTok generally requires more creative volume and faster iteration, since content fatigues quicker on the platform. Targeting also leans more on behavior and content interaction than the demographic-heavy targeting common on Meta."
+      },
+      {
+        "question": "Do we need to work with creators, or can ads run with in-house content only?",
+        "answer": "In-house content can work, but creator-produced and Spark Ads content typically outperforms studio-style ads on TikTok, since it matches what people expect to see in the feed."
+      },
+      {
+        "question": "How much creativity do we actually need each month?",
+        "answer": "It depends on budget and testing pace, but businesses running structured TikTok campaigns typically need several new video variations monthly rather than one or two, we scope this specifically during onboarding rather than assuming a fixed number."
+      },
+      {
+        "question": "Can TikTok Shop be set up if we're already selling through Shopify or another platform?",
+        "answer": "Yes, TikTok Shop can typically be connected to an existing product catalog rather than requiring a separate inventory system, though the exact setup depends on the platform in use."
+      },
+      {
+        "question": "Do you provide this service for businesses outside Bangladesh?",
+        "answer": "Yes, alongside Bangladeshi businesses, we manage TikTok Ads for clients in the US, UK, Australia, Canada, and UAE."
       }
     ],
     "relatedServices": [
@@ -1035,7 +2422,83 @@ export const services: Service[] = [
       "analytics-tracking"
     ],
     "metaTitle": "TikTok Ads Management Services | Mahedi Hasan",
-    "metaDescription": "High-converting TikTok Ads management for e-commerce and lead generation. Native creative direction, Spark Ads, and TikTok Events API tracking."
+    "metaDescription": "High-converting TikTok Ads management for e-commerce and lead generation. Native creative direction, Spark Ads, and TikTok Events API tracking.",
+    "heroHook": "TikTok doesn't care how many followers an account has when it decides what to show next. The algorithm tests a video against a small audience first and only pushes it further if people actually watch, which means a two-week-old account with the right video can outperform an account that's been running ads for years. Mahedi Hasan provides TikTok Ads management for businesses in Dhaka and clients across the US, UK, Australia, Canada, and UAE, built around that reality instead of importing tactics that work on other platforms and hoping they translate.",
+    "quote": "TikTok Ads management example showing an in-feed video ad",
+    "whyChooseUs": [
+      "Batch video production scoped from the start, not billed as a surprise add-on once the first set of ads goes stale. Spark Ads & Creator Management Handled Together Paid strategy and creator sourcing run by the same team, so campaigns aren't stitched together from separate vendors.",
+      "Catalog and shoppable video setup handled alongside paid campaigns, for businesses selling products directly through TikTok. Reporting Built for a Fast-Moving Platform Performance reviewed frequently enough to catch fatigue and cut underperforming creative before it drains budget."
+    ],
+    "pricingTable": {
+      "headers": [
+        "",
+        "Starting Price"
+      ],
+      "rows": [
+        [
+          "",
+          "What's Covered"
+        ],
+        [
+          "",
+          "Best For"
+        ],
+        [
+          "",
+          "TikTok Ads Management - Standard"
+        ],
+        [
+          "",
+          "৳30,000/month (~$255 USD)"
+        ],
+        [
+          "",
+          "Campaign management, targeting, reporting, up to 4 native-style videos/month"
+        ],
+        [
+          "",
+          "Businesses starting structured TikTok testing"
+        ],
+        [
+          "",
+          "TikTok Ads Management - Creator & Spark Ads"
+        ],
+        [
+          "",
+          "৳45,000/month (~$385 USD)"
+        ],
+        [
+          "",
+          "Everything in Standard, plus creator sourcing, Spark Ads setup, and usage rights handling"
+        ],
+        [
+          "",
+          "Businesses wanting creator-driven creative at volume"
+        ],
+        [
+          "",
+          "TikTok Shop Package"
+        ],
+        [
+          "",
+          "৳40,000/month (~$340 USD)"
+        ],
+        [
+          "",
+          "Catalog setup, shoppable video, and Shop-focused campaign management"
+        ],
+        [
+          "",
+          "Product businesses selling through TikTok Shop"
+        ],
+        [
+          "",
+          "Included at every tier:"
+        ]
+      ],
+      "note": ""
+    },
+    "serviceAreas": "Mahedi Hasan is based in Dhaka and manages TikTok Ads for businesses across Bangladesh and serves clients in the US, UK, Australia, Canada, UAE and 20+ countries. TikTok's audience size, TikTok Shop availability, and creator ecosystem vary by market, so we confirm what's actually usable in a business's specific region before setting expectations."
   },
   {
     "slug": "pinterest-ads",
@@ -1044,7 +2507,7 @@ export const services: Service[] = [
     "tagline": "Reach high-intent shoppers while they plan future purchases",
     "overview": "Pinterest Ads management connects your brand with an audience actively planning home decor, fashion, lifestyle, and gift purchases. I manage Standard Pins, Shopping Catalog feeds, and Video Pins with full Pinterest Tag conversion tracking, turning Pinterest's visual search engine into a compounding sales channel.",
     "icon": "Image",
-    "category": "ads",
+    "category": "paid-media",
     "benefits": [
       {
         "title": "Planning-stage intent capture",
@@ -1160,6 +2623,26 @@ export const services: Service[] = [
       {
         "question": "Can you manage Pinterest Ads for international markets from Bangladesh?",
         "answer": "Yes. Pinterest Ads Manager operates globally with identical tooling, tag architecture, and reporting across North America, Europe, Australia, and regional territories. Working with a remote practitioner provides global-standard strategic execution with cost-efficient management retainers."
+      },
+      {
+        "question": "How much should I budget for Pinterest Ads?",
+        "answer": "Most businesses see meaningful test results starting around ৳30,000–50,000/month in ad spend, separate from management fees, though this varies by category competitiveness and catalog size."
+      },
+      {
+        "question": "Do I need a large product catalog to run Pinterest Ads?",
+        "answer": "No. Catalog and Shopping Ads work best with a larger catalog, but awareness and consideration campaigns work fine for smaller product ranges or service businesses with strong visual content."
+      },
+      {
+        "question": "How is Pinterest different from running the same budget on Meta?",
+        "answer": "Pinterest generally has a longer consideration window and skews toward planning-stage intent rather than impulse engagement, so campaigns are usually judged over a longer timeframe and creative is built to be saved rather than just clicked."
+      },
+      {
+        "question": "Can you manage Pinterest alongside our existing Meta or Google campaigns?",
+        "answer": "Yes, we coordinate targeting and retargeting logic across platforms where it makes sense, so Pinterest and other channels aren't working against each other."
+      },
+      {
+        "question": "Do you provide this service for businesses outside Bangladesh?",
+        "answer": "Yes, alongside Bangladeshi businesses, we manage Pinterest Ads for clients in the US, UK, Australia, Canada, and UAE."
       }
     ],
     "relatedServices": [
@@ -1169,7 +2652,79 @@ export const services: Service[] = [
       "meta-ads"
     ],
     "metaTitle": "Pinterest Ads Management Services | Mahedi Hasan",
-    "metaDescription": "Grow e-commerce and DTC sales with expert Pinterest Ads management: Shopping campaigns, Promoted Pins, Pinterest Tag setup, and transparent pricing."
+    "metaDescription": "Grow e-commerce and DTC sales with expert Pinterest Ads management: Shopping campaigns, Promoted Pins, Pinterest Tag setup, and transparent pricing.",
+    "heroHook": "Most people open Pinterest already planning to buy something for a wedding, a home renovation, a wardrobe for a season that hasn't started yet. That's a different intent than scrolling for entertainment, and it changes what a Pinterest ad actually has to do. Mahedi Hasan provides Pinterest Ads management for businesses in Dhaka and clients across the US, UK, Australia, Canada, and UAE, building campaigns around that planning-stage intent instead of treating Pinterest like a smaller version of Instagram or Facebook.",
+    "quote": "Pinterest Ads management examples showing product catalog Pins",
+    "whyChooseUs": [
+      "Strategy, creative, targeting, and catalog setup handled as one connected system, not separate handoffs, part of our broader paid advertising management work.",
+      "Campaigns timed around when Pinterest search actually picks up for a category, not just launched reactively. Creative That's Built for the Platform Pins designed to function as saved content first, ad unit second. Clear, Regular Reporting Performance reported against the objective each campaign was actually built for, save rate and outbound clicks for awareness work, conversions and ROAS for catalog and retargeting campaigns."
+    ],
+    "pricingTable": {
+      "headers": [
+        "",
+        "Starting Price"
+      ],
+      "rows": [
+        [
+          "",
+          "What's Covered"
+        ],
+        [
+          "",
+          "Best For"
+        ],
+        [
+          "",
+          "Pinterest Ads Management - Standard"
+        ],
+        [
+          "",
+          "৳25,000/month (~$210 USD)"
+        ],
+        [
+          "",
+          "Campaign management, targeting, reporting on up to 3 active campaigns"
+        ],
+        [
+          "",
+          "Businesses running a focused set of campaigns"
+        ],
+        [
+          "",
+          "Pinterest Ads Management - Catalog & Shopping"
+        ],
+        [
+          "",
+          "৳35,000/month (~$300 USD)"
+        ],
+        [
+          "",
+          "Everything in Standard, plus catalog feed setup, dynamic retargeting, and Collection Ads"
+        ],
+        [
+          "",
+          "Product/e-commerce businesses with a sizeable catalog"
+        ],
+        [
+          "",
+          "Creative-Only Package"
+        ],
+        [
+          "",
+          "৳12,000/month (~$100 USD)"
+        ],
+        [
+          "",
+          "Pin and video creative production without campaign management"
+        ],
+        [
+          "",
+          "Businesses managing their own ad account but needing creative support"
+        ]
+      ],
+      "note": ""
+    },
+    "serviceAreas": "Mahedi Hasan is based in Dhaka and manages Pinterest Ads for businesses across Bangladesh and serves clients in the US, UK, Australia, Canada, UAE, and 20+ Countries. Pinterest's user base and category strength vary meaningfully by market, so we check actual search volume and audience size for a business's specific category and region before setting expectations."
   },
   {
     "slug": "cro",
@@ -1178,7 +2733,7 @@ export const services: Service[] = [
     "tagline": "Turn more visitors into customers",
     "overview": "Systematic testing and UX improvements across your site to increase conversion rate without increasing traffic spend.",
     "icon": "TrendingUp",
-    "category": "strategy",
+    "category": "websites-cro",
     "benefits": [
       {
         "title": "More revenue, same traffic",
@@ -1259,7 +2814,76 @@ export const services: Service[] = [
       "analytics-tracking"
     ],
     "metaTitle": "Conversion Rate Optimization Services",
-    "metaDescription": "CRO services combining heatmaps, session recordings, and structured A/B testing to increase conversions without more ad spend."
+    "metaDescription": "CRO services combining heatmaps, session recordings, and structured A/B testing to increase conversions without more ad spend.",
+    "heroHook": "Driving traffic to a website that doesn't convert is the most expensive mistake in digital marketing. Every friction point in your layout, copy, and checkout funnel directly reduces ROAS. We analyze user friction, session recordings, and click heatmaps to engineer high-converting digital storefronts.",
+    "quote": "Doubling your conversion rate cuts your customer acquisition cost in half without spending an extra penny on ads.",
+    "offerings": [
+      {
+        "title": "Full-Funnel Drop-Off & Friction Audit",
+        "description": "Comprehensive heuristic and quantitative review of your traffic flow from ad landing page to order completion.",
+        "bullets": [
+          "Session recording analysis highlighting points of user hesitation",
+          "Scroll heatmaps and dead-click detection across mobile and desktop",
+          "Cart and checkout abandon analysis pinpointing payment hurdles",
+          "Core Web Vitals and speed audit measuring friction on low-bandwidth networks"
+        ]
+      },
+      {
+        "title": "Mobile-First UX & Copy Optimization",
+        "description": "Transforming confusing layouts into clean, high-conviction mobile journeys built for immediate comprehension.",
+        "bullets": [
+          "Value proposition clarification above the mobile fold",
+          "Sticky add-to-cart and simplified 1-click checkout flows",
+          "Strategic placement of trust seals, customer reviews, and guarantees",
+          "Form field reduction cutting friction on lead generation forms"
+        ]
+      },
+      {
+        "title": "Hypothesis-Driven A/B Testing",
+        "description": "Data-backed split testing to validate design and messaging changes before permanent implementation.",
+        "bullets": [
+          "Statistical significance calculation to prevent false positives",
+          "Testing primary offers, pricing displays, and bundle incentives",
+          "Hero section layout experiments comparing product demo vs social proof",
+          "Documented test log with clear winning variants deployed directly"
+        ]
+      }
+    ],
+    "whyMatters": [
+      "Over 70% of digital traffic in Bangladesh and global e-commerce comes from mobile devices. If mobile checkout is cumbersome, visitors abandon immediately.",
+      "Conversion optimization turns non-performing ad campaigns into profitable ones without increasing media budget."
+    ],
+    "whyChooseUs": [
+      "Direct code execution: Next.js and frontend engineering allows us to implement fixes directly without waiting on third-party developers.",
+      "Rigorous qualitative and quantitative insights, not arbitrary design opinions."
+    ],
+    "pricingTable": {
+      "headers": [
+        "Engagement Model",
+        "Scope & Investment"
+      ],
+      "rows": [
+        [
+          "Comprehensive CRO Audit & Roadmap",
+          "৳35,000 – ৳60,000 ($350 – $600)"
+        ],
+        [
+          "Ongoing Monthly CRO & Split Testing",
+          "৳75,000 – ৳130,000/mo ($750 – $1,300/mo)"
+        ]
+      ],
+      "note": "Audit covers complete mobile and desktop checkout pathways, speed benchmarks, and wireframes."
+    },
+    "serviceAreas": [
+      "Dhaka",
+      "Chittagong",
+      "Bangladesh-wide",
+      "United States",
+      "United Kingdom",
+      "Canada",
+      "Australia",
+      "UAE"
+    ]
   },
   {
     "slug": "content-marketing",
@@ -1268,7 +2892,7 @@ export const services: Service[] = [
     "tagline": "Content that ranks and builds authority",
     "overview": "Strategic content production — blog articles, pillar pages, and topic clusters — designed to build topical authority and rank in search.",
     "icon": "PenTool",
-    "category": "strategy",
+    "category": "seo-content",
     "benefits": [
       {
         "title": "Builds topical authority",
@@ -1340,6 +2964,70 @@ export const services: Service[] = [
       {
         "question": "How often should we publish?",
         "answer": "Consistency matters more than volume — a sustainable weekly or biweekly cadence typically outperforms sporadic bursts."
+      },
+      {
+        "question": "What are content writing services?",
+        "answer": "Content writing services involve researching, planning, writing, editing, and delivering written content for business and marketing purposes.\n\nDepending on the project, this can include SEO blogs, website pages, landing pages, product descriptions, sales copy, emails, case studies, and content strategy."
+      },
+      {
+        "question": "What types of content does Mahedi Hasan write?",
+        "answer": "Mahedi Hasan provides SEO and blog writing, website content writing, landing page copywriting, product description writing, sales copywriting, email copywriting, case study writing, content rewriting, and content strategy support."
+      },
+      {
+        "question": "What is SEO content writing?",
+        "answer": "SEO content writing is content created around relevant search intent and topics, with appropriate structure, useful information, natural keyword usage, internal linking opportunities, and other on-page considerations where included in the scope.\n\nThe goal is to make the content useful for readers while supporting relevant search visibility."
+      },
+      {
+        "question": "Is content writing the same as copywriting?",
+        "answer": "No.\n\nContent writing is often focused on informing, educating, and building useful information. Copywriting is generally more focused on persuasion and action.\n\nMany businesses need both."
+      },
+      {
+        "question": "Can you match our existing brand voice?",
+        "answer": "Yes.\n\nWe can review your existing website, content examples, brand guidelines, terminology, and feedback to develop content that fits your established voice."
+      },
+      {
+        "question": "Can you rewrite our existing website content?",
+        "answer": "Yes. We can review and rewrite outdated, unclear, thin, repetitive, or poorly structured content based on the agreed project scope."
+      },
+      {
+        "question": "Can you write product descriptions for a large ecommerce catalog?",
+        "answer": "Yes.\n\nFor larger catalogs, we can establish a consistent structure and writing direction before producing descriptions at scale.\n\nThe final scope depends on product volume, available product information, research requirements, and catalog complexity."
+      },
+      {
+        "question": "Do you provide Bangla content?",
+        "answer": "Yes, where included in the project scope.\n\nWe can support Bangla, English, or bilingual content depending on the intended audience and communication requirements."
+      },
+      {
+        "question": "How much does content writing cost in Bangladesh?",
+        "answer": "There is no single price for every type of content.\n\nCost depends on content format, length, research depth, subject complexity, SEO requirements, number of pieces, revision scope, and turnaround time.\n\nOur starting packages provide a reference point, while the final quote is based on the actual project."
+      },
+      {
+        "question": "Can you handle one-time content projects?",
+        "answer": "Yes.\n\nWe work with businesses that need individual pieces as well as businesses that require ongoing monthly content support."
+      },
+      {
+        "question": "Can you provide ongoing monthly content writing?",
+        "answer": "Yes. Monthly engagements can cover an agreed mix of blog posts, website content, product content, landing pages, case studies, or other approved formats."
+      },
+      {
+        "question": "Do you provide content strategy as well?",
+        "answer": "Yes. Content strategy can be included when the project requires topic prioritization, content planning, content audits, keyword mapping, editorial calendars, or a broader content roadmap."
+      },
+      {
+        "question": "Do you provide SEO keyword research?",
+        "answer": "Yes, when SEO research is included in the agreed scope.\n\nFor SEO-focused projects, keyword and topic research can inform search intent, content structure, and topic prioritization."
+      },
+      {
+        "question": "Do you guarantee Google rankings?",
+        "answer": "No.\n\nNo responsible content provider can guarantee a specific Google ranking from writing alone.\n\nWe focus on creating useful, well-structured content aligned with the agreed search and business objectives."
+      },
+      {
+        "question": "Do you serve businesses outside Bangladesh?",
+        "answer": "Yes. Mahedi Hasan supports businesses in Bangladesh and international markets, including the US, UK, Australia, Canada, and UAE."
+      },
+      {
+        "question": "How do I get started?",
+        "answer": "Tell us what type of content you need, your business and audience, the approximate volume, target market, and deadline.\n\nWe can then recommend the appropriate scope and provide a project estimate."
       }
     ],
     "relatedServices": [
@@ -1348,8 +3036,53 @@ export const services: Service[] = [
       "creative-content",
       "marketing-strategy"
     ],
-    "metaTitle": "Content Marketing",
-    "metaDescription": "Strategic content marketing built on pillar-and-cluster architecture — content that builds topical authority and ranks in search."
+    "metaTitle": "Content Marketing & Topical Authority Strategy",
+    "metaDescription": "Strategic content marketing built on pillar-and-cluster architecture — content that builds topical authority and ranks in search.",
+    "heroHook": "Writing built to do something specific: rank, explain, persuade, sell, or build trust. Mahedi Hasan provides content writing services for SMEs, startups, ecommerce businesses, and established brands in Bangladesh and international markets. Our in-house team handles research, writing, editing, SEO integration, and revisions around the purpose of each piece.",
+    "whyChooseUs": [
+      "Content is handled by an in-house team rather than being passed between an unknown chain of external writers. This makes coordination easier when a project also involves SEO, website design, development, paid advertising, or other marketing work.",
+      "A service page should make sense with its design. An SEO article should fit the site’s information architecture. A landing page should work with the campaign sending traffic to it. Because Mahedi Hasan also works across SEO, websites, advertising, and digital marketing, content can be developed with those surrounding requirements in mind.",
+      "We do not start every project by asking, “How many words do you need?” We first ask what the content needs to accomplish, who it needs to reach, and where it fits within the wider customer journey.",
+      "Your website should not sound like five different writers produced five different pages. We review existing content, references, brand guidelines, terminology, and feedback to keep the writing consistent across an engagement.",
+      "Mahedi Hasan is based in Dhaka and supports businesses in Bangladesh as well as international markets, including the US, UK, Australia, Canada, and UAE. Content is adapted to the intended audience rather than treating every market as identical.",
+      "Content goes through review before final delivery, and client feedback is incorporated within the agreed project scope. Where the subject requires specialist expertise or factual verification, we also rely on information and approvals provided by the client rather than inventing expertise or claims."
+    ],
+    "pricingTable": {
+      "headers": [
+        "Plan",
+        "Starting Price",
+        "What's Covered",
+        "Best For"
+      ],
+      "rows": [
+        [
+          "Per-Piece",
+          "From ৳3,000/piece",
+          "Standard individual content such as selected blog or product-content projects",
+          "One-off or occasional needs"
+        ],
+        [
+          "Growth",
+          "From ৳25,000/month",
+          "4–6 pieces per month across agreed content types",
+          "Businesses building a consistent content pipeline"
+        ],
+        [
+          "Full Content Program",
+          "From ৳45,000/month",
+          "8–12 pieces per month, mixed content types, strategy support",
+          "Businesses with ongoing content requirements"
+        ],
+        [
+          "Enterprise",
+          "Custom Quote",
+          "High-volume, multi-market, complex, or specialized requirements",
+          "Larger content operations"
+        ]
+      ],
+      "note": ""
+    },
+    "serviceAreas": "Bangladesh: Mahedi Hasan provides content writing services for businesses across Bangladesh, including Dhaka and other locations. Depending on the audience and project, content can be produced in English, Bangla, or a suitable bilingual format. Local audience considerations, terminology, offers, and cultural context can be incorporated where relevant.\n\nInternational Markets: We also support businesses targeting markets such as the United States, the United Kingdom, Australia, Canada, the UAE, and other international markets. International content is developed around the intended audience and market rather than simply translating an existing piece word for word."
   },
   {
     "slug": "marketing-strategy",
@@ -1358,7 +3091,7 @@ export const services: Service[] = [
     "tagline": "Full-funnel growth planning",
     "overview": "Holistic marketing strategy connecting SEO, paid ads, content, and CRO into a single growth plan aligned with business goals.",
     "icon": "Compass",
-    "category": "strategy",
+    "category": "strategy-analytics",
     "benefits": [
       {
         "title": "Aligned channels",
@@ -1438,8 +3171,77 @@ export const services: Service[] = [
       "content-marketing",
       "analytics-tracking"
     ],
-    "metaTitle": "Marketing Strategy",
-    "metaDescription": "Full-funnel marketing strategy connecting SEO, paid ads, content, and CRO into one aligned growth roadmap."
+    "metaTitle": "Full-Funnel Digital Marketing Strategy",
+    "metaDescription": "Full-funnel marketing strategy connecting SEO, paid ads, content, and CRO into one aligned growth roadmap.",
+    "heroHook": "Growth breaks down when marketing is fragmented across multiple uncoordinated vendors. Without an aligned 360 growth operating system, ad spend leaks from unoptimized landing pages, creative fails to convert, and attribution remains impossible. We build cohesive growth engines connecting strategy, creative, tech, and media.",
+    "quote": "Tactics without strategy is the noise before defeat. Sustainable growth requires a predictable engine connecting brand offer, traffic acquisition, and customer retention.",
+    "offerings": [
+      {
+        "title": "Full-Funnel Go-to-Market Architecture",
+        "description": "Strategic blueprint defining ideal customer profiles, value propositions, and unfair category advantages.",
+        "bullets": [
+          "Customer pain point and buying trigger mapping",
+          "Competitive positioning and market category differentiation",
+          "Core offer structuring with high-perceived-value risk reversals",
+          "Unified messaging framework across organic and paid channels"
+        ]
+      },
+      {
+        "title": "Channel Mix & Media Allocation",
+        "description": "Systematic capital distribution balancing short-term cash flow with long-term brand equity.",
+        "bullets": [
+          "High-intent capture (Google Search & SEO) vs demand generation (Meta & TikTok)",
+          "Customer acquisition cost (CAC) and payback window financial modeling",
+          "Budget velocity benchmarks across growth stages",
+          "Multichannel synergy ensuring organic content amplifies paid performance"
+        ]
+      },
+      {
+        "title": "Retention & Customer Lifetime Value (LTV) Engines",
+        "description": "Automated customer journey workflows maximizing revenue from existing customer databases.",
+        "bullets": [
+          "Post-purchase email and WhatsApp automation sequences",
+          "VIP customer reactivation and cross-sell campaign planning",
+          "Subscription and recurring revenue retention strategies",
+          "Customer feedback loops informing product and service improvements"
+        ]
+      }
+    ],
+    "whyMatters": [
+      "Hiring isolated vendors for ads, SEO, and website design results in conflicting messages, finger-pointing, and disjointed customer journeys.",
+      "A strategic growth framework ensures every marketing dollar directly funds measurable enterprise value."
+    ],
+    "whyChooseUs": [
+      "Founded FrameCipher and scaled multi-million taka client campaigns with end-to-end accountability.",
+      "Bridge between high-level business strategy and deep technical execution."
+    ],
+    "pricingTable": {
+      "headers": [
+        "Strategy Scope",
+        "Investment Level"
+      ],
+      "rows": [
+        [
+          "Comprehensive Growth Architecture Blueprint",
+          "৳50,000 – ৳90,000 ($500 – $900)"
+        ],
+        [
+          "Fractional CMO & Ongoing Strategic Steering",
+          "৳120,000 – ৳220,000/mo ($1,200 – $2,200/mo)"
+        ]
+      ],
+      "note": "Deliverables include complete financial model, channel roadmap, creative briefs, and execution checklists."
+    },
+    "serviceAreas": [
+      "Dhaka",
+      "Chittagong",
+      "Bangladesh-wide",
+      "United States",
+      "United Kingdom",
+      "Canada",
+      "Australia",
+      "UAE"
+    ]
   },
   {
     "slug": "analytics-tracking",
@@ -1448,7 +3250,7 @@ export const services: Service[] = [
     "tagline": "Accurate data you can actually trust",
     "overview": "GA4, Google Tag Manager, and server-side tracking implementation so every marketing decision is backed by accurate data.",
     "icon": "BarChart3",
-    "category": "strategy",
+    "category": "strategy-analytics",
     "benefits": [
       {
         "title": "Accurate attribution",
@@ -1528,8 +3330,92 @@ export const services: Service[] = [
       "cro",
       "media-buying"
     ],
-    "metaTitle": "Analytics & Tracking",
-    "metaDescription": "GA4, Google Tag Manager, and server-side tracking implementation for accurate, privacy-resilient marketing data."
+    "metaTitle": "GA4, GTM & Server-Side Analytics Tracking",
+    "metaDescription": "GA4, Google Tag Manager, and server-side tracking implementation for accurate, privacy-resilient marketing data.",
+    "heroHook": "Accurate tracking is the bedrock of profitable advertising and organic conversion. Without server-side tracking and verified conversion attribution, algorithms optimize blindly and ad budgets bleed. Mahedi Hasan engineers resilient tracking infrastructure using Google Tag Manager, GA4, Meta Conversions API (CAPI), and offline conversion imports.",
+    "quote": "You cannot scale what you cannot accurately measure. In a post-iOS14 world, client-side browser pixels lose 20-40% of conversion signals. Server-side tracking restores truth to your ad spend.",
+    "offerings": [
+      {
+        "title": "GA4 & Server-Side Google Tag Manager",
+        "description": "Architecture setup on Cloud Run / Stape / AWS for reliable, first-party cookie measurement resistant to ad-blockers.",
+        "bullets": [
+          "Server container provisioning and custom sub-domain routing (sst.yourdomain.com)",
+          "E-commerce data layer audit and standard event taxonomy mapping",
+          "Cookieless ping integration and advanced user data protection compliance",
+          "Cross-domain journey tracking across subdomains and external checkouts"
+        ]
+      },
+      {
+        "title": "Meta Conversions API (CAPI) & Deduplication",
+        "description": "Redundant browser and server event pipeline with Event Match Quality (EMQ) scores consistently above 8.5/10.",
+        "bullets": [
+          "Server-to-server purchase, initiate checkout, and lead dispatch",
+          "Unique event_id generation to ensure 100% duplicate protection",
+          "Hashed email, phone number, and IP address parameter enrichment",
+          "Elimination of iOS 14.5+ Safari tracking blindspots"
+        ]
+      },
+      {
+        "title": "Google Ads Enhanced Conversions",
+        "description": "Secure, first-party hashed customer conversion transmission empowering Smart Bidding algorithms.",
+        "bullets": [
+          "Enhanced conversions for web and lead generation forms",
+          "Offline conversion import (OCI) pipelines for qualified CRM leads",
+          "Consent Mode v2 implementation meeting international privacy mandates",
+          "Custom variable tracking for average order value and margin segmentation"
+        ]
+      },
+      {
+        "title": "Consolidated Attribution Dashboards",
+        "description": "Custom Looker Studio dashboards giving executive clarity on true blended ROAS and customer acquisition cost.",
+        "bullets": [
+          "Blended MER (Marketing Efficiency Ratio) vs channel-reported ROAS",
+          "First-click, last-click, and data-driven attribution comparison",
+          "Real-time e-commerce revenue reconciliation against payment gateway receipts",
+          "Automated weekly performance digest alerts for anomalies"
+        ]
+      }
+    ],
+    "whyMatters": [
+      "Client-side browser pixels miss 20% to 40% of purchases due to Safari ITP, iOS privacy updates, and ad-blockers. When ad platforms lack conversion data, their machine learning optimizes for clicks instead of paying buyers.",
+      "Inaccurate conversion attribution creates false confidence or unneeded panic—leading brands to pause winning ads and scale losing ones. Server-side tracking establishes a single source of financial truth."
+    ],
+    "whyChooseUs": [
+      "Senior technical web and tracking architecture background—not surface-level plugin installations.",
+      "Rigorous deduplication protocols preventing inflated metrics and double-counted sales.",
+      "Custom server container setup with complete client ownership and zero recurring vendor lock-in."
+    ],
+    "pricingTable": {
+      "headers": [
+        "Scope Factor",
+        "Investment Range"
+      ],
+      "rows": [
+        [
+          "Single Platform Server-Side CAPI",
+          "৳25,000 – ৳40,000 ($250 – $400)"
+        ],
+        [
+          "Full Omnichannel Tracking (GA4 + Meta CAPI + Google Ads)",
+          "৳50,000 – ৳85,000 ($500 – $850)"
+        ],
+        [
+          "Enterprise Multi-Domain & Offline CRM Pipeline",
+          "৳90,000 – ৳150,000 ($900 – $1,500)"
+        ]
+      ],
+      "note": "All setups include full data layer validation, container testing, and 30 days of post-launch signal monitoring."
+    },
+    "serviceAreas": [
+      "Dhaka",
+      "Chittagong",
+      "Bangladesh-wide",
+      "United States",
+      "United Kingdom",
+      "Canada",
+      "Australia",
+      "UAE"
+    ]
   },
   {
     "slug": "chatgpt-ads",
@@ -1538,7 +3424,7 @@ export const services: Service[] = [
     "tagline": "Honest eligibility guidance, context-hint targeting, and AI readiness",
     "overview": "ChatGPT Ads are sponsored links appearing beneath OpenAI answers for Free and Go tier users. I help businesses prepare for and manage ChatGPT Ads through a dual-track framework: immediate campaign execution for eligible international entities, and context-hint strategy with GEO alignment for Bangladesh-based brands.",
     "icon": "Bot",
-    "category": "ads",
+    "category": "paid-media",
     "benefits": [
       {
         "title": "Eligibility-first validation",
@@ -1644,6 +3530,26 @@ export const services: Service[] = [
       {
         "question": "How do we get started with an eligibility assessment?",
         "answer": "Reach out through the contact form or schedule a direct consultation. I will evaluate your corporate registration, industry category, and international target audience to give you an honest appraisal of whether live management or a readiness sprint is right for your business."
+      },
+      {
+        "question": "Can you actually run ads inside ChatGPT right now?",
+        "answer": "It depends on current platform availability, which changes over time. We track this directly and will tell you honestly what's genuinely accessible for your business today rather than assuming a fixed answer."
+      },
+      {
+        "question": "Is it worth investing in this channel before it's fully proven?",
+        "answer": "It depends on your risk tolerance and available budget. Small-scale, disciplined testing lets you build genuine early experience without significant risk, we don't recommend large commitments to a channel this early regardless of the business."
+      },
+      {
+        "question": "How is this different from your AI Search Optimization service?",
+        "answer": "AI Search Optimization (AEO/GEO) focuses on organic visibility, getting cited naturally in AI-generated answers. This service covers paid placement specifically, though the brand foundation work genuinely overlaps and supports both."
+      },
+      {
+        "question": "What happens if the promised ad formats don't materialize the way expected?",
+        "answer": "The brand entity and foundational work still holds value on its own, since it supports organic AI visibility regardless of how paid formats specifically develop, nothing in this engagement is wasted if the paid mechanics shift."
+      },
+      {
+        "question": "Do you provide this service for businesses outside Bangladesh?",
+        "answer": "Yes, alongside Bangladeshi businesses, we provide ChatGPT Ads management for clients in the US, UK, Australia, Canada, and UAE, subject to platform availability in each region."
       }
     ],
     "relatedServices": [
@@ -1653,7 +3559,150 @@ export const services: Service[] = [
       "google-ads"
     ],
     "metaTitle": "ChatGPT Ads Strategy & Campaign Management | Mahedi Hasan",
-    "metaDescription": "Eligibility-first ChatGPT Ads readiness, context-hint targeting, GEO alignment, and paid campaign management for Bangladesh and global brands."
+    "metaDescription": "Eligibility-first ChatGPT Ads readiness, context-hint targeting, GEO alignment, and paid campaign management for Bangladesh and global brands.",
+    "heroHook": "Being early to a channel that eventually matures is one of the few genuine advantages left in advertising, and being early to one that never does is just a cost. Mahedi Hasan helps businesses in Dhaka and clients across the US, UK, Australia, Canada, and UAE test and structure advertising within ChatGPT and similar AI assistants as sponsored formats become available, with the honesty this early a channel actually requires.",
+    "quote": "Nobody claiming deep ChatGPT advertising expertise today is telling you the whole truth. What we can offer is genuine AI-platform experience and the discipline to test honestly rather than guess confidently.",
+    "offerings": [
+      {
+        "title": "PLATFORM MONITORING & ACCESS SETUP",
+        "description": "Sponsored placement options on AI platforms are still rolling out, and access itself is often the first hurdle. Chasing a feature that doesn't exist yet wastes time better spent on the parts of this channel that are actually actionable now.",
+        "bullets": [
+          "Availability & Eligibility Tracking: Monitoring when and where sponsored placement options actually become available to advertisers.",
+          "Access & Account Setup: Getting your business set up and eligible as opportunities open, without you having to track platform announcements yourself.",
+          "Format Understanding: Staying current on what ad formats actually exist at any given time, since this is changing faster than most channels ever have.",
+          "Realistic Expectation Setting: Being direct about what's genuinely available today versus what's still speculative or in limited testing."
+        ]
+      },
+      {
+        "title": "BRAND ENTITY & VISIBILITY FOUNDATION",
+        "description": "Whatever the specific ad mechanics end up being, a clearly structured brand presence is a genuine head start. The businesses positioned best when this channel matures will likely be the ones who built genuine AI visibility beforehand, not the ones who waited to react.",
+        "bullets": [
+          "Entity Consistency Review: Making sure your brand, products, and services are represented consistently everywhere AI systems draw information from.",
+          "Structured Content Alignment: Connecting this work with AEO and GEO foundations, since the same clarity that helps organic AI citation likely helps sponsored visibility too.",
+          "Topical Authority Assessment: Understanding how established your brand's presence already is in the areas you'd want to advertise around.",
+          "Competitive AI Visibility Check: Seeing whether competitors are already establishing a stronger AI-visible presence than you are."
+        ]
+      },
+      {
+        "title": "CAMPAIGN TESTING & EARLY STRATEGY",
+        "description": "Where sponsored options exist, testing needs to be treated as genuine experimentation, not a scaled-down version of a mature-channel campaign. Every test run here adds to genuine, first-hand knowledge that generic \"AI advertising trends\" content can't substitute for.",
+        "bullets": [
+          "Small-Scale Test Campaigns: Structured, limited-budget tests rather than committing significant spend to unproven mechanics.",
+          "Format & Placement Experimentation: Trying available options directly rather than assuming they'll behave like search or social ads.",
+          "Result Documentation: Careful tracking of what actually happens, since there's no established playbook yet to compare against.",
+          "Rapid Iteration: Adjusting quickly based on real test results, given how fast this channel's own rules are still changing."
+        ]
+      },
+      {
+        "title": "CONVERSATIONAL BRAND MENTION MONITORING",
+        "description": "Distinct from paid placement, tracking how your brand shows up in ChatGPT's actual conversational answers. This overlaps meaningfully with organic AI visibility work - see our AI Search Optimization (AEO/GEO) page for the fuller picture beyond paid placement specifically.",
+        "bullets": [
+          "Brand Mention Tracking: Monitoring when and how your business gets referenced in AI-generated conversations relevant to your category.",
+          "Competitor Mention Comparison: Understanding who's currently getting surfaced for queries relevant to your business.",
+          "Sentiment & Context Review: Checking not just whether you're mentioned, but how accurately and favorably.",
+          "Gap Identification: Flagging where your brand should logically be surfacing and currently isn't."
+        ]
+      },
+      {
+        "title": "What Advertising on ChatGPT Actually Means Right Now",
+        "description": "This channel deserves a direct, no-spin explanation rather than being folded into the same confident language used for mature platforms. What's Genuinely Available Sponsored placement options within ChatGPT and similar assistants are rolling out gradually and unevenly, with access, format, and availability changing over time rather than existing as one settled product. What's Still Developing The actual mechanics, how targeting works, how pricing gets determined, what genuinely moves performance, are still being defined by the platforms themselves, which means no provider anywhere has years of proven playbook to draw from yet. What's Worth Doing Regardless Brand entity clarity and topical authority, the foundation of good AEO and GEO work, position a business well no matter how the specific ad mechanics eventually settle, which makes this a reasonable place to start even before formal ad products fully mature. Our Honest Position We'll help you test early and access what's genuinely available, and we won't claim more certainty about outcomes than this channel currently allows anyone to have.",
+        "bullets": []
+      }
+    ],
+    "whyChooseUs": [
+      "\"Nobody claiming deep ChatGPT advertising expertise today is telling you the whole truth. What we can offer is genuine AI-platform experience and the discipline to test honestly rather than guess confidently.\" Early-Mover Positioning | Grounded in Real AI Search Experience | Honest About What's Still Unproven",
+      "Structuring for this channel touches both the emerging ad mechanics and the broader brand presence that supports them.",
+      "Sponsored placement options on AI platforms are still rolling out, and access itself is often the first hurdle.",
+      "* Availability & Eligibility Tracking: Monitoring when and where sponsored placement options actually become available to advertisers. * Access & Account Setup: Getting your business set up and eligible as opportunities open, without you having to track platform announcements yourself. * Format Understanding: Staying current on what ad formats actually exist at any given time, since this is changing faster than most channels ever have. * Realistic Expectation Setting: Being direct about what's genuinely available today versus what's still speculative or in limited testing. Chasing a feature that doesn't exist yet wastes time better spent on the parts of this channel that are actually actionable now.",
+      "Whatever the specific ad mechanics end up being, a clearly structured brand presence is a genuine head start.",
+      "* Entity Consistency Review: Making sure your brand, products, and services are represented consistently everywhere AI systems draw information from. * Structured Content Alignment: Connecting this work with AEO and GEO foundations, since the same clarity that helps organic AI citation likely helps sponsored visibility too. * Topical Authority Assessment: Understanding how established your brand's presence already is in the areas you'd want to advertise around. * Competitive AI Visibility Check: Seeing whether competitors are already establishing a stronger AI-visible presence than you are. The businesses positioned best when this channel matures will likely be the ones who built genuine AI visibility beforehand, not the ones who waited to react.",
+      "Where sponsored options exist, testing needs to be treated as genuine experimentation, not a scaled-down version of a mature-channel campaign.",
+      "* Small-Scale Test Campaigns: Structured, limited-budget tests rather than committing significant spend to unproven mechanics. * Format & Placement Experimentation: Trying available options directly rather than assuming they'll behave like search or social ads. * Result Documentation: Careful tracking of what actually happens, since there's no established playbook yet to compare against. * Rapid Iteration: Adjusting quickly based on real test results, given how fast this channel's own rules are still changing. Every test run here adds to genuine, first-hand knowledge that generic \"AI advertising trends\" content can't substitute for.",
+      "Distinct from paid placement, tracking how your brand shows up in ChatGPT's actual conversational answers.",
+      "* Brand Mention Tracking: Monitoring when and how your business gets referenced in AI-generated conversations relevant to your category. * Competitor Mention Comparison: Understanding who's currently getting surfaced for queries relevant to your business. * Sentiment & Context Review: Checking not just whether you're mentioned, but how accurately and favorably. * Gap Identification: Flagging where your brand should logically be surfacing and currently isn't. This overlaps meaningfully with organic AI visibility work - see our AI Search Optimization (AEO/GEO) page for the fuller picture beyond paid placement specifically. What Advertising on ChatGPT Actually Means Right Now This channel deserves a direct, no-spin explanation rather than being folded into the same confident language used for mature platforms. What's Genuinely Available Sponsored placement options within ChatGPT and similar assistants are rolling out gradually and unevenly, with access, format, and availability changing over time rather than existing as one settled product. What's Still Developing The actual mechanics, how targeting works, how pricing gets determined, what genuinely moves performance, are still being defined by the platforms themselves, which means no provider anywhere has years of proven playbook to draw from yet. What's Worth Doing Regardless Brand entity clarity and topical authority, the foundation of good AEO and GEO work, position a business well no matter how the specific ad mechanics eventually settle, which makes this a reasonable place to start even before formal ad products fully mature.",
+      "We'll help you test early and access what's genuinely available, and we won't claim more certainty about outcomes than this channel currently allows anyone to have. Why Your Business Might Consider ChatGPT Ads Now Being early carries real tradeoffs, worth weighing honestly rather than assuming early is automatically right for every business.",
+      "Channels tend to get more competitive and more expensive as they mature - a business testing now, even at small scale, builds real experience and potentially early positioning before costs rise.",
+      "Committing a meaningful budget to unproven mechanics carries real risk, and businesses without spare testing budget may be better served focusing on established channels until this one matures further.",
+      "Small-scale, disciplined testing lets a business build genuine experience without betting significant budget on a channel that's still finding its shape, which is the approach we actually recommend over an all-in commitment in either direction. Why We're Different",
+      "AI search experience and paid media management under one roof, so this isn't handled by a media buyer with no actual background in how AI systems retrieve and surface content. We Won't Oversell an Unproven Channel No inflated claims about mastery of a space this new, genuine testing, honest reporting, and clear expectations about what's still unknown. Local & International Early-Adopter Experience Based in Dhaka. Testing and structuring AI advertising presence for clients across Bangladesh, the US, UK, Australia, Canada, and UAE.",
+      "Our understanding of how AI systems retrieve and surface brands comes from active organic AI search optimization work, not a fresh, disconnected guess.",
+      "Staying ahead of what's actually available, so you're positioned to move when opportunities open.",
+      "AI-visibility groundwork that helps regardless of exactly how sponsored formats eventually settle.",
+      "Small-scale, carefully documented experiments rather than large, unproven bets.",
+      "Real visibility into how your brand already shows up in AI-generated answers today.",
+      "Results reported plainly, without dressing up an early, uncertain channel as more settled than it is.",
+      "Paid and organic AI visibility strategy coordinated, not run as disconnected efforts."
+    ],
+    "pricingTable": {
+      "headers": [
+        "",
+        "Starting Price"
+      ],
+      "rows": [
+        [
+          "",
+          "What's Covered"
+        ],
+        [
+          "",
+          "Best For"
+        ],
+        [
+          "",
+          "Brand Foundation & Monitoring"
+        ],
+        [
+          "",
+          "৳15,000/month"
+        ],
+        [
+          "",
+          "Entity consistency work, mention tracking, availability monitoring"
+        ],
+        [
+          "",
+          "Businesses building AI visibility ahead of formal ad access"
+        ],
+        [
+          "",
+          "Early Access Test Campaign"
+        ],
+        [
+          "",
+          "৳20,000 setup + ad spend"
+        ],
+        [
+          "",
+          "Small-scale test campaign where sponsored options are available"
+        ],
+        [
+          "",
+          "Businesses ready to test with limited, disciplined budget"
+        ],
+        [
+          "",
+          "Combined AEO/GEO + Ads Package"
+        ],
+        [
+          "",
+          "Custom Quote"
+        ],
+        [
+          "",
+          "Full organic and paid AI visibility strategy together"
+        ],
+        [
+          "",
+          "Businesses wanting a coordinated approach to AI-native presence"
+        ],
+        [
+          "",
+          "Included at every tier:"
+        ]
+      ],
+      "note": ""
+    },
+    "serviceAreas": "Mahedi Hasan is based in Dhaka and provides ChatGPT Ads management for businesses across Bangladesh and clients in the UAE, US, UK, Australia, Canada, and 20+ countries so far. Platform availability, language support, and access rollout can vary by region, and we track that directly rather than assuming uniform availability everywhere.\n\nFor businesses in Bangladesh, that includes monitoring availability specifically, since access to newer advertising features often rolls out unevenly by region and language before reaching full global availability."
   },
   {
     "slug": "media-buying",
@@ -1662,7 +3711,7 @@ export const services: Service[] = [
     "tagline": "Cross-platform ad budget orchestration that turns spend into predictable revenue",
     "overview": "Media buying is the discipline of planning, negotiating, and executing paid advertising across Meta, Google, TikTok, LinkedIn, Pinterest, and ChatGPT Ads as one unified system. I orchestrate your ad spend so channels reinforce each other rather than bidding against your own brand or duplicating audience exposure.",
     "icon": "BarChart3",
-    "category": "ads",
+    "category": "paid-media",
     "benefits": [
       {
         "title": "Unified multi-channel orchestration",
@@ -1780,6 +3829,38 @@ export const services: Service[] = [
       {
         "question": "How do you prevent campaigns on different platforms from bidding against each other?",
         "answer": "I map each platform to a specific funnel role with distinct exclusions. For example, cold social prospecting introduces the brand with custom exclusions for past purchasers, Google Ads captures high-intent brand and product queries, and remarketing lists are coordinated to prevent redundant ad impressions."
+      },
+      {
+        "question": "How much should I actually budget for paid advertising?",
+        "answer": "It depends on your industry's competition and what a conversion is worth to your business. We help calculate a realistic starting budget during the free audit rather than recommending an arbitrary number."
+      },
+      {
+        "question": "What's the difference between your management fee and my ad spend?",
+        "answer": "The management fee pays for strategy, setup, and ongoing optimization; ad spend goes directly to the platform, usually billed separately to you, so you always know exactly what's paying for what."
+      },
+      {
+        "question": "How is paid advertising different from SEO?",
+        "answer": "Paid advertising produces traffic immediately but stops the moment it stops. SEO builds slower but keeps producing results without ongoing spend. Many businesses use both, since they solve different timing problems."
+      },
+      {
+        "question": "Do you guarantee a specific return on ad spend?",
+        "answer": "No, no agency can honestly guarantee a specific return, since results depend on your offer, market, and competition. We focus on transparent tracking and continuous optimization instead of unverifiable promises."
+      },
+      {
+        "question": "Can you manage campaigns across multiple platforms at once?",
+        "answer": "Yes, Google, Meta, LinkedIn, and the other platforms we manage are often coordinated as one strategy rather than run in isolation, since search, social, professional, and remarketing channels typically perform better together than separately."
+      },
+      {
+        "question": "How do you decide which of these ten platforms my business should actually use?",
+        "answer": "It depends on where your specific buyers actually spend attention and make decisions, a B2B service business needs a very different platform mix than an ecommerce store or a consumer app, and we recommend based on that rather than running every platform by default."
+      },
+      {
+        "question": "Do you actually run ads inside ChatGPT?",
+        "answer": "Yes, where the platform's sponsored placement options are available, it's an early, evolving channel, and we're upfront about it being less proven than Google or Meta, but early positioning in a channel like this can be a genuine advantage before it gets more competitive and expensive."
+      },
+      {
+        "question": "Do you serve businesses outside Bangladesh?",
+        "answer": "Yes, alongside Bangladeshi businesses, we manage paid advertising for clients in the US, UK, Australia, Canada, and UAE."
       }
     ],
     "relatedServices": [
@@ -1789,7 +3870,152 @@ export const services: Service[] = [
       "analytics-tracking"
     ],
     "metaTitle": "Full-Stack Media Buying Services | Mahedi Hasan",
-    "metaDescription": "Cross-channel media buying across Meta, Google, TikTok, LinkedIn, Pinterest, and ChatGPT Ads. Coordinated ad spend and conversion tracking."
+    "metaDescription": "Cross-channel media buying across Meta, Google, TikTok, LinkedIn, Pinterest, and ChatGPT Ads. Coordinated ad spend and conversion tracking.",
+    "heroHook": "Accountable cross-channel media buying across Google, Meta, TikTok, LinkedIn, and Pinterest, connecting creative testing, landing pages, and server-side conversion tracking to real revenue.",
+    "quote": "The number that matters is never how many clicks happened; it is what those clicks turned into in qualified pipeline and revenue.",
+    "offerings": [
+      {
+        "title": "Paid Search (Google & Microsoft Ads)",
+        "description": "High-intent Search and Shopping campaigns structured to capture buyers actively searching for your product or service.",
+        "bullets": [
+          "Tight keyword clustering and ongoing negative keyword mining",
+          "Google Shopping feed optimization and Performance Max control",
+          "Landing page message alignment to boost Quality Score and lower CPC"
+        ]
+      },
+      {
+        "title": "Paid Social (Meta & TikTok Ads)",
+        "description": "Full-funnel social acquisition built around creative angle testing, audience discipline, and verified conversion signals.",
+        "bullets": [
+          "Structured prospecting, creative testing, and scaling campaigns",
+          "Native short-form video and static creative direction",
+          "Meta Conversions API (CAPI) and event deduplication setup"
+        ]
+      },
+      {
+        "title": "B2B & Discovery (LinkedIn, Pinterest & AI Ads)",
+        "description": "Precision channel expansion for B2B decision-makers, visual purchase planners, and emerging conversational AI placements.",
+        "bullets": [
+          "LinkedIn job-title, industry, and account-based lead campaigns",
+          "Pinterest visual discovery funnels for eCommerce and lifestyle brands",
+          "ChatGPT Ads readiness and context-hint campaign planning"
+        ]
+      },
+      {
+        "title": "Remarketing & Blended Attribution",
+        "description": "Closing the loop with high-intent site visitors while tracking true cost per acquisition across every active channel.",
+        "bullets": [
+          "Segmented retargeting for cart abandoners and warm visitors",
+          "Unified GA4, GTM, and Looker Studio performance dashboards",
+          "Weekly budget reallocation based on blended ROAS and lead quality"
+        ]
+      }
+    ],
+    "whyMatters": [
+      "Search vs. social economics: search captures existing intent while social creates demand; blending channels deliberately prevents wasted spend and lowers blended acquisition cost.",
+      "Unmonitored campaigns leak budget fast: without clean conversion tracking and weekly query/creative pruning, ad platforms happily spend budget on clicks that never convert.",
+      "Platform metrics are not business profit: clicks and impressions can look strong while real margin drops, so every campaign must be judged on qualified leads and verified sales."
+    ],
+    "whyChooseUs": [
+      "Conversion tracking (GA4, GTM, Meta CAPI) is verified before ad spend scales, so decisions rely on real conversion data.",
+      "You keep 100% ownership of your ad accounts and pay platforms directly, with transparent reporting tied to revenue."
+    ],
+    "pricingTable": {
+      "headers": [
+        "",
+        "Management Fee"
+      ],
+      "rows": [
+        [
+          "",
+          "Recommended Minimum Ad Spend"
+        ],
+        [
+          "",
+          "Best For"
+        ],
+        [
+          "",
+          "Starter"
+        ],
+        [
+          "",
+          "৳20,000/month"
+        ],
+        [
+          "",
+          "৳30,000+/month"
+        ],
+        [
+          "",
+          "Businesses testing paid advertising for the first time"
+        ],
+        [
+          "",
+          "Growth"
+        ],
+        [
+          "",
+          "৳35,000/month"
+        ],
+        [
+          "",
+          "৳60,000+/month"
+        ],
+        [
+          "",
+          "Businesses scaling an already-validated campaign"
+        ],
+        [
+          "",
+          "Ecommerce / Multi-Platform"
+        ],
+        [
+          "",
+          "৳55,000/month"
+        ],
+        [
+          "",
+          "৳100,000+/month"
+        ],
+        [
+          "",
+          "Ecommerce stores running Google, Meta, and Amazon Ads together"
+        ],
+        [
+          "",
+          "Enterprise"
+        ],
+        [
+          "",
+          "Custom Quote"
+        ],
+        [
+          "",
+          "Custom"
+        ],
+        [
+          "",
+          "Large budgets, multi-platform or multi-market campaigns"
+        ],
+        [
+          "",
+          "A free initial audit and consultation is included before any paid commitment, so you know exactly what you're paying for and why."
+        ]
+      ],
+      "note": ""
+    },
+    "serviceAreas": [
+      "Dhaka",
+      "Chittagong",
+      "Sylhet",
+      "Bangladesh-wide",
+      "United States",
+      "United Kingdom",
+      "Canada",
+      "Australia",
+      "UAE"
+    ]
   },
   {
     "slug": "social-media-management",
@@ -1798,7 +4024,7 @@ export const services: Service[] = [
     "tagline": "Active, consistent, and responsive presence across Facebook, Instagram, LinkedIn & Pinterest",
     "overview": "Social media management keeps your brand active, consistent, and responsive on the platforms that actually matter to your customers. I manage Facebook, Instagram, LinkedIn, and Pinterest as distinct channels with dedicated content calendars, platform-native formats, and prompt community response workflows.",
     "icon": "Share2",
-    "category": "strategy",
+    "category": "social-creative",
     "benefits": [
       {
         "title": "Platform-native execution",
@@ -1909,6 +4135,30 @@ export const services: Service[] = [
       {
         "question": "Do you guarantee specific follower growth or viral post engagement?",
         "answer": "No. Follower counts and viral spikes depend on platform algorithm shifts and changing user trends. What I guarantee is disciplined publishing consistency, platform-native creative standards, prompt comment and message responses, and transparent monthly performance reporting."
+      },
+      {
+        "question": "How is social media management different from paid social advertising?",
+        "answer": "Social media management covers your organic, unpaid presence, content, posting, and community engagement. Paid advertising targets specific audiences with a budget behind it for faster, more controllable results. Most businesses eventually benefit from both working together."
+      },
+      {
+        "question": "Do you create original content, or just post what we provide?",
+        "answer": "Both are available, depending on your plan, some businesses provide their own photography and video for us to schedule and manage, others want full content creation included."
+      },
+      {
+        "question": "Which platforms should my business actually be on?",
+        "answer": "It depends on where your specific audience actually spends time, we help identify the right platform mix during the initial audit rather than recommending all five by default."
+      },
+      {
+        "question": "How quickly will we see growth?",
+        "answer": "Meaningful growth typically becomes visible within two to three months of consistent management, though this varies by platform, industry, and your starting point; we don't promise a guaranteed timeline since platform algorithms are outside anyone's direct control."
+      },
+      {
+        "question": "Do you handle responding to comments and messages, or just posting?",
+        "answer": "Community management, including timely responses to comments and messages, is a core part of the service, an unanswered question sitting publicly for days reflects on the business as much as the content itself."
+      },
+      {
+        "question": "Do you serve businesses outside Bangladesh?",
+        "answer": "Yes, alongside Bangladeshi businesses, we manage social media for clients in the US, UK, Australia, Canada, and UAE."
       }
     ],
     "relatedServices": [
@@ -1918,7 +4168,151 @@ export const services: Service[] = [
       "content-marketing"
     ],
     "metaTitle": "Social Media Management Services | Mahedi Hasan",
-    "metaDescription": "Platform-specific social media management for Facebook, Instagram, LinkedIn, and Pinterest. Content calendars, bilingual community care, and monthly analytics."
+    "metaDescription": "Platform-specific social media management for Facebook, Instagram, LinkedIn, and Pinterest. Content calendars, bilingual community care, and monthly analytics.",
+    "heroHook": "Consistent, platform-native social media management across Facebook, Instagram, LinkedIn, and TikTok, pairing structured content calendars with responsive community care and clear analytics.",
+    "quote": "An active, well-managed social profile builds buyer trust before a prospect ever clicks your website or sends an enquiry.",
+    "offerings": [
+      {
+        "title": "Content Strategy & Monthly Calendars",
+        "description": "Structured content pillars and platform-specific publishing schedules planned ahead of time around your offers and campaigns.",
+        "bullets": [
+          "Brand voice, content pillars, and visual direction",
+          "Monthly calendar approved upfront before publishing",
+          "Campaign alignment with launches, offers, and seasonal peaks"
+        ]
+      },
+      {
+        "title": "Instagram, Facebook & Short-Form Formats",
+        "description": "Consistent feed posts, carousels, Stories, and short-form video concepts tailored to how audiences engage on Meta and TikTok.",
+        "bullets": [
+          "Platform-native captions, hooks, and visual formatting",
+          "Facebook page optimization, trust signals, and review monitoring",
+          "Instagram Reels, Stories interaction, and highlight organization"
+        ]
+      },
+      {
+        "title": "LinkedIn & Executive Brand Positioning",
+        "description": "Company page management and founder thought-leadership support built for B2B credibility and inbound enquiries.",
+        "bullets": [
+          "Founder and company profile optimization",
+          "Authority-building industry commentary and case breakdowns",
+          "Consistent B2B cadence designed for organic reach"
+        ]
+      },
+      {
+        "title": "Community Care & Performance Reporting",
+        "description": "Timely responses to comments and DMs paired with monthly reporting on reach, engagement quality, and website clicks.",
+        "bullets": [
+          "On-brand comment and inbox moderation",
+          "Escalation workflow for sales enquiries and customer support",
+          "Monthly format-by-format performance review and next-month plan"
+        ]
+      }
+    ],
+    "whyMatters": [
+      "Buyers check social profiles before purchasing: an inactive feed or unanswered comments quietly erode trust even when your ads or website are strong.",
+      "Organic social reinforces paid performance: prospects who click an ad and see an active, credible brand profile convert at a noticeably higher rate."
+    ],
+    "whyChooseUs": [
+      "Every platform gets content formatted for its actual audience behavior rather than copy-pasting the same post everywhere.",
+      "Community responsiveness and analytics are built into the monthly workflow, not treated as an afterthought."
+    ],
+    "pricingTable": {
+      "headers": [
+        "",
+        "Starting Price"
+      ],
+      "rows": [
+        [
+          "",
+          "What's Covered"
+        ],
+        [
+          "",
+          "Best For"
+        ],
+        [
+          "",
+          "Essential"
+        ],
+        [
+          "",
+          "৳20,000/month"
+        ],
+        [
+          "",
+          "2 platforms, standard posting frequency, basic community management"
+        ],
+        [
+          "",
+          "Small businesses starting out"
+        ],
+        [
+          "",
+          "Growth"
+        ],
+        [
+          "",
+          "৳35,000/month"
+        ],
+        [
+          "",
+          "Up to 4 platforms, increased frequency, active community management"
+        ],
+        [
+          "",
+          "Growing businesses building real presence"
+        ],
+        [
+          "",
+          "Full Presence"
+        ],
+        [
+          "",
+          "৳55,000/month"
+        ],
+        [
+          "",
+          "All 5 platforms, original content production, dedicated community management"
+        ],
+        [
+          "",
+          "Businesses wanting comprehensive coverage"
+        ],
+        [
+          "",
+          "Enterprise"
+        ],
+        [
+          "",
+          "Custom Quote"
+        ],
+        [
+          "",
+          "Multi-brand or multi-market management, dedicated team allocation"
+        ],
+        [
+          "",
+          "Large or multi-location businesses"
+        ],
+        [
+          "",
+          "A free initial audit and consultation is included before any paid commitment, so you know exactly what you're paying for."
+        ]
+      ],
+      "note": ""
+    },
+    "serviceAreas": [
+      "Dhaka",
+      "Chittagong",
+      "Sylhet",
+      "Bangladesh-wide",
+      "United States",
+      "United Kingdom",
+      "Canada",
+      "Australia",
+      "UAE"
+    ]
   },
   {
     "slug": "website-marketing",
@@ -1927,7 +4321,7 @@ export const services: Service[] = [
     "tagline": "Integrated SEO, AEO, Local Pack, and Conversion Optimisation built to drive revenue",
     "overview": "A website is an active growth asset only when the right customers find it and can easily convert. I provide full-funnel website marketing services for SMEs, online stores, and service businesses in Bangladesh—uniting Search Engine Optimization, Answer Engine Optimization (AEO), Google Business Profile management, e-commerce optimization, and conversion tuning under one accountable practitioner.",
     "icon": "Globe2",
-    "category": "strategy",
+    "category": "websites-cro",
     "benefits": [
       {
         "title": "Unified full-funnel growth",
@@ -2044,6 +4438,22 @@ export const services: Service[] = [
       {
         "question": "How are website marketing campaigns priced in Bangladesh?",
         "answer": "Pricing is tailored based on your website size, technical condition, industry competition, and service mix (SEO, local pack, e-commerce optimization, link acquisition). Every project begins with a free initial website audit and consultation to determine the exact scope before any agreement."
+      },
+      {
+        "question": "What makes this different from a regular website design service?",
+        "answer": "A regular design service typically delivers a visually finished site. Business website development, as we scope it, includes site architecture built around your sales funnel and integration with your CRM. The site is built to function as part of your sales process."
+      },
+      {
+        "question": "Do you integrate with the CRM or marketing tools we already use?",
+        "answer": "In most cases, yes, integration with common CRM and marketing platforms is part of the build. Specific compatibility depends on the tool, so we confirm this during the initial consultation."
+      },
+      {
+        "question": "How long does a business website build take?",
+        "answer": "Typically 4 to 8 weeks, depending on the complexity of the tech stack, custom features, and CRM integrations required."
+      },
+      {
+        "question": "Do you work with businesses outside Bangladesh?",
+        "answer": "Yes, we work with clients across Bangladesh as well as internationally, including the US, UK, Australia, Canada, and UAE."
       }
     ],
     "relatedServices": [
@@ -2053,7 +4463,323 @@ export const services: Service[] = [
       "website-development"
     ],
     "metaTitle": "Website Marketing Services in Bangladesh | Mahedi Hasan",
-    "metaDescription": "Integrated website marketing in Bangladesh: SEO, Local SEO, Google Business Profile, eCommerce optimization, and Answer Engine Optimization (AEO)."
+    "metaDescription": "Integrated website marketing in Bangladesh: SEO, Local SEO, Google Business Profile, eCommerce optimization, and Answer Engine Optimization (AEO).",
+    "heroHook": "A website only becomes a growth asset when the right buyers find it and have a clear path to enquire. Integrated website marketing unites SEO, Local SEO, CRO, and analytics so your site consistently generates qualified leads.",
+    "quote": "Traffic without a conversion path is wasted spend; website marketing aligns search visibility, messaging, and user experience around one measurable goal.",
+    "offerings": [
+      {
+        "title": "Organic Search & Local Visibility",
+        "description": "Turning your core service and category pages into dependable acquisition channels across Google Search and Maps.",
+        "bullets": [
+          "On-page SEO, internal linking, and topical content alignment",
+          "Google Business Profile and local landing page optimization",
+          "Entity-rich schema markup for search engines and AI answers"
+        ]
+      },
+      {
+        "title": "Landing Page & Funnel Optimization",
+        "description": "Refining offer placement, headlines, proof blocks, and calls-to-action so visitors move smoothly from landing to enquiry.",
+        "bullets": [
+          "Buyer-journey messaging audit and headline hierarchy tuning",
+          "Form, WhatsApp, and booking flow friction removal",
+          "Mobile UX and page-speed tuning for higher engagement"
+        ]
+      },
+      {
+        "title": "Conversion Rate Optimization (CRO)",
+        "description": "Systematic experiments and behavior analysis that lift the conversion rate of the traffic you already earn.",
+        "bullets": [
+          "Scroll-depth, click, and drop-off analysis on key pages",
+          "Structured A/B hypotheses for offers, layouts, and CTAs",
+          "Checkout and lead-form optimization for eCommerce and B2B"
+        ]
+      },
+      {
+        "title": "Analytics, Attribution & AEO Readiness",
+        "description": "Clean measurement connecting every channel to real leads and sales while preparing your pages for AI answer engines.",
+        "bullets": [
+          "GA4, Google Tag Manager, and verified conversion event setup",
+          "Channel-by-channel performance dashboards without vanity noise",
+          "Answer-first page structuring for Google AI Overviews and LLMs"
+        ]
+      }
+    ],
+    "whyMatters": [
+      "A silent website costs you twice: you pay to build it and then lose buyers every day to competitors who rank higher and convert cleaner.",
+      "Small conversion lifts compound across every channel: improving landing page conversion rate makes both your SEO and paid ad budgets dramatically more profitable.",
+      "Connected measurement removes guesswork: when SEO, UX, and analytics share the same conversion scoreboard, every monthly update moves real revenue."
+    ],
+    "whyChooseUs": [
+      "Technical web development, SEO, CRO, and tracking are handled under one roof so marketing improvements ship immediately instead of waiting in a developer queue.",
+      "Every recommendation is tied to real lead quality, enquiry volume, and conversion rate rather than surface-level traffic counts."
+    ],
+    "pricingTable": {
+      "headers": [
+        "",
+        "Launch Kit"
+      ],
+      "rows": [
+        [
+          "",
+          "Growth Build"
+        ],
+        [
+          "",
+          "Enterprise Tech Build"
+        ],
+        [
+          "",
+          "Best for"
+        ],
+        [
+          "",
+          "New businesses needing a focused, conversion-ready foundational site"
+        ],
+        [
+          "",
+          "Established SMEs needing CRM integration and deeper architecture"
+        ],
+        [
+          "",
+          "Corporate brands with complex stack integrations and custom requirements"
+        ],
+        [
+          "",
+          "Starting Price"
+        ],
+        [
+          "",
+          "৳45,000 ($499)"
+        ],
+        [
+          "",
+          "৳90,000 ($999)"
+        ],
+        [
+          "",
+          "৳180,000+ ($1,999+) / Custom Quote"
+        ],
+        [
+          "",
+          "Page Count"
+        ],
+        [
+          "",
+          "Up to 5 pages"
+        ],
+        [
+          "",
+          "Up to 15 pages"
+        ],
+        [
+          "",
+          "Up to 40+ pages"
+        ],
+        [
+          "",
+          "Delivery Time"
+        ],
+        [
+          "",
+          "~1 week"
+        ],
+        [
+          "",
+          "~2 weeks"
+        ],
+        [
+          "",
+          "~4–8 weeks"
+        ],
+        [
+          "",
+          "Strategy & Consultation"
+        ],
+        [
+          "",
+          "Included"
+        ],
+        [
+          "",
+          "Included"
+        ],
+        [
+          "",
+          "Included"
+        ],
+        [
+          "",
+          "Core Site Architecture"
+        ],
+        [
+          "",
+          "Included"
+        ],
+        [
+          "",
+          "Included (advanced)"
+        ],
+        [
+          "",
+          "Included (advanced)"
+        ],
+        [
+          "",
+          "UI/UX Design"
+        ],
+        [
+          "",
+          "Included"
+        ],
+        [
+          "",
+          "Included"
+        ],
+        [
+          "",
+          "Included"
+        ],
+        [
+          "",
+          "Responsive Development & Hosting Setup"
+        ],
+        [
+          "",
+          "Included"
+        ],
+        [
+          "",
+          "Included"
+        ],
+        [
+          "",
+          "Included"
+        ],
+        [
+          "",
+          "Basic Lead Capture Forms"
+        ],
+        [
+          "",
+          "Included"
+        ],
+        [
+          "",
+          "Included"
+        ],
+        [
+          "",
+          "Included"
+        ],
+        [
+          "",
+          "Speed & SEO Optimization"
+        ],
+        [
+          "",
+          "Included"
+        ],
+        [
+          "",
+          "Included"
+        ],
+        [
+          "",
+          "Included"
+        ],
+        [
+          "",
+          "Revisions"
+        ],
+        [
+          "",
+          "3"
+        ],
+        [
+          "",
+          "5"
+        ],
+        [
+          "",
+          "10"
+        ],
+        [
+          "",
+          "CRM Integration"
+        ],
+        [
+          "",
+          "Not included"
+        ],
+        [
+          "",
+          "Included"
+        ],
+        [
+          "",
+          "Included (multi-system)"
+        ],
+        [
+          "",
+          "Analytics & Conversion Tracking Setup"
+        ],
+        [
+          "",
+          "Not included"
+        ],
+        [
+          "",
+          "Included"
+        ],
+        [
+          "",
+          "Included"
+        ],
+        [
+          "",
+          "Custom Functionality"
+        ],
+        [
+          "",
+          "Not included"
+        ],
+        [
+          "",
+          "Included (as scoped)"
+        ],
+        [
+          "",
+          "Included (full custom)"
+        ]
+      ],
+      "note": ""
+    },
+    "pricingPackages": [
+      {
+        "name": "Launch Kit",
+        "price": "৳XX,XXX starting price",
+        "features": [
+          "Strategy & Consultation",
+          "Core Site Architecture (up to X pages)",
+          "UI/UX Design",
+          "Standard Development & Hosting Setup",
+          "Basic Lead Capture Forms",
+          "Mobile Responsive Build"
+        ]
+      },
+      {
+        "name": "Growth Build",
+        "price": "৳XX,XXX starting price",
+        "features": [
+          "CRM Integration",
+          "Advanced Site Architecture",
+          "Analytics & Conversion Tracking Setup",
+          "Custom Functionality (as scoped)",
+          "Extended Launch Support"
+        ]
+      }
+    ],
+    "serviceAreas": "Mahedi Hasan is based in Dhaka, Bangladesh, and builds business websites for companies across Bangladesh as well as clients worldwide, including the UAE, the US, the UK, Australia, and Canada. We've delivered projects for clients in 20+ countries across the globe, so our process is built to handle different market expectations and buyer behavior, not a single-market template applied everywhere.\n\nFor businesses in Dhaka, this includes a team that understands local buyer behavior, including how Bangladeshi decision-makers research vendors online, alongside the technical and communication standards expected by international clients."
   },
   {
     "slug": "creative-content",
@@ -2062,7 +4788,7 @@ export const services: Service[] = [
     "tagline": "Entity-rich, conversion-focused writing across ten distinct formats",
     "overview": "Creative content writing services transform your core expertise into words that both prospective buyers and search algorithms trust. I write across ten specialized formats—from topical pillar articles and e-commerce product copy to PR and email newsletters—structured for retrieval by Google AI Overviews and modern answer engines.",
     "icon": "PenTool",
-    "category": "strategy",
+    "category": "social-creative",
     "benefits": [
       {
         "title": "Format-specific architecture",
@@ -2179,6 +4905,58 @@ export const services: Service[] = [
       {
         "question": "How is pricing structured for creative content projects?",
         "answer": "Pricing is scoped by project scope, research depth, word count, and delivery speed. Modular formats such as social captions or product descriptions are priced per unit, while long-form pillar articles and full website rewrites are priced per milestone. A free content audit is conducted first to confirm exact requirements."
+      },
+      {
+        "question": "What is included in content creation services?",
+        "answer": "Content creation can include video production, short-form video, photography, graphic design, motion graphics, branding, social media graphics, and other agreed creative production. The exact deliverables depend on your project scope."
+      },
+      {
+        "question": "Do you create both video and photography?",
+        "answer": "Yes. Mahedi Hasan can coordinate video and photography production under the same creative team when both are required for a project."
+      },
+      {
+        "question": "Do you create Reels, Shorts, and TikTok videos?",
+        "answer": "Yes. We produce short-form vertical video for platforms such as Instagram Reels, YouTube Shorts, and TikTok, with the exact format and deliverables defined during project planning."
+      },
+      {
+        "question": "Can you create content for paid advertising?",
+        "answer": "Yes. Video, photography, motion graphics, and graphic assets can be produced for paid advertising when that is part of the agreed project scope."
+      },
+      {
+        "question": "Do you provide product photography?",
+        "answer": "Yes. Product photography can be produced for ecommerce, websites, advertising, social media, catalogs, and other commercial uses."
+      },
+      {
+        "question": "Can you create content from footage we already have?",
+        "answer": "Yes. Editing-only projects can be considered when you already have suitable footage, photographs, or other source materials."
+      },
+      {
+        "question": "Can you create content for our existing brand identity?",
+        "answer": "Yes. We review your existing brand guidelines and visual references before production so new content follows the established visual direction."
+      },
+      {
+        "question": "Can you create a brand identity and logo as part of content creation?",
+        "answer": "Yes. Logo design and branding are available as related creative services. Larger branding projects can be scoped separately when a complete identity system is required."
+      },
+      {
+        "question": "Do you provide source files and raw footage?",
+        "answer": "That depends on the project and agreement. Final deliverables are defined in the proposal, while source files, editable files, raw footage, and other production materials can be included when agreed."
+      },
+      {
+        "question": "Can I use the content for advertising?",
+        "answer": "Yes, where the agreed scope and relevant licensing allow it. Usage rights for third-party music, stock assets, talent, locations, or other licensed materials should be confirmed as part of the project."
+      },
+      {
+        "question": "Do you provide content creation outside Bangladesh?",
+        "answer": "Yes. Mahedi Hasan works with businesses in Bangladesh and international clients across the US, UK, Australia, Canada, and UAE. The production arrangement depends on the project location and requirements."
+      },
+      {
+        "question": "How long does content creation take?",
+        "answer": "It depends on the production. Simple creative assets may take a few business days, while larger video, photography, branding, or campaign projects can take several weeks. Your proposal confirms the actual timeline."
+      },
+      {
+        "question": "Do you offer ongoing monthly content creation?",
+        "answer": "Yes. Ongoing production can be structured around a monthly content requirement, with the exact formats, volume, production schedule, and deliverables agreed in advance."
       }
     ],
     "relatedServices": [
@@ -2188,7 +4966,144 @@ export const services: Service[] = [
       "seo"
     ],
     "metaTitle": "Creative Content Services That Rank & Convert | Mahedi Hasan",
-    "metaDescription": "Research-led creative content writing across ten specialized formats: articles, product descriptions, website copy, PR, and email newsletters."
+    "metaDescription": "Research-led creative content writing across ten specialized formats: articles, product descriptions, website copy, PR, and email newsletters.",
+    "heroHook": "Research-led creative content writing that turns your expertise into words buyers trust and search engines cite, covering pillar articles, conversion copy, product descriptions, and email sequences.",
+    "quote": "Great copy removes buyer hesitation while giving Google and AI answer engines clear, structured reasons to recommend your brand.",
+    "offerings": [
+      {
+        "title": "Topical Pillar Articles & SEO Guides",
+        "description": "In-depth, entity-rich articles structured around real search intent to build lasting topical authority and earn AI Overview citations.",
+        "bullets": [
+          "Answer-first structure engineered for Google Search and AI engines",
+          "Semantic entity mapping and internal link anchor planning",
+          "100% human-edited clarity, accuracy, and brand-voice alignment"
+        ]
+      },
+      {
+        "title": "Website & Landing Page Copywriting",
+        "description": "Clear, persuasive service pages, homepages, and campaign landing pages written to turn visitors into qualified enquiries.",
+        "bullets": [
+          "Value-proposition sharpening and objection-handling sections",
+          "Conversion-focused headline hierarchy and micro-copy",
+          "Aligned directly with ad messaging and buyer intent"
+        ]
+      },
+      {
+        "title": "eCommerce Product & Category Copy",
+        "description": "Benefit-driven product descriptions, buying guides, and category copy that rank for commercial terms and lift add-to-cart rates.",
+        "bullets": [
+          "Scannable feature-to-benefit bullets and spec formatting",
+          "Unique category introductions built for non-duplicate SEO",
+          "Localized messaging for both Bangladesh and global buyers"
+        ]
+      },
+      {
+        "title": "Email Sequences, PR & Brand Storytelling",
+        "description": "Consistent editorial assets across newsletters, nurture flows, press releases, and social captions that keep your audience engaged.",
+        "bullets": [
+          "Welcome, nurture, and launch email copywriting",
+          "Press releases, founder stories, and case study write-ups",
+          "CMS-ready markdown or Google Docs delivery with metadata included"
+        ]
+      }
+    ],
+    "whyMatters": [
+      "Build a Consistent Brand Experience: When your website, social media, advertising, product photography, and videos follow the same visual direction, the brand becomes easier to recognize.",
+      "Remove Production Bottlenecks: A content plan is not useful if production cannot keep up. A defined creative workflow gives your team a clearer path from idea to finished asset.",
+      "Reduce Fragmented Creative Work: Working with different providers for photography, video, graphics, and motion can create inconsistent styles, repeated briefing work, and additional coordination. One production team can reduce those handoffs.",
+      "Create More Value From Every Shoot: A well-planned production can produce multiple useful assets instead of one isolated piece of content.",
+      "Produce Content for the Right Platform: A YouTube video, Instagram Reel, website banner, and paid advertisement do not necessarily need the same format or edit. Production should begin with the intended use in mind."
+    ],
+    "whyChooseUs": [
+      "Video, photography, motion, branding, and graphic design can be coordinated within one team instead of being managed as unrelated production jobs.",
+      "When content strategy is part of the engagement, production can follow a defined content purpose instead of creating assets without a clear role.",
+      "Your visual identity should remain recognizable across a product photo, video, social graphic, website asset, and campaign creative. We build production around that consistency.",
+      "Mahedi Hasan works with businesses in Bangladesh and international clients across the US, UK, Australia, Canada, and UAE. Production can be planned around the audience, market, platform, and project requirements rather than applying one visual approach to every market.",
+      "Your review is built into the production process. We agree on the scope and direction before production, then provide the relevant deliverables for review and agreed revisions before final delivery.",
+      "We consider the practical requirements behind the content, including format, platform, production complexity, timeline, volume, locations, and required versions."
+    ],
+    "pricingTable": {
+      "headers": [
+        "Plan",
+        "Starting Price",
+        "Typical Scope",
+        "Best For"
+      ],
+      "rows": [
+        [
+          "Per-Project",
+          "৳15,000+",
+          "A defined video, photography, design, or creative production project",
+          "One-time production needs"
+        ],
+        [
+          "Growth",
+          "৳40,000/month",
+          "Recurring short-form video, graphics, and related creative production",
+          "Businesses building a regular content pipeline"
+        ],
+        [
+          "Full Production",
+          "৳75,000/month",
+          "Multi-format video, photography, design, and ongoing creative production",
+          "Businesses with broader monthly production needs"
+        ],
+        [
+          "Enterprise",
+          "Custom Quote",
+          "Larger campaigns, launches, multi-location, or multi-market production",
+          "Larger organizations and complex campaigns"
+        ]
+      ],
+      "note": ""
+    },
+    "pricingPackages": [
+      {
+        "name": "Per-Project",
+        "price": "৳15,000+",
+        "features": [
+          "Defined project scope and creative brief",
+          "Single video, photoshoot, or design deliverable",
+          "Professional editing and post-production",
+          "Agreed revision round included",
+          "Platform-ready format exports"
+        ]
+      },
+      {
+        "name": "Growth",
+        "price": "৳40,000/month",
+        "features": [
+          "Monthly recurring content calendar",
+          "Batch short-form vertical videos (Reels/Shorts/TikTok)",
+          "Branded social media graphics & carousels",
+          "Consistent visual identity alignment",
+          "Scheduled delivery cadence"
+        ]
+      },
+      {
+        "name": "Full Production",
+        "price": "৳75,000/month",
+        "features": [
+          "Comprehensive monthly multi-format production",
+          "Long-form YouTube and commercial video production",
+          "Dedicated product & brand photography sessions",
+          "Motion graphics, animations, and campaign creatives",
+          "Priority review, revisions, and dedicated team"
+        ]
+      },
+      {
+        "name": "Enterprise",
+        "price": "Custom Quote",
+        "features": [
+          "Full campaign creative direction & multi-market rollout",
+          "Multi-location studio & on-location crew coordination",
+          "Extensive talent, styling, and prop management",
+          "Comprehensive multi-platform asset library",
+          "Dedicated creative director & priority SLA"
+        ]
+      }
+    ],
+    "serviceAreas": "Mahedi Hasan provides content creation services for businesses in Bangladesh, including Dhaka and other locations where production requirements can be supported. We also work with international clients across the United States, United Kingdom, Australia, Canada, and United Arab Emirates."
   },
   {
     "slug": "guest-post-services",
@@ -2197,7 +5112,7 @@ export const services: Service[] = [
     "tagline": "Real links on vetted editorial websites with genuine traffic",
     "overview": "Hand-vetted guest post placements on authoritative domains with verified Domain Authority (DA 50–90+), high organic traffic, and permanent dofollow editorial backlinks.",
     "icon": "Link",
-    "category": "seo",
+    "category": "seo-content",
     "benefits": [
       {
         "title": "High DA/DR authority",
@@ -2283,54 +5198,30 @@ export const services: Service[] = [
     ],
     "metaTitle": "Guest Post Services | High DA Dofollow Backlinks",
     "metaDescription": "Buy high-authority guest posts on vetted sites with real traffic, high DA/DR, and permanent dofollow backlinks. Transparent pricing and fast delivery."
-  }
-];
+  },
+] as unknown as Service[];
 
 export const adSpendPricingTiers = [
   {
     tier: "Basic",
-    range: "$0 to $500",
+    range: "$0–$500",
     fee: "20%",
-    rate: "162 BDT/USD",
-    example: "e.g., $250 ad spend + $50 management fee",
-    features: [
-      "Campaign strategy & audience mapping",
-      "Meta Pixel & CAPI setup",
-      "A/B creative testing",
-      "Weekly budget monitoring",
-      "Monthly performance reporting",
-    ],
-    popular: false,
+    example: "$250 ad spend + $50 management fee",
+    focus: "Focused single-channel management for smaller monthly budgets.",
   },
   {
     tier: "Pro",
-    range: "$501 to $1,000",
+    range: "$501–$1,000",
     fee: "15%",
-    rate: "155 BDT/USD",
-    example: "e.g., $750 ad spend + $112.50 management fee",
-    features: [
-      "Full-funnel prospecting & retargeting",
-      "Advantage+ & catalog product ads",
-      "Custom hook-first copy & creative direction",
-      "Conversion API & server-side tracking",
-      "Bi-weekly strategy call & daily monitoring",
-    ],
-    popular: true,
+    example: "$750 ad spend + $112.50 management fee",
+    focus: "Ongoing optimisation and testing for growing monthly budgets.",
   },
   {
     tier: "Premium",
     range: "$1,000+",
     fee: "10%",
-    rate: "148 BDT/USD",
-    example: "e.g., $2,000 ad spend + $200 management fee",
-    features: [
-      "Enterprise scaling & ROAS optimization",
-      "Omnichannel sync (Meta + Google + TikTok)",
-      "High-velocity creative testing pipeline",
-      "Dedicated account manager & direct Slack access",
-      "Real-time Looker Studio dashboard",
-    ],
-    popular: false,
+    example: "$2,000 ad spend + $200 management fee",
+    focus: "Structured scaling across higher monthly ad spend.",
   },
 ];
 
