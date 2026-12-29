@@ -5,6 +5,9 @@ import { breadcrumbSchema, itemListSchema, webPageSchema } from "@/lib/seo";
 import { portfolioProjects } from "@/data/portfolio";
 import { PortfolioHero } from "@/components/portfolio/PortfolioHero";
 import { PortfolioGrid } from "@/components/portfolio/PortfolioGrid";
+import { StrategyPlansSection } from "@/components/portfolio/StrategyPlansSection";
+import { PaidAdsProofsSection } from "@/components/portfolio/PaidAdsProofsSection";
+import { WritingArchiveSection } from "@/components/portfolio/WritingArchiveSection";
 import { CTA } from "@/components/home/CTA";
 
 export const metadata: Metadata = buildMetadata({
@@ -40,6 +43,9 @@ export default function PortfolioPage() {
       />
       <PortfolioHero />
       <PortfolioGrid />
+      <PaidAdsProofsSection />
+      <StrategyPlansSection />
+      <WritingArchiveSection />
       <CTA />
     </>
   );

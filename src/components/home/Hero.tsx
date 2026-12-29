@@ -164,7 +164,7 @@ export function Hero() {
           style={{ x: titleX, y: titleY }}
           className="relative z-0 text-center select-none pointer-events-none pt-6 sm:pt-10 lg:pt-12 will-change-transform"
         >
-          <h1 className="text-[clamp(2.75rem,9vw,9.25rem)] font-display font-black tracking-[-0.04em] uppercase leading-[0.9] flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-6 lg:gap-x-7">
+          <h1 className="text-[clamp(2.45rem,9vw,9.25rem)] font-display font-black tracking-[-0.04em] uppercase leading-[0.9] flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-6 lg:gap-x-7">
             <span className="text-stroke-white transition-all">MAHEDI</span>
             <span className="text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]">HASAN</span>
           </h1>
@@ -176,7 +176,7 @@ export function Hero() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           style={{ x: portraitX, y: portraitY }}
-          className="pointer-events-none relative z-20 mx-auto -mt-8 sm:-mt-16 lg:mt-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:top-0 w-[min(280px,76vw)] sm:w-[340px] lg:w-[clamp(280px,35vw,540px)] will-change-transform"
+          className="pointer-events-none relative z-20 mx-auto -mt-4 sm:-mt-16 lg:mt-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:top-0 w-[min(270px,74vw)] sm:w-[340px] lg:w-[clamp(280px,35vw,540px)] will-change-transform"
         >
           <div className="relative w-full aspect-square">
             <Image
@@ -312,7 +312,7 @@ export function Hero() {
 
           <div className="flex items-baseline gap-1 sm:gap-2">
             <span className="font-display text-lg sm:text-3xl lg:text-4xl font-black tracking-tight text-white">
-              <HeroCounter value={15} prefix="৳" suffix="L+" />
+              <HeroCounter value={30} prefix="৳" suffix="L+" />
             </span>
             <span className="text-[11px] sm:text-sm lg:text-base font-semibold text-muted-foreground">
               Revenue

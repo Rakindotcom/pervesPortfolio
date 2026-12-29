@@ -21,7 +21,7 @@ export const siteConfig = {
     role: "Founder & Web Architect",
     url: "https://framecipher.info",
     established: "2021",
-    revenueDriven: "৳15 Lakh+",
+    revenueDriven: "৳30 Lakh+",
     projectsDelivered: "50+",
     clientSatisfaction: "99%",
     yearsExperience: "4+",

@@ -34,7 +34,7 @@ const timeline: TimelineEntry[] = [
   },
   {
     year: "Today",
-    title: "৳15 Lakh+ Revenue & 50+ Delivered Projects",
+    title: "৳30 Lakh+ Revenue & 50+ Delivered Projects",
     description:
       "Partnering with ambitious businesses across eCommerce, SaaS, and local services, delivering predictable growth systems.",
   },

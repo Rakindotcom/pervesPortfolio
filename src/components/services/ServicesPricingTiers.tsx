@@ -207,7 +207,7 @@ export function ServicesPricingTiers() {
           <div
             role="tablist"
             aria-label="Pricing package categories"
-            className="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-2xl sm:rounded-full border border-white/10 bg-[#101119]/90 p-1.5 backdrop-blur-md"
+            className="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-2xl sm:rounded-full border border-border bg-card/90 p-1.5 shadow-soft backdrop-blur-md"
           >
             {tabs.map((tab) => {
               const isSelected = activeTab === tab.id;
@@ -220,15 +220,15 @@ export function ServicesPricingTiers() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`relative min-h-[40px] rounded-xl sm:rounded-full px-3.5 sm:px-5 py-2 text-xs sm:text-sm font-semibold transition-colors duration-200 active:scale-[0.98] ${
                     isSelected
-                      ? "text-black"
-                      : "text-muted-foreground hover:text-white"
+                      ? "text-background"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {isSelected && (
                     <motion.span
                       layoutId="pricing-category-tab"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 -z-0 rounded-xl sm:rounded-full bg-white shadow-md"
+                      className="absolute inset-0 -z-0 rounded-xl sm:rounded-full bg-foreground shadow-md"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
@@ -251,8 +251,8 @@ export function ServicesPricingTiers() {
               <article
                 className={`relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border p-6 sm:p-8 backdrop-blur-md transition-all duration-200 ${
                   pkg.highlighted
-                    ? "border-primary/50 bg-gradient-to-b from-primary/[0.09] via-[#12131d] to-[#101119] shadow-[0_18px_50px_-15px_rgba(124,58,237,0.35)]"
-                    : "border-white/10 bg-[#101119]/90 shadow-soft hover:border-white/25"
+                    ? "border-primary/50 bg-gradient-to-b from-primary/10 via-card to-card shadow-[0_18px_50px_-15px_rgba(124,58,237,0.28)]"
+                    : "border-border bg-card/90 shadow-soft hover:border-primary/40"
                 }`}
               >
                 {pkg.highlighted && (
@@ -265,11 +265,11 @@ export function ServicesPricingTiers() {
                 <div>
                   {/* Package Header */}
                   <div className="flex items-center justify-between gap-3">
-                    <h3 className="font-display text-xl font-bold text-white">
+                    <h3 className="font-display text-xl font-bold text-foreground">
                       {pkg.name}
                     </h3>
                     {pkg.badge && (
-                      <span className="rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 font-mono text-[11px] font-semibold text-foreground/90">
+                      <span className="rounded-full border border-border bg-muted/70 px-3 py-1 font-mono text-[11px] font-semibold text-foreground/90">
                         {pkg.badge}
                       </span>
                     )}
@@ -280,8 +280,8 @@ export function ServicesPricingTiers() {
                   </p>
 
                   {/* Big Package Price Display */}
-                  <div className="mt-6 flex items-baseline gap-2 border-y border-white/10 py-5">
-                    <span className="font-display text-3xl sm:text-4xl font-black tracking-tight text-white tabular-nums">
+                  <div className="mt-6 flex items-baseline gap-2 border-y border-border py-5">
+                    <span className="font-display text-3xl sm:text-4xl font-black tracking-tight text-foreground tabular-nums">
                       {pkg.price}
                     </span>
                     {pkg.unit && (
@@ -293,7 +293,7 @@ export function ServicesPricingTiers() {
 
                   {/* Optional Best For Box (SEO & Websites) */}
                   {pkg.bestFor && (
-                    <div className="mt-5 rounded-2xl border border-white/8 bg-background/60 px-4 py-3 text-xs sm:text-sm">
+                    <div className="mt-5 rounded-2xl border border-border bg-surface/70 px-4 py-3 text-xs sm:text-sm">
                       <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-primary block">
                         Best for
                       </span>
@@ -303,7 +303,7 @@ export function ServicesPricingTiers() {
 
                   {/* Optional Worked Example Mini Receipt (Paid Media) */}
                   {pkg.example && (
-                    <div className="mt-5 rounded-2xl border border-white/8 bg-background/60 p-4">
+                    <div className="mt-5 rounded-2xl border border-border bg-surface/70 p-4">
                       <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
                         Worked example
                       </p>
@@ -316,7 +316,7 @@ export function ServicesPricingTiers() {
                         </div>
                         <div className="flex items-center justify-between text-muted-foreground">
                           <span>Management fee ({pkg.example.rate})</span>
-                          <span className="font-mono font-semibold text-white">
+                          <span className="font-mono font-semibold text-foreground">
                             + {pkg.example.fee}
                           </span>
                         </div>
@@ -347,8 +347,8 @@ export function ServicesPricingTiers() {
                     href={pkg.href}
                     className={`group inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-all duration-200 active:scale-[0.98] ${
                       pkg.highlighted
-                        ? "bg-white text-black hover:bg-white/95 shadow-[0_8px_25px_rgba(255,255,255,0.2)]"
-                        : "border border-white/15 bg-white/[0.04] text-white hover:border-white hover:bg-white hover:text-black"
+                        ? "bg-foreground text-background hover:opacity-90 shadow-md"
+                        : "border border-border bg-secondary/70 text-foreground hover:border-foreground hover:bg-foreground hover:text-background"
                     }`}
                   >
                     <span>{pkg.cta}</span>

@@ -65,7 +65,7 @@ export function LeadershipRole() {
                 <div className="mt-6 space-y-3">
                   <div className="flex items-center justify-between rounded-xl border border-white/5 bg-surface/60 px-4 py-3.5">
                     <span className="text-xs sm:text-sm font-medium text-muted-foreground">Revenue Generated</span>
-                    <span className="font-display font-black text-white text-base sm:text-lg">৳15 Lakh+</span>
+                    <span className="font-display font-black text-white text-base sm:text-lg">৳30 Lakh+</span>
                   </div>
 
                   <div className="flex items-center justify-between rounded-xl border border-white/5 bg-surface/60 px-4 py-3.5">

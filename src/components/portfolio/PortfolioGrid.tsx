@@ -81,15 +81,15 @@ export function PortfolioGrid() {
                   onClick={() => setActive(cat.value)}
                   className={`relative inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-colors duration-200 active:scale-[0.98] ${
                     isSelected
-                      ? "text-black"
-                      : "border border-border/80 bg-surface/65 text-muted-foreground hover:border-white/30 hover:bg-surface hover:text-white"
+                      ? "text-background"
+                      : "border border-border/80 bg-surface/65 text-muted-foreground hover:border-primary/40 hover:bg-surface hover:text-foreground"
                   }`}
                 >
                   {isSelected && (
                     <motion.span
                       layoutId="portfolio-filter-tab"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 -z-0 rounded-full bg-white shadow-md ring-2 ring-white/30"
+                      className="absolute inset-0 -z-0 rounded-full bg-foreground shadow-md"
                     />
                   )}
                   {isSelected && (
@@ -99,8 +99,8 @@ export function PortfolioGrid() {
                   <span
                     className={`relative z-10 rounded-full px-2 py-0.5 text-[11px] font-mono font-bold ${
                       isSelected
-                        ? "bg-black/10 text-black"
-                        : "bg-white/10 text-muted-foreground"
+                        ? "bg-background/15 text-background"
+                        : "bg-muted text-muted-foreground"
                     }`}
                   >
                     {count}
@@ -201,17 +201,17 @@ export function PortfolioGrid() {
                       alt={project.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                     />
 
                     {/* Status Badges */}
                     <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center rounded-full bg-black/75 backdrop-blur-md px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-white border border-white/20">
+                      <span className="inline-flex items-center rounded-full bg-card/90 backdrop-blur-md px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-foreground border border-border/80 shadow-sm">
                         REAL PROJECT
                       </span>
                       {project.liveUrl && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 backdrop-blur-md px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300 border border-emerald-400/30">
-                          <span className="size-1.5 rounded-full bg-emerald-400" />
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 backdrop-blur-md px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 border border-emerald-500/40 shadow-sm">
+                          <span className="size-1.5 rounded-full bg-emerald-500" />
                           Live
                         </span>
                       )}
@@ -219,8 +219,8 @@ export function PortfolioGrid() {
 
                     {/* Circular Hover Arrow */}
                     <div className="absolute inset-0 z-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
-                      <div className="size-14 rounded-full bg-white text-black flex items-center justify-center shadow-2xl scale-75 group-hover:scale-100 transition-transform duration-300">
-                        <ArrowUpRight className="size-6 text-black" />
+                      <div className="size-14 rounded-full bg-foreground text-background flex items-center justify-center shadow-2xl scale-75 group-hover:scale-100 transition-transform duration-300">
+                        <ArrowUpRight className="size-6" />
                       </div>
                     </div>
                   </div>

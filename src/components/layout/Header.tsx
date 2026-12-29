@@ -8,9 +8,9 @@ import { Menu, X, ChevronDown, ChevronRight, ArrowRight, ArrowUpRight } from "lu
 import { mainNav, serviceMegaMenuGroups } from "@/data/navigation";
 import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
 import { cn } from "@/lib/utils";
 import { getLucideIcon } from "@/lib/icons";
+import { ThemeToggle } from "@/components/shared/ThemeToggle";
 
 export function Header() {
   const pathname = usePathname();
@@ -59,63 +59,91 @@ export function Header() {
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 w-full transition-all duration-300",
-        scrolled
-          ? "bg-background/80 backdrop-blur-lg border-b border-border shadow-soft"
-          : "bg-transparent"
-      )}
-    >
-      <Container>
+    <>
+      {/* Layout spacer matching the initial header height so page top spacing stays unchanged */}
+      <div className="h-18 w-full shrink-0" aria-hidden="true" />
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 w-full transition-all duration-300",
+          scrolled ? "px-3 pt-3 sm:px-6" : "px-0 pt-0"
+        )}
+      >
+        <div
+          className={cn(
+            "relative z-[60] mx-auto transition-all duration-300",
+            scrolled
+              ? "max-w-5xl rounded-full border border-border/80 bg-card/90 px-4 sm:px-5 shadow-elevated backdrop-blur-xl"
+              : "w-full max-w-[88rem] px-4 sm:px-7 lg:px-10 xl:px-12"
+          )}
+        >
         <nav
-          className="flex h-18 items-center justify-between py-3"
+          className={cn(
+            "flex items-center justify-between transition-all duration-300",
+            scrolled ? "h-14 py-1.5" : "h-18 py-3"
+          )}
           aria-label="Main navigation"
         >
           <Link
             href="/"
-            className="font-display text-2xl font-bold tracking-tight"
+            className="inline-flex items-center gap-2.5 font-display text-xl sm:text-2xl font-bold tracking-tight text-foreground"
           >
-            {siteConfig.shortName}
+            <span>{siteConfig.shortName}</span>
+            <span
+              className="relative flex size-2"
+              title="Available for new projects"
+              aria-hidden="true"
+            >
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+            </span>
           </Link>
 
-          {/* Desktop nav */}
-          <ul className="hidden items-center gap-1 lg:flex">
-            {mainNav.map((item) => (
-              <li
-                key={item.href}
-                className="relative"
-                onMouseEnter={() => {
-                  if (item.children) {
-                    setOpenMegaMenu(item.label);
-                    setSelectedMegaGroup(serviceMegaMenuGroups[0].label);
-                  }
-                }}
-                onMouseLeave={() => item.children && setOpenMegaMenu(null)}
-              >
-                <Link
-                  href={item.href}
-                  onClick={() => setOpenMegaMenu(null)}
-                  aria-current={isActivePath(item.href) ? "page" : undefined}
-                  className={cn(
-                    "flex items-center gap-1 whitespace-nowrap rounded-md px-3 xl:px-4 py-2 text-sm xl:text-base font-medium transition-colors hover:bg-muted hover:text-foreground",
-                    isActivePath(item.href)
-                      ? "bg-muted/80 text-white"
-                      : "text-foreground/80"
-                  )}
-                  aria-expanded={item.children ? openMegaMenu === item.label : undefined}
-                  aria-haspopup={item.children ? "true" : undefined}
+          {/* Desktop nav with sliding active pill indicator */}
+          <ul className="hidden items-center gap-0.5 rounded-full border border-border/60 bg-surface/60 p-1 backdrop-blur-md lg:flex">
+            {mainNav.map((item) => {
+              const active = isActivePath(item.href);
+              return (
+                <li
+                  key={item.href}
+                  className="relative"
+                  onMouseEnter={() => {
+                    if (item.children) {
+                      setOpenMegaMenu(item.label);
+                      setSelectedMegaGroup(serviceMegaMenuGroups[0].label);
+                    }
+                  }}
+                  onMouseLeave={() => item.children && setOpenMegaMenu(null)}
                 >
-                  {item.label}
-                  {item.children && (
-                    <ChevronDown
-                      className={cn(
-                        "size-3.5 transition-transform",
-                        openMegaMenu === item.label && "rotate-180"
-                      )}
-                    />
-                  )}
-                </Link>
+                  <Link
+                    href={item.href}
+                    onClick={() => setOpenMegaMenu(null)}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "relative flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-200",
+                      active
+                        ? "text-foreground"
+                        : "text-muted-foreground hover:text-foreground"
+                    )}
+                    aria-expanded={item.children ? openMegaMenu === item.label : undefined}
+                    aria-haspopup={item.children ? "true" : undefined}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="active-header-nav-pill"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        className="absolute inset-0 -z-0 rounded-full bg-card border border-border/80 shadow-sm"
+                      />
+                    )}
+                    <span className="relative z-10">{item.label}</span>
+                    {item.children && (
+                      <ChevronDown
+                        className={cn(
+                          "relative z-10 size-3.5 transition-transform",
+                          openMegaMenu === item.label && "rotate-180"
+                        )}
+                      />
+                    )}
+                  </Link>
 
                 <AnimatePresence>
                   {item.children && openMegaMenu === item.label && (
@@ -194,98 +222,182 @@ export function Header() {
                   )}
                 </AnimatePresence>
               </li>
-            ))}
+              );
+            })}
           </ul>
 
-          <div className="hidden lg:block">
+          <div className="hidden items-center gap-2.5 lg:flex">
+            <ThemeToggle />
             <Link
               href="/contact"
-              className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black transition-all duration-300 hover:scale-105 hover:bg-white/90 shadow-sm"
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-full bg-foreground font-semibold text-background transition-all duration-300 hover:scale-[1.03] hover:opacity-90 shadow-sm",
+                scrolled ? "px-4 py-1.5 text-xs sm:text-sm" : "px-5 py-2.5 text-sm"
+              )}
             >
               <span>Let&apos;s Talk</span>
               <ArrowUpRight className="size-4" />
             </Link>
           </div>
 
-          {/* Mobile toggle */}
-          <button
-            className="inline-flex size-10 items-center justify-center rounded-md lg:hidden"
-            onClick={() => setMobileOpen((v) => !v)}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-nav"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          >
-            {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
+          {/* Mobile controls */}
+          <div className="flex items-center gap-1.5 lg:hidden">
+            <ThemeToggle />
+            <button
+              type="button"
+              className="relative z-[60] inline-flex size-9 items-center justify-center rounded-full border border-border/70 bg-surface/80 text-foreground transition-colors hover:bg-muted"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            >
+              {mobileOpen ? <X className="size-4" /> : <Menu className="size-4" />}
+            </button>
+          </div>
         </nav>
-      </Container>
+      </div>
 
-      {/* Mobile nav drawer */}
+      {/* Mobile backdrop & floating glass menu sheet */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            id="mobile-nav"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-border bg-background lg:hidden"
-          >
-            <Container className="py-4">
+          <>
+            <motion.button
+              type="button"
+              aria-label="Close navigation menu"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onClick={() => setMobileOpen(false)}
+              className="fixed inset-0 z-40 bg-background/60 backdrop-blur-sm lg:hidden"
+            />
+            <motion.div
+              id="mobile-nav"
+              initial={{ opacity: 0, y: -10, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.98 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className={cn(
+                "fixed inset-x-3 z-50 max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-3xl border border-border/80 bg-card/95 p-4 shadow-elevated backdrop-blur-xl sm:inset-x-6 lg:hidden",
+                scrolled ? "top-[4.75rem]" : "top-[4.75rem]"
+              )}
+            >
               <ul className="flex flex-col gap-1">
-                {mainNav.map((item) => (
-                  <li key={item.href}>
-                    {item.children ? (
-                      <button
-                        type="button"
-                        onClick={() => setOpenMobileMenu((current) => current === item.label ? null : item.label)}
-                        aria-expanded={openMobileMenu === item.label}
-                        className="flex w-full items-center justify-between rounded-md px-3 py-3 text-left text-base font-medium hover:bg-muted"
-                      >
-                        {item.label}
-                        <ChevronDown className={cn("size-4 transition-transform", openMobileMenu === item.label && "rotate-180")} />
-                      </button>
-                    ) : (
-                      <Link
-                        href={item.href}
-                        onClick={() => setMobileOpen(false)}
-                        aria-current={isActivePath(item.href) ? "page" : undefined}
-                        className={cn(
-                          "block rounded-md px-3 py-3 text-base font-medium transition-colors hover:bg-muted",
-                          isActivePath(item.href)
-                            ? "bg-muted/80 text-white"
-                            : "text-foreground/85"
-                        )}
-                      >
-                        {item.label}
-                      </Link>
-                    )}
-                    {item.children && openMobileMenu === item.label && (
-                      <div className="ml-3 space-y-3 border-l border-border pl-3">
-                        {item.label === "Services" ? serviceMegaMenuGroups.map((group) => (
-                          <div key={group.label} className="rounded-lg bg-muted/50 p-2">
-                            <Link href={group.href} onClick={() => setMobileOpen(false)} className="block rounded-md px-3 py-2 text-sm font-semibold text-foreground">{group.label}</Link>
-                            <div className="grid gap-0.5">
-                              {group.items.map((child) => <Link key={child.href} href={child.href} onClick={() => setMobileOpen(false)} className="rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-card hover:text-foreground">{child.label}</Link>)}
-                            </div>
-                          </div>
-                        )) : item.children.map((child) => (
-                          <Link key={child.href} href={child.href} onClick={() => setMobileOpen(false)} className="block rounded-md px-3 py-2.5 text-base text-muted-foreground hover:bg-muted hover:text-foreground">{child.label}</Link>
-                        ))}
-                      </div>
-                    )}
-                  </li>
-                ))}
+                {mainNav.map((item) => {
+                  const active = isActivePath(item.href);
+                  return (
+                    <li key={item.href}>
+                      {item.children ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setOpenMobileMenu((current) =>
+                              current === item.label ? null : item.label
+                            )
+                          }
+                          aria-expanded={openMobileMenu === item.label}
+                          className={cn(
+                            "flex min-h-[48px] w-full items-center justify-between rounded-2xl px-4 py-3 text-left text-base font-medium transition-colors hover:bg-muted",
+                            active ? "bg-muted/80 text-foreground" : "text-foreground/90"
+                          )}
+                        >
+                          <span>{item.label}</span>
+                          <ChevronDown
+                            className={cn(
+                              "size-4 text-muted-foreground transition-transform duration-200",
+                              openMobileMenu === item.label && "rotate-180 text-foreground"
+                            )}
+                          />
+                        </button>
+                      ) : (
+                        <Link
+                          href={item.href}
+                          onClick={() => setMobileOpen(false)}
+                          aria-current={active ? "page" : undefined}
+                          className={cn(
+                            "flex min-h-[48px] items-center justify-between rounded-2xl px-4 py-3 text-base font-medium transition-colors",
+                            active
+                              ? "border border-border/80 bg-muted font-semibold text-foreground"
+                              : "text-foreground/90 hover:bg-muted"
+                          )}
+                        >
+                          <span>{item.label}</span>
+                          {active && <span className="size-2 rounded-full bg-primary" />}
+                        </Link>
+                      )}
+                      {item.children && openMobileMenu === item.label && (
+                        <div className="mt-1.5 ml-3 space-y-2 border-l border-border pl-3 pb-1">
+                          {item.label === "Services"
+                            ? serviceMegaMenuGroups.map((group) => (
+                                <div
+                                  key={group.label}
+                                  className="rounded-2xl bg-surface/80 p-2"
+                                >
+                                  <Link
+                                    href={group.href}
+                                    onClick={() => setMobileOpen(false)}
+                                    className="block rounded-xl px-3 py-2 text-sm font-semibold text-foreground"
+                                  >
+                                    {group.label}
+                                  </Link>
+                                  <div className="grid gap-0.5">
+                                    {group.items.map((child) => (
+                                      <Link
+                                        key={child.href}
+                                        href={child.href}
+                                        onClick={() => setMobileOpen(false)}
+                                        className="rounded-xl px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-card hover:text-foreground"
+                                      >
+                                        {child.label}
+                                      </Link>
+                                    ))}
+                                  </div>
+                                </div>
+                              ))
+                            : item.children.map((child) => (
+                                <Link
+                                  key={child.href}
+                                  href={child.href}
+                                  onClick={() => setMobileOpen(false)}
+                                  className="block rounded-xl px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                                >
+                                  {child.label}
+                                </Link>
+                              ))}
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
-              <Button asChild className="mt-4 w-full rounded-full bg-white text-black hover:bg-white/90">
-                <Link href="/contact" onClick={() => setMobileOpen(false)}>
-                  Start a Project
-                </Link>
-              </Button>
-            </Container>
-          </motion.div>
+
+              <div className="mt-4 border-t border-border pt-4">
+                <div className="mb-3 flex items-center justify-between px-1 text-xs text-muted-foreground">
+                  <span className="inline-flex items-center gap-2 font-medium text-emerald-600 dark:text-emerald-400">
+                    <span className="size-2 rounded-full bg-emerald-500" />
+                    Available for projects
+                  </span>
+                  <span className="font-mono text-[11px]">{siteConfig.author.location.city}</span>
+                </div>
+                <Button
+                  asChild
+                  className="h-12 w-full rounded-full bg-foreground text-sm font-semibold text-background shadow-sm hover:opacity-90"
+                >
+                  <Link
+                    href="/contact"
+                    onClick={() => setMobileOpen(false)}
+                    className="inline-flex items-center justify-center gap-1.5"
+                  >
+                    <span>Start a Project</span>
+                    <ArrowUpRight className="size-4" />
+                  </Link>
+                </Button>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
-    </header>
+      </header>
+    </>
   );
 }

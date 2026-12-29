@@ -48,6 +48,38 @@
   color-scheme: dark;
 }
 
+/* ---- Light theme tokens (optional toggle; dark stays default) ---------- */
+[data-theme="light"] {
+  --color-primary: oklch(0.49 0.20 264);       /* crisp readable electric indigo */
+  --color-primary-foreground: oklch(0.99 0.005 264);
+  --color-secondary: oklch(0.94 0.008 264);
+  --color-secondary-foreground: oklch(0.18 0.015 264);
+  --color-accent: oklch(0.62 0.17 45);         /* warm amber accent */
+  --color-accent-foreground: oklch(0.99 0.005 45);
+
+  --color-success: oklch(0.50 0.16 145);
+  --color-success-foreground: oklch(0.99 0.005 145);
+  --color-warning: oklch(0.66 0.16 85);
+  --color-warning-foreground: oklch(0.16 0.02 85);
+  --color-error: oklch(0.54 0.21 27);
+  --color-error-foreground: oklch(0.99 0.005 27);
+
+  --color-background: oklch(0.985 0.004 264);  /* clean cool alabaster */
+  --color-foreground: oklch(0.17 0.018 264);   /* deep slate-indigo ink */
+  --color-surface: oklch(0.965 0.006 264);
+  --color-surface-foreground: oklch(0.17 0.018 264);
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: oklch(0.17 0.018 264);
+  --color-muted: oklch(0.935 0.008 264);
+  --color-muted-foreground: oklch(0.44 0.018 264);
+  --color-border: oklch(0.875 0.012 264);
+  --color-ring: var(--color-primary);
+
+  --shadow-soft: 0 2px 10px -2px oklch(0.17 0.02 264 / 0.07), 0 6px 24px -8px oklch(0.17 0.02 264 / 0.08);
+  --shadow-elevated: 0 12px 34px -8px oklch(0.17 0.02 264 / 0.14);
+  color-scheme: light;
+}
+
 /* ---- Bind design tokens into Tailwind's theme layer ---------------------*/
 @theme inline {
   --color-primary: var(--color-primary);
@@ -293,5 +325,202 @@ h1, h2, h3, h4, h5, h6 {
   .ambient-orb {
     animation: none !important;
   }
+  /* Keep the user-requested Agentic Swarm Build animation active even when
+     the OS has Reduced Motion enabled; users can still click Skip / Close. */
+  .swarm-wire-box {
+    animation-duration: 680ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .swarm-guide {
+    animation-duration: 720ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .swarm-cursor {
+    transition-duration: 340ms !important;
+  }
+  [data-swarm-el="true"] {
+    transition-duration: 360ms !important;
+  }
+}
+
+/* ---- Agentic Swarm Build Overlays -------------------------------------- */
+@keyframes swarm-wire-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  16% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  65% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.005);
+  }
+}
+
+@keyframes swarm-guide-flash {
+  0% { opacity: 0; }
+  18% { opacity: 0.8; }
+  72% { opacity: 0.5; }
+  100% { opacity: 0; }
+}
+
+.swarm-wire-box {
+  animation: swarm-wire-flash 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity, transform;
+}
+
+.swarm-guide {
+  animation: swarm-guide-flash 720ms ease-out forwards;
+  will-change: opacity;
+}
+
+/* ---- Light mode visual & hardcoded-utility polish ---------------------- */
+[data-theme="light"] .text-stroke-white {
+  -webkit-text-stroke: 2.5px oklch(0.18 0.018 264 / 0.88);
+  color: transparent !important;
+}
+
+[data-theme="light"] .cloud-bg-layer {
+  opacity: 0.08;
+  mix-blend-mode: multiply;
+  filter: invert(1) saturate(0.4);
+}
+
+[data-theme="light"] .ambient-orb {
+  opacity: 0.12;
+}
+
+[data-theme="light"] .tech-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(24, 24, 48, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 48, 0.045) 1px, transparent 1px);
+}
+
+/* Remap hardcoded dark-first utilities cleanly in light mode while keeping
+   white text intact inside solid colored/primary buttons & badges. */
+[data-theme="light"] .text-white:not(.bg-primary):not(.bg-primary\/90):not(.bg-emerald-500):not(.bg-emerald-600):not(.bg-violet-600):not(.bg-indigo-600):not(.bg-blue-600):not(.bg-rose-600):not(.bg-red-600):not(.bg-black):not([class*="from-primary"]):not([class*="from-violet"]):not([class*="from-indigo"]) {
+  color: var(--color-foreground);
+}
+
+[data-theme="light"] .text-white\/90,
+[data-theme="light"] .text-white\/85,
+[data-theme="light"] .text-white\/80 {
+  color: oklch(0.24 0.018 264);
+}
+
+[data-theme="light"] .text-white\/70,
+[data-theme="light"] .text-white\/60 {
+  color: var(--color-muted-foreground);
+}
+
+[data-theme="light"] .bg-white.text-black {
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+}
+
+[data-theme="light"] .bg-white.text-black:hover {
+  background-color: oklch(0.25 0.02 264);
+  color: var(--color-background);
+}
+
+[data-theme="light"] .bg-white\/5,
+[data-theme="light"] .bg-white\/\[0\.02\],
+[data-theme="light"] .bg-white\/\[0\.03\],
+[data-theme="light"] .bg-white\/\[0\.04\] {
+  background-color: oklch(0.17 0.02 264 / 0.035);
+}
+
+[data-theme="light"] .bg-white\/10 {
+  background-color: oklch(0.17 0.02 264 / 0.06);
+}
+
+[data-theme="light"] .bg-white\/15,
+[data-theme="light"] .bg-white\/20 {
+  background-color: oklch(0.17 0.02 264 / 0.09);
+}
+
+[data-theme="light"] .border-white\/5,
+[data-theme="light"] .border-white\/10,
+[data-theme="light"] .border-white\/15,
+[data-theme="light"] .border-white\/20 {
+  border-color: var(--color-border);
+}
+
+[data-theme="light"] .bg-zinc-950,
+[data-theme="light"] .bg-zinc-950\/80,
+[data-theme="light"] .bg-zinc-950\/90,
+[data-theme="light"] .bg-zinc-900,
+[data-theme="light"] .bg-zinc-900\/80,
+[data-theme="light"] .bg-zinc-900\/60,
+[data-theme="light"] .bg-black\/40,
+[data-theme="light"] .bg-black\/50,
+[data-theme="light"] .bg-black\/60,
+[data-theme="light"] .bg-\[\#0b0c11\],
+[data-theme="light"] .bg-\[\#101119\],
+[data-theme="light"] .bg-\[\#101119\]\/80,
+[data-theme="light"] .bg-\[\#101119\]\/90,
+[data-theme="light"] .bg-\[\#121318\],
+[data-theme="light"] .bg-\[\#121318\]\/90,
+[data-theme="light"] .bg-\[\#121420\],
+[data-theme="light"] .bg-\[\#121420\]\/90,
+[data-theme="light"] .bg-\[\#131520\],
+[data-theme="light"] .bg-\[\#131522\],
+[data-theme="light"] .bg-\[\#131522\]\/95 {
+  background-color: var(--color-card);
+  box-shadow: var(--shadow-soft);
+}
+
+[data-theme="light"] .divide-white\/10 > :not(:last-child),
+[data-theme="light"] .divide-white\/5 > :not(:last-child) {
+  border-color: var(--color-border);
+}
+
+[data-theme="light"] .text-white\/\[0\.02\],
+[data-theme="light"] .text-white\/\[0\.025\],
+[data-theme="light"] .text-white\/\[0\.03\],
+[data-theme="light"] .text-white\/\[0\.04\] {
+  color: oklch(0.17 0.02 264 / 0.085);
+}
+
+[data-theme="light"] .text-white\/\[0\.05\] {
+  color: oklch(0.17 0.02 264 / 0.1);
+}
+
+[data-theme="light"] .watermark-heading {
+  opacity: 0.085;
+  color: oklch(0.17 0.02 264);
+}
+
+/* Keep emerald status badges & icons crisp and readable on light backgrounds */
+[data-theme="light"] .text-emerald-300,
+[data-theme="light"] .text-emerald-400 {
+  color: oklch(0.45 0.14 155);
+}
+
+[data-theme="light"] .hover\:border-white\/40:hover,
+[data-theme="light"] .hover\:border-white\/50:hover,
+[data-theme="light"] .hover\:border-white\/20:hover {
+  border-color: var(--color-primary);
+}
+
+[data-theme="light"] .hover\:text-white:hover {
+  color: var(--color-foreground);
+}
+
+[data-theme="light"] .hover\:bg-white.hover\:text-black:hover {
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+}
+
+[data-theme="light"] .bg-surface\/80,
+[data-theme="light"] .bg-surface\/70,
+[data-theme="light"] .bg-surface\/60 {
+  box-shadow: var(--shadow-soft);
 }
 

@@ -51,7 +51,7 @@ export function AmbientBackground() {
     >
       {/* Atmospheric cloud background with subtle animated drift */}
       <div
-        className="absolute inset-0 bg-cover bg-center opacity-25 cloud-drift-bg mix-blend-screen"
+        className="cloud-bg-layer absolute inset-0 bg-cover bg-center opacity-25 cloud-drift-bg mix-blend-screen"
         style={{ backgroundImage: "url('/cloud-bg.webp')" }}
       />
       <div className="absolute inset-0 bg-background/75" />
@@ -74,7 +74,7 @@ export function AmbientBackground() {
       <div className="ambient-orb ambient-orb-3 opacity-35" />
 
       {/* Modern subtle tech grid overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
+      <div className="tech-grid-overlay absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
 
       {/* Subtle top vignette */}
       <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-primary/5 via-transparent to-transparent opacity-60" />

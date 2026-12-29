@@ -93,7 +93,7 @@ export function AboutHero() {
               <span className="text-border select-none" aria-hidden>•</span>
               <div className="flex items-baseline gap-1.5">
                 <span className="font-display text-2xl sm:text-3xl font-black tracking-tight text-white tabular-nums">
-                  ৳15L+
+                  ৳30L+
                 </span>
                 <span className="text-xs sm:text-sm font-semibold text-muted-foreground">
                   Revenue
