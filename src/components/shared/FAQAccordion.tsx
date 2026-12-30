@@ -25,8 +25,8 @@ export function FAQAccordion({
             className={cn(
               "relative overflow-hidden rounded-2xl border backdrop-blur-md transition-all duration-200",
               isOpen
-                ? "border-primary/45 bg-[#131522]/95 shadow-[0_12px_36px_-14px_rgba(124,58,237,0.3)]"
-                : "border-white/10 bg-[#101119]/80 hover:border-white/25 hover:bg-[#121420]/90"
+                ? "border-primary/45 bg-card shadow-elevated"
+                : "border-border bg-card/80 hover:border-primary/40 hover:bg-card"
             )}
           >
             {/* Subtle luminous top accent when open */}
@@ -50,7 +50,7 @@ export function FAQAccordion({
                   <span
                     className={cn(
                       "mt-0.5 sm:mt-0 font-mono text-xs font-semibold tabular-nums transition-colors duration-200",
-                      isOpen ? "text-primary" : "text-muted-foreground/70 group-hover:text-muted-foreground"
+                      isOpen ? "text-primary" : "text-muted-foreground/70 group-hover:text-primary"
                     )}
                   >
                     {String(index + 1).padStart(2, "0")}
@@ -58,7 +58,7 @@ export function FAQAccordion({
                   <span
                     className={cn(
                       "font-display font-semibold tracking-tight transition-colors duration-200",
-                      isOpen ? "text-white" : "text-foreground/90 group-hover:text-white",
+                      isOpen ? "text-foreground" : "text-foreground/90 group-hover:text-foreground",
                       large ? "text-base sm:text-lg" : "text-sm sm:text-base"
                     )}
                   >
@@ -71,7 +71,7 @@ export function FAQAccordion({
                     "flex size-8 shrink-0 items-center justify-center rounded-full border transition-all duration-200",
                     isOpen
                       ? "border-primary/50 bg-primary/15 text-primary"
-                      : "border-white/12 bg-white/[0.03] text-muted-foreground group-hover:border-white/30 group-hover:text-white"
+                      : "border-border bg-surface/80 text-muted-foreground group-hover:border-primary/40 group-hover:text-foreground"
                   )}
                 >
                   <Plus
@@ -95,7 +95,7 @@ export function FAQAccordion({
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="border-t border-white/8 px-5 pb-5 pt-3.5 sm:px-6 sm:pb-6 sm:pl-[3.6rem] sm:pt-4">
+                  <div className="border-t border-border px-5 pb-5 pt-3.5 sm:px-6 sm:pb-6 sm:pl-[3.6rem] sm:pt-4">
                     <p
                       className={cn(
                         "leading-relaxed text-muted-foreground",

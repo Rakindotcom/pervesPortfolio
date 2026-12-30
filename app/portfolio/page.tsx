@@ -3,12 +3,21 @@ import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, itemListSchema, webPageSchema } from "@/lib/seo";
 import { portfolioProjects } from "@/data/portfolio";
+import rawContent from "@/data/writingSamplesContent.json";
 import { PortfolioHero } from "@/components/portfolio/PortfolioHero";
 import { PortfolioGrid } from "@/components/portfolio/PortfolioGrid";
 import { StrategyPlansSection } from "@/components/portfolio/StrategyPlansSection";
 import { PaidAdsProofsSection } from "@/components/portfolio/PaidAdsProofsSection";
 import { WritingArchiveSection } from "@/components/portfolio/WritingArchiveSection";
 import { CTA } from "@/components/home/CTA";
+
+// Build a tiny { title -> slug } lookup on the server so the 1.05 MB content
+// JSON is NEVER shipped to the browser bundle.
+const writingSlugMap: Record<string, string> = Object.fromEntries(
+  Object.values(
+    rawContent as Record<string, { slug: string; title: string }>
+  ).map((item) => [item.title, item.slug])
+);
 
 export const metadata: Metadata = buildMetadata({
   title: "Portfolio | Web Development, Search & Advertising Work",
@@ -45,7 +54,7 @@ export default function PortfolioPage() {
       <PortfolioGrid />
       <PaidAdsProofsSection />
       <StrategyPlansSection />
-      <WritingArchiveSection />
+      <WritingArchiveSection slugMap={writingSlugMap} />
       <CTA />
     </>
   );

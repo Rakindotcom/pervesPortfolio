@@ -4,50 +4,43 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { RotateCcw, X } from "lucide-react";
 
-/**
- * Cohesive palette matched directly to the portfolio's design tokens
- * (app/globals.css + ScrollProgress.tsx + AmbientBackground.tsx):
- *   - Electric Indigo (primary)
- *   - Soft Violet (ambient orb / scroll gradient)
- *   - Cool Slate Blue (orb-3)
- *   - Emerald (Available badge / scroll gradient end)
- *   - Warm Amber (CSS --color-accent, used sparingly)
- */
-const AGENT_PALETTE = [
-  { name: "layout", color: "#818cf8" }, // electric indigo (primary)
-  { name: "type", color: "#a78bfa" },   // soft violet
-  { name: "grid", color: "#60a5fa" },   // cool slate blue
-  { name: "card", color: "#34d399" },   // emerald
-  { name: "ui", color: "#99aaff" },     // light indigo
-  { name: "motion", color: "#8b5cf6" }, // deep violet
-  { name: "media", color: "#93c5fd" },  // soft sky-blue
-  { name: "accent", color: "#f59e0b" }, // warm amber (--color-accent)
-  { name: "nav", color: "#6366f1" },    // indigo
-  { name: "sync", color: "#2dd4bf" },   // cool teal-emerald
-] as const;
-
-const SWARM_SIZE = 10;
+const CUR_SVG =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l18 8-7.5 2.5L11 21z" fill="currentColor" stroke="rgba(255,255,255,.92)" stroke-width="1"/></svg>';
 
 /**
- * Broader selector so hero badges, headlines, copy, buttons, cards, images,
- * and nav links ALL start hidden and assemble genuinely — nothing looks
- * pre-rendered while surrounding elements animate.
+ * Palette matched directly to the portfolio's brand tokens
+ * (electric indigo, violet, slate blue, emerald, warm amber).
  */
-const BUILD_SELECTOR = [
-  "header nav a",
+const SWARM_PAL = [
+  "#818cf8",
+  "#a78bfa",
+  "#60a5fa",
+  "#34d399",
+  "#99aaff",
+  "#f59e0b",
+  "#2dd4bf",
+];
+
+const BUILDER_NAMES: readonly [string, string, string][] = [
+  ["Mahedi", "#818cf8", "#0b0c14"],
+  ["Layout", "#60a5fa", "#04121c"],
+  ["SEO", "#34d399", "#03140c"],
+  ["Ads", "#f59e0b", "#1a1102"],
+  ["Motion", "#a78bfa", "#120a24"],
+];
+
+const PART_SELECTOR = [
+  "header nav > a",
+  "header nav ul",
   "main section h1",
   "main section h2",
   "main section h3",
   "main section p",
   "main section img",
-  "main section button",
-  "main section a[href]",
   "main section article",
-  "main section [class*='rounded-2xl']",
-  "main section [class*='rounded-xl']",
-  "main section [class*='rounded-full']",
+  "main section a[href]",
+  "main section button",
   "main section [aria-hidden][class*='text-white/[0.0']",
-  "main section .watermark-heading",
   "footer h2",
   "footer h3",
   "footer p",
@@ -56,580 +49,668 @@ const BUILD_SELECTOR = [
   "footer [aria-hidden] p",
 ].join(",");
 
-type AgentCursor = {
-  id: number;
-  label: string;
-  color: string;
+type BuildUnit = {
+  el: HTMLElement;
+  hero: boolean;
+  isMedia: boolean;
+  built: boolean;
+};
+
+type BuilderJob = {
+  unit: BuildUnit;
   x: number;
   y: number;
-  active: boolean;
-  clicking: boolean;
+  w: number;
+  h: number;
+  fx: number;
+  fy: number;
+  elapsed: number;
+  scale: number;
+  revealed: boolean;
 };
 
-type WireBox = {
-  id: number;
-  top: number;
-  left: number;
-  width: number;
-  height: number;
-  color: string;
-  label: string;
+type BuilderState = {
+  box: HTMLDivElement;
+  cur: HTMLDivElement;
+  size: HTMLElement;
+  job: BuilderJob | null;
+  x: number | null;
+  y: number | null;
+  idleAt: number;
 };
 
-type GuideLine = {
-  id: number;
-  left: number;
-  color: string;
+type SwarmDot = {
+  el: HTMLDivElement;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  angle: number;
+  group: number;
+  phase: number;
+  radius: number;
+  ox: number;
+  oy: number;
 };
 
-function getElementLabel(el: HTMLElement): string {
-  const tag = el.tagName.toLowerCase();
-  const rect = el.getBoundingClientRect();
-  const dims = `${Math.round(rect.width)}×${Math.round(rect.height)}`;
-  if (el.getAttribute("aria-hidden") === "true" || el.closest("[aria-hidden='true']")) {
-    return `BG · ${dims}`;
-  }
-  if (tag === "h1") return `H1 · ${dims}`;
-  if (tag === "h2") return `H2 · ${dims}`;
-  if (tag === "h3") return `H3 · ${dims}`;
-  if (tag === "p") return `TEXT · ${dims}`;
-  if (tag === "img") return `IMG · ${dims}`;
-  if (tag === "button") return `BTN · ${dims}`;
-  if (tag === "a") return `LINK · ${dims}`;
-  if (tag === "article") return `CARD · ${dims}`;
-  return `LAYER · ${dims}`;
+type SwarmGroup = {
+  tx: number;
+  ty: number;
+  next: number;
+};
+
+function easeInOutCubic(p: number): number {
+  return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
 }
 
-function collectTargets(): HTMLElement[] {
-  const nodes = Array.from(document.querySelectorAll<HTMLElement>(BUILD_SELECTOR));
-  const candidates: HTMLElement[] = [];
+function lerp(a: number, b: number, p: number): number {
+  return a + (b - a) * p;
+}
+
+function collectUnits(): BuildUnit[] {
+  const nodes = Array.from(document.querySelectorAll<HTMLElement>(PART_SELECTOR));
+  const units: BuildUnit[] = [];
+  const chosen = new Set<HTMLElement>();
 
   for (const el of nodes) {
     if (el.closest("[data-swarm-ui]")) continue;
-    const rect = el.getBoundingClientRect();
-    // Skip zero-size, tiny dots/icons, or full-page wrappers
-    if (rect.width < 32 || rect.height < 16) continue;
-    if (rect.width > window.innerWidth * 0.98 && rect.height > window.innerHeight * 1.1) {
-      continue;
-    }
-    const style = window.getComputedStyle(el);
-    if (style.display === "none" || style.visibility === "hidden") continue;
-    candidates.push(el);
-  }
+    if (chosen.has(el)) continue;
 
-  // Deduplicate exact matches and avoid double-animating a child inside an
-  // already-selected small interactive element (like a <p> or <span> inside a card button)
-  const chosen: HTMLElement[] = [];
-  const chosenSet = new Set<HTMLElement>();
-
-  for (const el of candidates) {
-    if (chosenSet.has(el)) continue;
+    // Skip elements nested inside an already-selected card/button/link (except imgs)
     const tag = el.tagName.toLowerCase();
-    // Keep major landmarks & direct buttons/headings/images/text; skip nested pill inside button/link
-    const insideButtonOrLink =
-      el.parentElement?.closest("a[href], button") != null && tag !== "img";
-    if (insideButtonOrLink) continue;
+    const isMedia = tag === "img";
+    if (!isMedia && el.parentElement?.closest("a[href], button")) continue;
 
-    // Avoid hiding a huge section container card that already wraps many children we animate individually
+    // Avoid clipping an entire section wrapper card that already holds headings/buttons
     if (
-      (tag === "div" || tag === "article") &&
+      tag === "article" &&
       el.querySelectorAll("h1, h2, h3, img, button").length >= 3
     ) {
       continue;
     }
 
-    chosenSet.add(el);
-    chosen.push(el);
+    const style = window.getComputedStyle(el);
+    if (style.display === "none" || style.visibility === "hidden") continue;
+
+    const rect = el.getBoundingClientRect();
+    if (rect.width < 28 || rect.height < 14) continue;
+
+    const inHero =
+      el.closest("header") != null ||
+      (el.closest("main > section") === document.querySelector("main > section"));
+
+    chosen.add(el);
+    units.push({ el, hero: inHero, isMedia, built: false });
   }
 
-  // Sort in visual reading order (top → bottom, left → right)
-  chosen.sort((a, b) => {
-    const ra = a.getBoundingClientRect();
-    const rb = b.getBoundingClientRect();
-    const docTopA = ra.top + window.scrollY;
-    const docTopB = rb.top + window.scrollY;
-    if (Math.abs(docTopA - docTopB) > 26) return docTopA - docTopB;
-    return ra.left - rb.left;
-  });
-
-  return chosen.slice(0, 440);
-}
-
-function createInitialAgents(): AgentCursor[] {
-  const vw = typeof window !== "undefined" ? window.innerWidth : 1280;
-  const vh = typeof window !== "undefined" ? window.innerHeight : 720;
-
-  return Array.from({ length: SWARM_SIZE }, (_, idx) => {
-    const meta = AGENT_PALETTE[idx % AGENT_PALETTE.length];
-    return {
-      id: idx,
-      label: `${meta.name}-${String(idx + 1).padStart(2, "0")}`,
-      color: meta.color,
-      x: vw * (0.1 + ((idx * 0.17) % 0.8)),
-      y: vh * (0.14 + ((idx * 0.21) % 0.68)),
-      active: true,
-      clicking: false,
-    };
-  });
+  return units;
 }
 
 export function AgenticSwarmBuild() {
   const pathname = usePathname();
-  const [phase, setPhase] = useState<"idle" | "building" | "done" | "dismissed">("idle");
-  const [agents, setAgents] = useState<AgentCursor[]>([]);
-  const [boxes, setBoxes] = useState<WireBox[]>([]);
-  const [guides, setGuides] = useState<GuideLine[]>([]);
-  const [builtCount, setBuiltCount] = useState(0);
-  const [totalCount, setTotalCount] = useState(0);
-  const [activeAgentsCount, setActiveAgentsCount] = useState(0);
+  const [showReplay, setShowReplay] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+  const [replayKey, setReplayKey] = useState(0);
 
-  const runIdRef = useRef(0);
-  const timersRef = useRef<number[]>([]);
-  const observerRef = useRef<IntersectionObserver | null>(null);
-  const builtSetRef = useRef<WeakSet<HTMLElement>>(new WeakSet());
-  const boxIdRef = useRef(0);
-  const guideIdRef = useRef(0);
-  const agentCursorIdxRef = useRef(0);
-  const allTargetsRef = useRef<HTMLElement[]>([]);
+  const engineCleanupRef = useRef<(() => void) | null>(null);
 
-  const clearScheduled = useCallback(() => {
-    timersRef.current.forEach((id) => window.clearTimeout(id));
-    timersRef.current = [];
-    if (observerRef.current) {
-      observerRef.current.disconnect();
-      observerRef.current = null;
+  const handleReplay = useCallback(() => {
+    try {
+      sessionStorage.removeItem("mh-swarm-intro");
+    } catch {
+      // ignore storage errors
     }
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    setShowReplay(false);
+    setReplayKey((k) => k + 1);
   }, []);
 
-  const restoreElement = useCallback((el: HTMLElement) => {
-    delete el.dataset.swarmEl;
-    el.style.removeProperty("opacity");
-    el.style.removeProperty("transform");
-    el.style.removeProperty("transition");
-    el.style.removeProperty("will-change");
-    el.style.removeProperty("filter");
-  }, []);
+  useEffect(() => {
+    if (typeof window === "undefined") return;
 
-  const primeHidden = useCallback((el: HTMLElement) => {
-    el.dataset.swarmEl = "hidden";
-    el.style.willChange = "opacity, transform";
-    el.style.transition = "none";
-    el.style.opacity = "0";
-    el.style.transform = "translate3d(0, 10px, 0) scale(0.975)";
-  }, []);
+    // Clean up any previous run
+    if (engineCleanupRef.current) {
+      engineCleanupRef.current();
+      engineCleanupRef.current = null;
+    }
 
-  const restoreAllElements = useCallback(() => {
-    allTargetsRef.current.forEach((el) => restoreElement(el));
-    allTargetsRef.current = [];
-  }, [restoreElement]);
+    let cancelled = false;
+    let rafId = 0;
+    let sweepTimer = 0;
+    let safetyTimer = 0;
+    let initTimer = 0;
 
-  const schedule = useCallback((fn: () => void, ms: number) => {
-    const id = window.setTimeout(fn, ms);
-    timersRef.current.push(id);
-    return id;
-  }, []);
+    // Overlay DOM nodes created outside React for 60fps zero-rerender physics
+    let introEl: HTMLDivElement | null = null;
+    let bpEl: HTMLDivElement | null = null;
+    let poolEl: HTMLDivElement | null = null;
+    let swarmEl: HTMLDivElement | null = null;
+    let observer: IntersectionObserver | null = null;
+    let allUnits: BuildUnit[] = [];
 
-  /**
-   * Two-stage reel-faithful assembly for each element:
-   *   1) Agent cursor flies to empty slot & draws a shaded wireframe blueprint box
-   *      (real component stays hidden during this blueprint beat!)
-   *   2) Real component materializes inside the box, then box dissolves cleanly.
-   */
-  const assembleElement = useCallback(
-    (el: HTMLElement, runId: number, startDelayMs: number) => {
-      if (runIdRef.current !== runId || builtSetRef.current.has(el)) return;
-      builtSetRef.current.add(el);
+    const markBuilt = (u: BuildUnit) => {
+      if (u.built) return;
+      u.built = true;
+      u.el.classList.add("swarm-built");
+    };
 
-      const agentIdx = agentCursorIdxRef.current % SWARM_SIZE;
-      agentCursorIdxRef.current += 1;
-      const agentMeta = AGENT_PALETTE[agentIdx % AGENT_PALETTE.length];
+    const cleanup = () => {
+      cancelled = true;
+      if (rafId) cancelAnimationFrame(rafId);
+      if (sweepTimer) window.clearInterval(sweepTimer);
+      if (safetyTimer) window.clearTimeout(safetyTimer);
+      if (initTimer) window.clearTimeout(initTimer);
+      if (observer) observer.disconnect();
 
-      // Stage 1: Cursor arrives & draws wireframe blueprint while element is still hidden
-      schedule(() => {
-        if (runIdRef.current !== runId) {
-          restoreElement(el);
+      allUnits.forEach((u) => {
+        u.el.classList.remove("swarm-bpart", "swarm-built");
+        u.el.style.removeProperty("clip-path");
+      });
+
+      introEl?.remove();
+      bpEl?.remove();
+      poolEl?.remove();
+      swarmEl?.remove();
+
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+    };
+
+    // Track scroll velocity for 1x → 4x adaptive build speed
+    let scrollX = window.scrollX;
+    let scrollY = window.scrollY;
+    let scrollVel = 0;
+    let lastScrollY = scrollY;
+    let lastScrollT = performance.now();
+    let vpDirty = true;
+
+    const onScroll = () => {
+      scrollX = window.scrollX;
+      scrollY = window.scrollY;
+      const now = performance.now();
+      const v = (Math.abs(scrollY - lastScrollY) / Math.max(8, now - lastScrollT)) * 1000;
+      scrollVel = Math.max(scrollVel * 0.7, v);
+      lastScrollY = scrollY;
+      lastScrollT = now;
+    };
+
+    const onResize = () => {
+      vpDirty = true;
+    };
+
+    // Wait until initial hydration has cleanly finished before mutating DOM classes
+    const startAfterHydration = () => {
+      initTimer = window.setTimeout(() => {
+        if (cancelled) return;
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onResize, { passive: true });
+
+      // 1. Collect elements & prime them with blur-hidden state
+      allUnits = collectUnits();
+      allUnits.forEach((u) => u.el.classList.add("swarm-bpart"));
+
+      // 2. Create full-screen monogram intro curtain ("MH")
+      let seenIntro = false;
+      try {
+        seenIntro = sessionStorage.getItem("mh-swarm-intro") === "1";
+        sessionStorage.setItem("mh-swarm-intro", "1");
+      } catch {
+        // ignore storage errors
+      }
+      const INTRO_MS = seenIntro ? 650 : 1650;
+
+      introEl = document.createElement("div");
+      introEl.className = "swarm-intro";
+      introEl.setAttribute("aria-hidden", "true");
+      introEl.setAttribute("data-swarm-ui", "true");
+      introEl.innerHTML = "<b>MH</b>";
+      document.body.appendChild(introEl);
+
+      // 3. Create Hero Architectural Blueprint Grid + Pixel Rulers
+      bpEl = document.createElement("div");
+      bpEl.className = "swarm-bp";
+      bpEl.setAttribute("aria-hidden", "true");
+      bpEl.setAttribute("data-swarm-ui", "true");
+      bpEl.innerHTML =
+        '<div class="bp-grid"></div><div class="bp-rh"></div><div class="bp-rv"></div>';
+      document.body.appendChild(bpEl);
+
+      // 4. Create document-space Builder Selection Box Pool + Viewport Swarm Layer
+      poolEl = document.createElement("div");
+      poolEl.className = "swarm-bpool";
+      poolEl.setAttribute("aria-hidden", "true");
+      poolEl.setAttribute("data-swarm-ui", "true");
+      document.body.appendChild(poolEl);
+
+      swarmEl = document.createElement("div");
+      swarmEl.className = "swarm-layer";
+      swarmEl.setAttribute("aria-hidden", "true");
+      swarmEl.setAttribute("data-swarm-ui", "true");
+      document.body.appendChild(swarmEl);
+
+      const builders: BuilderState[] = BUILDER_NAMES.map(([name, color, ink]) => {
+        const box = document.createElement("div");
+        box.className = "swarm-bbox";
+        box.style.color = color;
+        box.innerHTML =
+          '<i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><em data-size="0 × 0"></em>';
+
+        const cur = document.createElement("div");
+        cur.className = "swarm-bcur";
+        cur.style.color = color;
+        cur.innerHTML = `${CUR_SVG}<span style="background:${color};color:${ink}" data-name="${name}"></span>`;
+
+        poolEl!.appendChild(box);
+        poolEl!.appendChild(cur);
+
+        return {
+          box,
+          cur,
+          size: box.querySelector("em")!,
+          job: null,
+          x: null,
+          y: null,
+          idleAt: 0,
+        };
+      });
+
+      // 5. IntersectionObserver queue (sorted in DOM reading order)
+      const queue: { unit: BuildUnit; queuedAt: number }[] = [];
+      const seen = new Set<HTMLElement>();
+
+      if ("IntersectionObserver" in window) {
+        observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target as HTMLElement;
+              if (seen.has(el)) return;
+              seen.add(el);
+              observer?.unobserve(el);
+              const unit = allUnits.find((u) => u.el === el);
+              if (unit && !unit.built) {
+                queue.push({ unit, queuedAt: performance.now() });
+              }
+            });
+            queue.sort((a, b) =>
+              a.unit.el.compareDocumentPosition(b.unit.el) & 4 ? -1 : 1
+            );
+          },
+          { threshold: 0.08 }
+        );
+        allUnits.forEach((u) => observer!.observe(u.el));
+      } else {
+        allUnits.forEach(markBuilt);
+      }
+
+      // 6. Safety sweep: anything scrolled past above viewport finishes immediately
+      sweepTimer = window.setInterval(() => {
+        const now = performance.now();
+        for (const u of allUnits) {
+          if (u.built) continue;
+          const r = u.el.getBoundingClientRect();
+          if (r.bottom < 0) {
+            seen.add(u.el);
+            observer?.unobserve(u.el);
+            markBuilt(u);
+          }
+        }
+        // Keep queue moving even on giant jumps
+        for (let i = queue.length - 1; i >= 0; i--) {
+          if (now - queue[i].queuedAt > 6500) {
+            markBuilt(queue[i].unit);
+            queue.splice(i, 1);
+          }
+        }
+      }, 380);
+
+      // 7. Ambient rotating cursor swarm (18 mobile / 28 desktop)
+      let W = window.innerWidth;
+      let H = window.innerHeight;
+      const COUNT = W < 720 ? 18 : 28;
+      const swarm: SwarmDot[] = [];
+      const groups: SwarmGroup[] = [0, 1, 2, 3].map(() => ({
+        tx: W / 2,
+        ty: H / 2,
+        next: 0,
+      }));
+
+      for (let i = 0; i < COUNT; i++) {
+        const s = document.createElement("div");
+        s.className = "swarm-sw";
+        s.style.color = SWARM_PAL[i % SWARM_PAL.length];
+        s.innerHTML = CUR_SVG;
+        swarmEl.appendChild(s);
+        swarm.push({
+          el: s,
+          x: W / 2 + (Math.random() - 0.5) * 280,
+          y: H / 2 + (Math.random() - 0.5) * 180,
+          vx: 0,
+          vy: 0,
+          angle: 0,
+          group: i % 4,
+          phase: Math.random() * 6.283,
+          radius: 22 + Math.random() * 48,
+          ox: (Math.random() - 0.5) * 80,
+          oy: (Math.random() - 0.5) * 56,
+        });
+      }
+
+      const t0 = performance.now();
+      let introDone = false;
+      let lastBusyAt = t0;
+      let bpUntil = 0;
+      let speed = 1;
+      let lastNow = 0;
+      let boost = 1;
+      let boostUntil = 0;
+
+      const dispatch = (now: number, sx: number, sy: number) => {
+        for (const b of builders) {
+          while (!b.job) {
+            const next = queue.shift();
+            if (!next) return;
+            const u = next.unit;
+            if (u.built) continue;
+
+            const r = u.el.getBoundingClientRect();
+            if (r.width < 2 || r.height < 2 || r.bottom < 0 || r.top > H) {
+              markBuilt(u);
+              continue;
+            }
+
+            const x = r.left + sx;
+            const y = r.top + sy;
+            let fx = b.x;
+            let fy = b.y;
+            if (fx === null || fy === null || Math.abs(fy - y) > 650) {
+              fx = Math.max(0, x - 180 + Math.random() * 120);
+              fy = Math.max(0, y - 140);
+            }
+
+            const sizeFactor = Math.min(1, Math.max(0.6, Math.sqrt(r.width * r.height) / 320));
+            const sp =
+              sizeFactor * (queue.length > 10 ? 0.72 : queue.length > 5 ? 0.86 : 1);
+
+            b.job = {
+              unit: u,
+              x,
+              y,
+              w: r.width,
+              h: r.height,
+              fx,
+              fy,
+              elapsed: 0,
+              scale: sp,
+              revealed: false,
+            };
+
+            if (bpEl && u.hero) {
+              bpUntil = Math.max(bpUntil, now + (2100 * sp) / speed + 450);
+              bpEl.classList.add("live");
+            }
+
+            b.size.setAttribute(
+              "data-size",
+              `${Math.round(r.width)} × ${Math.round(r.height)}`
+            );
+            b.box.classList.toggle("img", u.isMedia);
+          }
+        }
+      };
+
+      const updateBuilder = (b: BuilderState, now: number, dt: number) => {
+        const j = b.job;
+        if (!j) {
+          if (now - b.idleAt > 1200) b.cur.style.opacity = "0";
           return;
         }
 
-        const rect = el.getBoundingClientRect();
-        const inViewport =
-          rect.bottom >= -40 &&
-          rect.top <= window.innerHeight + 60 &&
-          rect.width > 0 &&
-          rect.height > 0;
+        j.elapsed += dt * speed;
+        const s = j.scale;
+        const M = 560 * s; // move to corner
+        const D = 740 * s; // drag selection box open + live clip-path reveal
+        const Hd = 440 * s; // brief hold inside frame
+        const F = 320 * s; // fade selection box
+        const e = j.elapsed;
 
-        if (inViewport) {
-          const targetX = Math.max(
-            20,
-            Math.min(window.innerWidth - 52, rect.left + Math.min(rect.width * 0.42, 160))
-          );
-          const targetY = Math.max(
-            20,
-            Math.min(window.innerHeight - 40, rect.top + Math.min(rect.height * 0.48, 38))
-          );
+        let cx = b.x ?? j.fx;
+        let cy = b.y ?? j.fy;
+        let bw = 0;
+        let bh = 0;
+        let bo = 0;
 
-          // Move assigned multiplayer cursor to this empty blueprint slot
-          setAgents((prev) =>
-            prev.map((a) =>
-              a.id === agentIdx
-                ? { ...a, x: targetX, y: targetY, active: true, clicking: true }
-                : a
-            )
-          );
-          schedule(() => {
-            if (runIdRef.current !== runId) return;
-            setAgents((prev) =>
-              prev.map((a) => (a.id === agentIdx ? { ...a, clicking: false } : a))
-            );
-          }, 210);
-
-          // Gracefully fade cursor out after it finishes placing this slot
-          schedule(() => {
-            if (runIdRef.current !== runId) return;
-            setAgents((prev) =>
-              prev.map((a) =>
-                a.id === agentIdx && a.x === targetX && a.y === targetY
-                  ? { ...a, active: false, clicking: false }
-                  : a
-              )
-            );
-          }, 1050);
-
-          // Draw wireframe blueprint bounding box around the empty target area
-          const bId = ++boxIdRef.current;
-          const label = getElementLabel(el);
-          setBoxes((prev) => [
-            ...prev.slice(-8),
-            {
-              id: bId,
-              top: rect.top,
-              left: rect.left,
-              width: rect.width,
-              height: rect.height,
-              color: agentMeta.color,
-              label,
-            },
-          ]);
-
-          schedule(() => {
-            if (runIdRef.current !== runId) return;
-            setBoxes((prev) => prev.filter((b) => b.id !== bId));
-          }, 680);
-
-          // Flash subtle vertical alignment guide in electric indigo (brand-matched)
-          if (rect.left > 16 && rect.left < window.innerWidth - 80 && bId % 4 === 0) {
-            const gId = ++guideIdRef.current;
-            setGuides((prev) => [
-              ...prev.slice(-2),
-              { id: gId, left: rect.left, color: "#818cf8" },
-            ]);
-            schedule(() => {
-              if (runIdRef.current !== runId) return;
-              setGuides((prev) => prev.filter((g) => g.id !== gId));
-            }, 720);
+        if (e < M) {
+          const p = easeInOutCubic(e / M);
+          cx = lerp(j.fx, j.x, p);
+          cy = lerp(j.fy, j.y, p);
+        } else if (e < M + D) {
+          const p = easeInOutCubic((e - M) / D);
+          bw = j.w * p;
+          bh = j.h * p;
+          cx = j.x + bw;
+          cy = j.y + bh;
+          bo = 1;
+          if (!j.revealed) {
+            j.revealed = true;
+            markBuilt(j.unit);
           }
-        }
-
-        // Stage 2: Materialize the real DOM element inside the wireframe box (~190ms beat)
-        schedule(() => {
-          if (runIdRef.current !== runId) {
-            restoreElement(el);
-            return;
-          }
-
-          el.dataset.swarmEl = "true";
-          el.style.transition =
-            "opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 360ms cubic-bezier(0.22, 1, 0.36, 1)";
-          el.style.opacity = "1";
-          el.style.transform = "translate3d(0, 0, 0) scale(1)";
-
-          setBuiltCount((prev) => prev + 1);
-
-          // Strip inline styles once settled so native hover/Framer Motion stay untouched
-          schedule(() => {
-            if (runIdRef.current === runId) {
-              restoreElement(el);
-            }
-          }, 400);
-        }, inViewport ? 190 : 0);
-      }, startDelayMs);
-    },
-    [restoreElement, schedule]
-  );
-
-  const startBuild = useCallback(() => {
-    if (typeof window === "undefined") return;
-
-    clearScheduled();
-    restoreAllElements();
-
-    const runId = ++runIdRef.current;
-    builtSetRef.current = new WeakSet();
-    agentCursorIdxRef.current = 0;
-
-    // Wait cleanly after React hydration completes before mutating any DOM styles
-    schedule(() => {
-      if (runIdRef.current !== runId) return;
-      const targets = collectTargets();
-      allTargetsRef.current = targets;
-
-      if (targets.length === 0) {
-        setPhase("done");
-        return;
-      }
-
-      // Immediately hide ALL targets so nothing looks pre-rendered!
-      targets.forEach((el) => primeHidden(el));
-
-      setAgents(createInitialAgents());
-      setBoxes([]);
-      setGuides([]);
-      setBuiltCount(0);
-      setTotalCount(targets.length);
-      setActiveAgentsCount(SWARM_SIZE);
-      setPhase("building");
-
-      const vh = window.innerHeight;
-      const visibleNow: HTMLElement[] = [];
-      const belowFold: HTMLElement[] = [];
-
-      targets.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < vh * 1.05 && rect.bottom > -20) {
-          visibleNow.push(el);
+          const cut = (100 - p * 100).toFixed(1) + "%";
+          j.unit.el.style.clipPath = `inset(0 ${cut} ${cut} 0)`;
+        } else if (e < M + D + Hd) {
+          if (j.unit.el.style.clipPath) j.unit.el.style.clipPath = "";
+          markBuilt(j.unit);
+          const p = easeInOutCubic((e - M - D) / Hd);
+          bw = j.w;
+          bh = j.h;
+          bo = 1;
+          cx = j.x + j.w - Math.min(j.w, 120) * 0.45 * p;
+          cy = j.y + j.h - Math.min(j.h, 80) * 0.35 * p;
+        } else if (e < M + D + Hd + F) {
+          if (j.unit.el.style.clipPath) j.unit.el.style.clipPath = "";
+          markBuilt(j.unit);
+          bw = j.w;
+          bh = j.h;
+          bo = 1 - (e - M - D - Hd) / F;
+          cx = b.x ?? j.x + j.w;
+          cy = b.y ?? j.y + j.h;
         } else {
-          belowFold.push(el);
+          if (j.unit.el.style.clipPath) j.unit.el.style.clipPath = "";
+          markBuilt(j.unit);
+          b.job = null;
+          b.idleAt = now;
+          b.box.style.opacity = "0";
+          return;
         }
-      });
 
-      // Blank-canvas opening beat (240ms) where agent swarm hovers before drawing
-      visibleNow.forEach((el, idx) => {
-        const delay = 240 + idx * 78;
-        assembleElement(el, runId, delay);
-      });
+        b.x = cx;
+        b.y = cy;
+        b.cur.style.opacity = "1";
+        b.cur.style.transform = `translate3d(${cx - 3}px, ${cy - 2}px, 0)`;
+        b.box.style.opacity = String(bo);
+        b.box.style.transform = `translate3d(${j.x}px, ${j.y}px, 0)`;
+        b.box.style.width = `${bw}px`;
+        b.box.style.height = `${bh}px`;
+      };
 
-      // Observe below-the-fold targets so scrolling genuinely builds each section live
-      if (belowFold.length > 0 && "IntersectionObserver" in window) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            if (runIdRef.current !== runId) return;
-            let localIdx = 0;
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                const el = entry.target as HTMLElement;
-                io.unobserve(el);
-                if (!builtSetRef.current.has(el)) {
-                  assembleElement(el, runId, 40 + localIdx * 65);
-                  localIdx += 1;
-                }
-              }
-            });
-          },
-          { rootMargin: "0px 0px -24px 0px", threshold: 0.02 }
-        );
-        observerRef.current = io;
-        belowFold.forEach((el) => io.observe(el));
-      }
+      const updateSwarm = (now: number, sx: number, sy: number) => {
+        const cx = W / 2;
+        const cy = H / 2;
+        const active = builders.filter((b) => b.job !== null);
+        const busy = !introDone || active.length > 0 || queue.length > 0;
 
-      // Safety fallback: after 45s or if above-the-fold completes, transition HUD to Replay pill
-      const initialDoneMs = 240 + visibleNow.length * 78 + 900;
-      schedule(() => {
-        if (runIdRef.current !== runId) return;
-        // Guarantee every above-the-fold element is visible even if interrupted
-        visibleNow.forEach((el) => restoreElement(el));
-        setActiveAgentsCount(0);
-        setPhase("done");
-      }, Math.min(Math.max(initialDoneMs, 2400), 5200));
-    }, 280);
-  }, [assembleElement, clearScheduled, primeHidden, restoreAllElements, restoreElement, schedule]);
+        // Fade ambient swarm out cleanly once no builders are actively constructing
+        if (swarmEl) {
+          if (busy) {
+            lastBusyAt = now;
+            if (swarmEl.classList.contains("idle")) {
+              swarmEl.classList.remove("idle");
+            }
+          } else if (now - lastBusyAt > 650 && !swarmEl.classList.contains("idle")) {
+            swarmEl.classList.add("idle");
+          }
+        }
 
-  const handleSkip = useCallback(() => {
-    runIdRef.current += 1;
-    clearScheduled();
-    restoreAllElements();
-    setAgents([]);
-    setBoxes([]);
-    setGuides([]);
-    setActiveAgentsCount(0);
-    setBuiltCount((prev) => Math.max(prev, totalCount));
-    setPhase("done");
-  }, [clearScheduled, restoreAllElements, totalCount]);
+        // Skip cursor physics math completely while hidden/idle (zero CPU drain!)
+        if (!busy && now - lastBusyAt > 1350) return;
 
-  const handleReplay = useCallback(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    schedule(() => startBuild(), 260);
-  }, [schedule, startBuild]);
+        if (introDone) {
+          for (const g of groups) {
+            if (now < g.next) continue;
+            g.next = now + 1800 + Math.random() * 2800;
+            if (active.length && Math.random() < 0.72) {
+              const j = active[Math.floor(Math.random() * active.length)].job!;
+              g.tx = j.x - sx + j.w * (0.2 + Math.random() * 0.6);
+              g.ty = j.y - sy + j.h * (0.2 + Math.random() * 0.6);
+            } else {
+              g.tx = W * (0.08 + Math.random() * 0.84);
+              g.ty = H * (0.14 + Math.random() * 0.76);
+            }
+          }
+        }
 
-  useEffect(() => {
-    startBuild();
-    return () => {
-      runIdRef.current += 1;
-      clearScheduled();
-      restoreAllElements();
+        for (let i = 0; i < swarm.length; i++) {
+          const s = swarm[i];
+          let tx: number;
+          let ty: number;
+          let k: number;
+          let damp: number;
+
+          if (!introDone) {
+            const ga = now * 0.0017 + s.group * 1.5708;
+            const gx = cx + Math.cos(ga) * 125;
+            const gy = cy + Math.sin(ga) * 72;
+            const la = s.phase + now * 0.0052;
+            tx = gx + Math.cos(la) * s.radius * 0.5;
+            ty = gy + Math.sin(la) * s.radius * 0.35;
+            k = 0.021;
+            damp = 0.82;
+          } else {
+            const g = groups[s.group];
+            const wob = now * 0.0012 + s.phase;
+            tx = g.tx + s.ox + Math.cos(wob) * 18;
+            ty = g.ty + s.oy + Math.sin(wob * 1.3) * 14;
+            k = 0.0028;
+            damp = 0.955;
+          }
+
+          s.vx = (s.vx + (tx - s.x) * k) * damp;
+          s.vy = (s.vy + (ty - s.y) * k) * damp;
+          const sp = Math.sqrt(s.vx * s.vx + s.vy * s.vy);
+          if (sp > 10) {
+            s.vx *= 10 / sp;
+            s.vy *= 10 / sp;
+          }
+          s.x += s.vx;
+          s.y += s.vy;
+          if (sp > 0.25) {
+            const d =
+              ((Math.atan2(s.vy, s.vx) * 180) / Math.PI + 135 - s.angle + 540) % 360 -
+              180;
+            s.angle += d * 0.12;
+          }
+          s.el.style.transform = `translate3d(${s.x}px, ${s.y}px, 0) rotate(${s.angle}deg)`;
+        }
+      };
+
+      const loop = (now: number) => {
+        if (cancelled) return;
+        const dt = lastNow ? Math.min(100, now - lastNow) : 16;
+        lastNow = now;
+
+        scrollVel *= Math.pow(0.9, dt / 16.7);
+        const rawTarget = 1 + Math.min(3, Math.max(0, scrollVel - 500) / 700);
+        if (rawTarget > 1.4) {
+          boost = Math.max(boost, rawTarget);
+          boostUntil = now + 2400;
+        } else if (now > boostUntil) {
+          boost = Math.max(1, boost - dt / 600);
+        }
+        const targetSpeed = Math.max(rawTarget, boost);
+        speed += (targetSpeed - speed) * (targetSpeed > speed ? 0.35 : 0.08);
+
+        if (vpDirty) {
+          W = window.innerWidth;
+          H = window.innerHeight;
+          vpDirty = false;
+        }
+
+        if (!introDone && now - t0 > INTRO_MS) {
+          introDone = true;
+          introEl?.classList.add("gone");
+          setShowReplay(true);
+        }
+
+        if (bpUntil && now > bpUntil) {
+          bpUntil = 0;
+          bpEl?.classList.remove("live");
+        }
+
+        if (introDone) dispatch(now, scrollX, scrollY);
+        for (const b of builders) updateBuilder(b, now, dt);
+        updateSwarm(now, scrollX, scrollY);
+
+        rafId = requestAnimationFrame(loop);
+      };
+
+      rafId = requestAnimationFrame(loop);
+
+      // Background-tab safety fallback
+      safetyTimer = window.setTimeout(() => {
+        if (!introDone) {
+          introDone = true;
+          introEl?.classList.add("gone");
+          allUnits.forEach((u) => {
+            if (u.el.getBoundingClientRect().top < window.innerHeight) {
+              markBuilt(u);
+            }
+          });
+          setShowReplay(true);
+        }
+      }, 4500);
+      }, 650);
     };
-  }, [pathname, startBuild, clearScheduled, restoreAllElements]);
 
-  if (phase === "dismissed" || phase === "idle") return null;
+    if (document.readyState === "complete") {
+      startAfterHydration();
+    } else {
+      window.addEventListener("load", startAfterHydration, { once: true });
+    }
 
-  const progress =
-    totalCount > 0 ? Math.min(100, Math.round((builtCount / totalCount) * 100)) : 0;
+    engineCleanupRef.current = cleanup;
+    return () => {
+      window.removeEventListener("load", startAfterHydration);
+      cleanup();
+    };
+  }, [pathname, replayKey]);
+
+  if (dismissed || !showReplay) return null;
 
   return (
     <div
       data-swarm-ui="true"
-      className="pointer-events-none fixed inset-0 z-[80] overflow-hidden select-none"
+      className="pointer-events-auto fixed bottom-5 left-1/2 z-[220] hidden -translate-x-1/2 sm:block"
     >
-      <div aria-hidden="true">
-        {/* Subtle vertical electric-indigo alignment guide lines */}
-        {guides.map((g) => (
-          <div
-            key={g.id}
-            className="swarm-guide fixed inset-y-0 w-px"
-            style={{
-              left: `${g.left}px`,
-              background: `linear-gradient(to bottom, transparent 0%, ${g.color}80 18%, ${g.color}55 82%, transparent 100%)`,
-            }}
-          />
-        ))}
-
-        {/* Blueprint wireframe bounding boxes drawn BEFORE each component materializes */}
-        {boxes.map((box) => (
-          <div
-            key={box.id}
-            className="swarm-wire-box fixed rounded-[6px]"
-            style={{
-              top: `${box.top}px`,
-              left: `${box.left}px`,
-              width: `${box.width}px`,
-              height: `${box.height}px`,
-              border: `1px solid ${box.color}`,
-              background: `linear-gradient(135deg, ${box.color}1c 0%, ${box.color}0a 50%, ${box.color}14 100%)`,
-              boxShadow: `0 0 0 1px ${box.color}26, 0 0 18px ${box.color}1a`,
-            }}
-          >
-            {/* Subtle diagonal blueprint corner handles */}
-            <span
-              className="absolute -left-[3px] -top-[3px] h-[6px] w-[6px] rounded-[1px] border bg-background"
-              style={{ borderColor: box.color }}
-            />
-            <span
-              className="absolute -right-[3px] -top-[3px] h-[6px] w-[6px] rounded-[1px] border bg-background"
-              style={{ borderColor: box.color }}
-            />
-            <span
-              className="absolute -bottom-[3px] -left-[3px] h-[6px] w-[6px] rounded-[1px] border bg-background"
-              style={{ borderColor: box.color }}
-            />
-            <span
-              className="absolute -bottom-[3px] -right-[3px] h-[6px] w-[6px] rounded-[1px] border bg-background"
-              style={{ borderColor: box.color }}
-            />
-            {/* Compact dimension / layer tag */}
-            <span
-              className="absolute -top-5 left-0 whitespace-nowrap rounded px-1.5 py-[1px] font-mono text-[9px] font-semibold tracking-wider text-zinc-950 shadow-sm"
-              style={{ backgroundColor: box.color }}
-            >
-              {box.label}
-            </span>
-          </div>
-        ))}
-
-        {/* Theme-matched multiplayer AI agent cursors */}
-        {agents.map((agent) => (
-          <div
-            key={agent.id}
-            className="swarm-cursor fixed left-0 top-0 will-change-transform"
-            style={{
-              transform: `translate3d(${agent.x}px, ${agent.y}px, 0) scale(${agent.clicking ? 0.86 : 1})`,
-              opacity: agent.active ? 1 : 0,
-              transition:
-                "transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease",
-            }}
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              className="drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]"
-            >
-              <path
-                d="M4.5 3.5L19.5 11.2L12.1 12.9L9.8 20.5L4.5 3.5Z"
-                fill={agent.color}
-                stroke="#0a0a0f"
-                strokeWidth="1.6"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <span
-              className="ml-3 -mt-1 inline-block rounded-full px-1.5 py-[1px] font-mono text-[9px] font-semibold leading-tight text-zinc-950 shadow-md"
-              style={{ backgroundColor: agent.color }}
-            >
-              {agent.label}
-            </span>
-          </div>
-        ))}
-      </div>
-
-      {/* Floating bottom glass HUD pill — matched to portfolio surface/border/ScrollProgress palette */}
-      <div className="pointer-events-auto fixed bottom-5 left-1/2 z-[90] -translate-x-1/2">
-        {phase === "building" ? (
-          <div className="flex items-center gap-3 rounded-full border border-border/80 bg-surface/85 px-3.5 py-2 text-xs text-foreground shadow-2xl backdrop-blur-md">
-            <div className="flex items-center -space-x-1">
-              {AGENT_PALETTE.slice(0, 5).map((a) => (
-                <span
-                  key={a.name}
-                  className="h-2.5 w-2.5 rounded-full border border-background shadow-sm"
-                  style={{ backgroundColor: a.color }}
-                />
-              ))}
-            </div>
-
-            <span className="whitespace-nowrap font-mono text-[11px] font-medium text-foreground tabular-nums">
-              {activeAgentsCount || SWARM_SIZE} agents
-            </span>
-
-            <div className="hidden h-1.5 w-24 overflow-hidden rounded-full bg-muted sm:block">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-primary via-violet-400 to-emerald-400 transition-[width] duration-200"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
-
-            <span className="whitespace-nowrap font-mono text-[11px] text-muted-foreground tabular-nums">
-              {builtCount} / {totalCount} layers
-            </span>
-
-            <button
-              type="button"
-              onClick={handleSkip}
-              className="ml-1 rounded-full border border-border bg-secondary/70 px-2 py-0.5 font-mono text-[10px] text-muted-foreground transition hover:border-primary/50 hover:text-foreground"
-            >
-              Skip
-            </button>
-          </div>
-        ) : (
-          <div className="hidden sm:flex items-center gap-1.5 rounded-full border border-border/70 bg-surface/80 px-2.5 py-1.5 text-[11px] text-muted-foreground shadow-xl backdrop-blur-md transition hover:border-primary/40">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            <button
-              type="button"
-              onClick={handleReplay}
-              className="flex items-center gap-1.5 px-1 font-mono text-[10px] font-medium tracking-wide text-foreground/90 transition hover:text-primary"
-              title="Replay multi-agent build animation"
-            >
-              <RotateCcw className="h-3 w-3" />
-              Replay Build
-            </button>
-            <button
-              type="button"
-              onClick={() => setPhase("dismissed")}
-              className="ml-0.5 rounded-full p-0.5 text-muted-foreground transition hover:bg-secondary hover:text-foreground"
-              aria-label="Hide build animation control"
-            >
-              <X className="h-3 w-3" />
-            </button>
-          </div>
-        )}
+      <div className="flex items-center gap-1.5 rounded-full border border-border/80 bg-surface/85 px-2.5 py-1.5 text-[11px] text-muted-foreground shadow-xl backdrop-blur-md transition hover:border-primary/40">
+        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+        <button
+          type="button"
+          onClick={handleReplay}
+          className="flex items-center gap-1.5 px-1 font-mono text-[10px] font-medium tracking-wide text-foreground/90 transition hover:text-primary"
+          title="Replay full intro & build animation"
+        >
+          <RotateCcw className="h-3 w-3" />
+          Replay Build
+        </button>
+        <button
+          type="button"
+          onClick={() => setDismissed(true)}
+          className="ml-0.5 rounded-full p-0.5 text-muted-foreground transition hover:bg-secondary hover:text-foreground"
+          aria-label="Hide replay button"
+        >
+          <X className="h-3 w-3" />
+        </button>
       </div>
     </div>
   );

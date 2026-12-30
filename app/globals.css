@@ -262,41 +262,40 @@ h1, h2, h3, h4, h5, h6 {
   .container-wide { padding-inline: 3rem; }
 }
 
-/* ---- Ambient Background Animation --------------------------------------- */
+/* ---- Ambient Background Animation (GPU-light soft radial gradients) ----- */
 .ambient-orb {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(100px);
   pointer-events: none;
-  opacity: 0.16;
+  opacity: 0.22;
   will-change: transform;
 }
 
 .ambient-orb-1 {
   top: -8%;
   left: 10%;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, oklch(0.68 0.22 264), transparent 70%);
-  animation: float-slow 24s ease-in-out infinite alternate;
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(circle, oklch(0.68 0.22 264 / 0.55) 0%, oklch(0.68 0.22 264 / 0.14) 38%, transparent 70%);
+  animation: float-slow 26s ease-in-out infinite alternate;
 }
 
 .ambient-orb-2 {
   top: 30%;
   right: -5%;
-  width: 550px;
-  height: 550px;
-  background: radial-gradient(circle, oklch(0.62 0.22 300), transparent 70%);
-  animation: float-reverse 28s ease-in-out infinite alternate;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, oklch(0.62 0.22 300 / 0.5) 0%, oklch(0.62 0.22 300 / 0.12) 40%, transparent 70%);
+  animation: float-reverse 30s ease-in-out infinite alternate;
 }
 
 .ambient-orb-3 {
   bottom: 8%;
   left: 12%;
-  width: 520px;
-  height: 520px;
-  background: radial-gradient(circle, oklch(0.65 0.18 220), transparent 70%);
-  animation: float-slow 32s ease-in-out infinite alternate;
+  width: 580px;
+  height: 580px;
+  background: radial-gradient(circle, oklch(0.65 0.18 220 / 0.45) 0%, oklch(0.65 0.18 220 / 0.1) 42%, transparent 70%);
+  animation: float-slow 34s ease-in-out infinite alternate;
 }
 
 @keyframes float-slow {
@@ -329,57 +328,235 @@ h1, h2, h3, h4, h5, h6 {
   }
   /* Keep the user-requested Agentic Swarm Build animation active even when
      the OS has Reduced Motion enabled; users can still click Skip / Close. */
-  .swarm-wire-box {
-    animation-duration: 680ms !important;
-    animation-iteration-count: 1 !important;
+  .swarm-intro,
+  .swarm-bp,
+  .swarm-layer,
+  .swarm-bcur,
+  .swarm-bbox,
+  .swarm-bpart {
+    transition-duration: 550ms !important;
   }
-  .swarm-guide {
-    animation-duration: 720ms !important;
-    animation-iteration-count: 1 !important;
-  }
-  .swarm-cursor {
-    transition-duration: 340ms !important;
-  }
-  [data-swarm-el="true"] {
-    transition-duration: 360ms !important;
+  .swarm-intro b {
+    animation-duration: 1.2s !important;
+    animation-iteration-count: infinite !important;
   }
 }
 
-/* ---- Agentic Swarm Build Overlays -------------------------------------- */
-@keyframes swarm-wire-flash {
-  0% {
-    opacity: 0;
-    transform: scale(0.985);
-  }
-  16% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  65% {
-    opacity: 0.92;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.005);
-  }
+/* ---- 1:1 Reference Swarm Build Engine (Intro + Blueprint + Drag-Open) --- */
+@keyframes swarm-intro-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.98); }
+  50% { opacity: 0.9; transform: scale(1.02); }
 }
 
-@keyframes swarm-guide-flash {
-  0% { opacity: 0; }
-  18% { opacity: 0.8; }
-  72% { opacity: 0.5; }
-  100% { opacity: 0; }
+.swarm-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--color-background);
+  transition: opacity 0.8s 0.08s ease, visibility 0s 0.95s;
+  pointer-events: none;
 }
 
-.swarm-wire-box {
-  animation: swarm-wire-flash 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  will-change: opacity, transform;
+.swarm-intro.gone {
+  opacity: 0;
+  visibility: hidden;
 }
 
-.swarm-guide {
-  animation: swarm-guide-flash 720ms ease-out forwards;
-  will-change: opacity;
+.swarm-intro b {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--color-muted-foreground);
+  animation: swarm-intro-pulse 1.2s ease-in-out infinite;
+}
+
+/* Hero Architectural Blueprint Grid + Top & Left Pixel Rulers */
+.swarm-bp {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.85s ease;
+}
+
+.swarm-bp.live {
+  opacity: 1;
+  transition-duration: 0.35s;
+}
+
+.swarm-bp .bp-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in oklch, var(--color-primary) 13%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklch, var(--color-primary) 13%, transparent) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.swarm-bp .bp-rh {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 18px;
+  background-color: color-mix(in oklch, var(--color-background) 92%, var(--color-primary));
+  border-bottom: 1px solid color-mix(in oklch, var(--color-primary) 55%, transparent);
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in oklch, var(--color-primary) 70%, transparent) 0 1px,
+    transparent 1px 10px
+  );
+  background-size: auto 6px;
+  background-repeat: repeat-x;
+  background-position: 0 12px;
+}
+
+.swarm-bp .bp-rv {
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 0;
+  width: 18px;
+  background-color: color-mix(in oklch, var(--color-background) 92%, var(--color-primary));
+  border-right: 1px solid color-mix(in oklch, var(--color-primary) 55%, transparent);
+  background-image: repeating-linear-gradient(
+    0deg,
+    color-mix(in oklch, var(--color-primary) 70%, transparent) 0 1px,
+    transparent 1px 10px
+  );
+  background-size: 6px auto;
+  background-repeat: repeat-y;
+  background-position: 12px 0;
+}
+
+/* Always-alive orbiting swarm cursors (fades out cleanly once build completes) */
+.swarm-layer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 210;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.65s ease;
+}
+
+.swarm-layer.idle {
+  opacity: 0;
+}
+
+.swarm-sw {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 15px;
+  height: 15px;
+  will-change: transform;
+}
+
+.swarm-sw svg,
+.swarm-bcur svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+}
+
+/* Document-space builder selection boxes + named cursors */
+.swarm-bpool {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 150;
+  pointer-events: none;
+}
+
+.swarm-bbox {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  opacity: 0;
+  will-change: transform, width, height, opacity;
+}
+
+.swarm-bbox.img {
+  background: color-mix(in oklch, var(--color-primary) 14%, transparent);
+}
+
+.swarm-bbox i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--color-card);
+  border: 1.5px solid currentColor;
+}
+
+.swarm-bbox .tl { left: -5px; top: -5px; }
+.swarm-bbox .tr { right: -5px; top: -5px; }
+.swarm-bbox .bl { left: -5px; bottom: -5px; }
+.swarm-bbox .br { right: -5px; bottom: -5px; }
+
+.swarm-bbox em {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-top: 8px;
+  transform: translateX(-50%);
+  background: currentColor;
+  padding: 3px 7px;
+  border-radius: 3px;
+  white-space: nowrap;
+  font: 600 10px/1.2 var(--font-mono), ui-monospace, monospace;
+  font-style: normal;
+}
+
+.swarm-bbox em::after {
+  content: attr(data-size);
+  color: #09090b;
+}
+
+.swarm-bcur {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  will-change: transform, opacity;
+}
+
+.swarm-bcur span {
+  position: absolute;
+  left: 16px;
+  top: 18px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font: 600 11px/1.2 var(--font-sans), system-ui, sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.swarm-bcur span::after {
+  content: attr(data-name);
+}
+
+/* Elements awaiting drag-open clip-path reveal (opacity-only: zero blur lag) */
+.swarm-bpart:not(.swarm-built) {
+  opacity: 0.001 !important;
+}
+
+.swarm-bpart {
+  transition: opacity 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* ---- Light mode visual & hardcoded-utility polish ---------------------- */
@@ -511,7 +688,8 @@ h1, h2, h3, h4, h5, h6 {
   border-color: var(--color-primary);
 }
 
-[data-theme="light"] .hover\:text-white:hover {
+[data-theme="light"] .hover\:text-white:hover,
+[data-theme="light"] .group:hover .group-hover\:text-white {
   color: var(--color-foreground);
 }
 

@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, BookOpen, FileText, Search, Video, X } from "lucide-react";
-import rawContent from "@/data/writingSamplesContent.json";
 import {
   contentWritingSamples,
   slugifyWritingSample,
@@ -16,23 +15,21 @@ import { Reveal } from "@/components/shared/Reveal";
 
 type ArchiveTab = "content" | "scripts";
 
-type SampleMeta = {
-  slug: string;
-  title: string;
-  wordCount?: number;
-};
-
-const contentEntries = Object.values(rawContent as Record<string, SampleMeta>);
-const slugByTitle = new Map(contentEntries.map((item) => [item.title, item.slug]));
-
-function getInternalHref(sample: WritingSample): string {
-  const exactSlug = slugByTitle.get(sample.title);
+function getInternalHref(
+  sample: WritingSample,
+  slugMap: Record<string, string>
+): string {
+  const exactSlug = slugMap[sample.title];
   if (exactSlug) return `/writing-samples/${exactSlug}`;
   if (sample.url.startsWith("/writing-samples/")) return sample.url;
   return `/writing-samples/${slugifyWritingSample(sample.title)}`;
 }
 
-export function WritingArchiveSection() {
+export function WritingArchiveSection({
+  slugMap,
+}: {
+  slugMap: Record<string, string>;
+}) {
   const [tab, setTab] = useState<ArchiveTab>("content");
   const [category, setCategory] = useState<string>("All");
   const [search, setSearch] = useState("");
@@ -194,7 +191,7 @@ export function WritingArchiveSection() {
             {filtered.map((sample) => (
               <Link
                 key={`${tab}-${sample.title}`}
-                href={getInternalHref(sample)}
+                href={getInternalHref(sample, slugMap)}
                 className="group flex h-full flex-col justify-between rounded-2xl border border-border bg-card/80 p-4 sm:p-5 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:bg-card"
               >
                 <div>
