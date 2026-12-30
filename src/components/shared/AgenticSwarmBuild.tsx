@@ -289,7 +289,11 @@ export function AgenticSwarmBuild() {
       swarmEl.setAttribute("data-swarm-ui", "true");
       document.body.appendChild(swarmEl);
 
-      const builders: BuilderState[] = BUILDER_NAMES.map(([name, color, ink]) => {
+      // Use 3 active builders on narrow mobile screens so dimension chips stay crisp & uncluttered
+      const activeBuilderNames =
+        window.innerWidth < 720 ? BUILDER_NAMES.slice(0, 3) : BUILDER_NAMES;
+
+      const builders: BuilderState[] = activeBuilderNames.map(([name, color, ink]) => {
         const box = document.createElement("div");
         box.className = "swarm-bbox";
         box.style.color = color;
