@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Sora } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
@@ -16,20 +15,6 @@ import { SkipToContent } from "@/components/shared/SkipToContent";
 import { AmbientBackground } from "@/components/ui/AmbientBackground";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { AgenticSwarmBuild } from "@/components/shared/AgenticSwarmBuild";
-
-// ---- Font optimization: next/font self-hosts and eliminates layout shift ---
-const sans = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans-var",
-  display: "swap",
-});
-
-const display = Sora({
-  subsets: ["latin"],
-  variable: "--font-display-var",
-  display: "swap",
-  weight: ["600", "700", "800"],
-});
 
 export const metadata: Metadata = buildMetadata({
   title: siteConfig.title,
@@ -52,7 +37,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang={siteConfig.language} data-theme="dark" suppressHydrationWarning>
-      <body className={`${sans.variable} ${display.variable} antialiased`}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="antialiased">
         <JsonLd
           data={[
             personSchema(),
